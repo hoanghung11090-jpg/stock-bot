@@ -49,6 +49,11 @@
  },
  "2026-11-28": {
   "label": "Trung tính",
-  "score": 1
+  "score": 1,
+  "result": "sai"
+ },
+ "2026-12-01": {
+  "label": "Trung tính",
+  "score": -1
  }
 }

@@ -1,31 +1,29 @@
 {
- "generated_at": "2026-11-28T05:19+07:00",
+ "generated_at": "2026-12-01T11:12+07:00",
  "thermometer": {
   "label": "Trung tính",
-  "score": 1,
+  "score": -1,
   "signals": [
-   "-1 Lợi suất Mỹ tăng mạnh",
-   "+1 Chứng khoán Mỹ tăng mạnh",
-   "+1 Châu Á tăng đồng loạt",
+   "-1 Lãi suất qua đêm ≥ 5% (thanh khoản hệ thống căng)",
    "+1 NHNN bơm ròng qua OMO",
    "-1 Xu hướng kỹ thuật giảm (VNI dưới MA20, MA20 dưới MA50)"
   ]
  },
- "ai_view": "Kịch bản: Nghiêng hồi phục đi ngang, chỉ số có thể kiểm định vùng MA20 quanh 1.712 điểm (xa hơn là MA50 quanh 1.737 điểm), còn vùng 1.654 điểm vừa lấy lại là hỗ trợ gần.\nĐộng lực: Tâm lý rủi ro toàn cầu tích cực (chứng khoán Mỹ, châu Á đồng loạt tăng, VIX hạ nhiệt) cùng tin khối ngoại mua ròng hơn 600 tỷ đồng hỗ trợ, nhưng DXY và lợi suất Mỹ 10 năm tăng vẫn gây áp lực tỷ giá.\nDanh mục: Tin TCB thay đổi nhân sự cấp cao cần theo dõi chi tiết vì có thể tác động ngắn hạn tới tâm lý cổ phiếu, còn các tin tài trợ sự kiện của TCB và truyền thông của MBB hầu như không ảnh hưởng cơ bản.\nSai nếu: Thanh khoản tiếp tục thấp hơn trung bình khiến nhịp hồi không vượt được MA20, hoặc chỉ số mất lại vùng 1.654 điểm khi khối ngoại quay lại bán ròng.",
+ "ai_view": "Kịch bản: Nghiêng đi ngang với nhịp hồi kỹ thuật, vùng cản gần là MA20 quanh 1.705 điểm và xa hơn là MA50 quanh 1.731 điểm.\nĐộng lực: Chứng khoán Mỹ khởi sắc, VIX hạ nhiệt, NHNN bơm ròng qua OMO và chỉ đạo giảm lãi suất cho vay hỗ trợ tâm lý, nhưng thanh khoản thấp và USD/VND nhích lên khiến lực cầu còn dè dặt.\nDanh mục: Việc Moody's nâng hạng và kế hoạch lập ngân hàng tại VIFC tạo điểm cộng tâm lý cho TCB, VPB được chú ý nhờ mức độ yêu thích, còn MBB, VPX và SSI chưa có tin riêng nên chủ yếu đi theo nhịp chung của nhóm ngân hàng và chứng khoán.\nSai nếu: VN-Index vượt và giữ vững trên MA20 với thanh khoản cải thiện rõ thì kịch bản chuyển sang nghiêng tăng, còn nếu chỉ số đảo chiều mất toàn bộ mức hồi của phiên trước thì sẽ chuyển sang nghiêng giảm.",
  "vnindex": {
-  "last": 1653.9,
-  "pct": 1.4861813362132548,
-  "ma20": 1711.912,
-  "ma50": 1736.7718,
-  "pct5": -2.114084823806528,
-  "vol_vs_avg": 0.8323159108930633,
-  "date": "2026-11-27"
+  "last": 1666.73,
+  "pct": 0.8525752735017766,
+  "ma20": 1705.2635,
+  "ma50": 1730.8526,
+  "pct5": -1.7918380333973638,
+  "vol_vs_avg": 0.384612454616448,
+  "date": "2026-12-01"
  },
  "vn_money_market": {
-  "session": "23/11",
+  "session": "30/11",
   "omo": "bơm",
-  "omo_bn": "7.260",
-  "overnight": 4.5
+  "omo_bn": "21.090",
+  "overnight": 6.1
  },
  "deposit_12m": {
   "updated": "2026-11-12",
@@ -36,73 +34,73 @@
  "foreign_flow_market": null,
  "markets": {
   "DXY": {
-   "last": 104.01,
-   "pct": 0.33
+   "last": 104.34,
+   "pct": 0.32
   },
   "US10Y": {
-   "last": 4.94,
-   "pct": 1.82
+   "last": 4.92,
+   "pct": -0.26
   },
   "VIX": {
-   "last": 23.81,
-   "pct": -11.16
+   "last": 21.96,
+   "pct": -7.77
   },
   "S&P 500": {
-   "last": 7297.49,
-   "pct": 1.6
+   "last": 7344.73,
+   "pct": 0.65
   },
   "Nasdaq": {
-   "last": 24129.5,
-   "pct": 2.31
+   "last": 24479.21,
+   "pct": 1.45
   },
   "S&P fut (tối nay)": {
-   "last": 7308.25,
-   "pct": 1.56
+   "last": 7367.0,
+   "pct": 0.8
   },
   "Nikkei": {
-   "last": 58711.11,
-   "pct": 2.11
+   "last": 60418.79,
+   "pct": 0.58
   },
   "KOSPI": {
-   "last": 4915.68,
-   "pct": 4.34
+   "last": 5326.78,
+   "pct": 2.02
   },
   "Hang Seng": {
-   "last": 22694.77,
-   "pct": 2.11
+   "last": 22713.59,
+   "pct": -0.82
   },
   "Brent": {
-   "last": 90.84,
-   "pct": -3.98
+   "last": 89.34,
+   "pct": -6.39
   },
   "WTI": {
-   "last": 83.08,
-   "pct": -0.72
+   "last": 83.79,
+   "pct": 0.85
   },
   "Vàng (HĐTL)": {
-   "last": 3668.5,
-   "pct": 3.75
+   "last": 3667.1,
+   "pct": 0.76
   },
   "USD/VND": {
-   "last": 25825.0,
-   "pct": 0.0
+   "last": 25860.0,
+   "pct": 0.14
   },
   "USD/CNY": {
-   "last": 6.65,
-   "pct": -0.15
+   "last": 6.64,
+   "pct": -0.35
   }
  },
  "watchlist_news": [
-  "TCB: Chỉ còn 1 ngày tới St. Petersburg Symphony Night do Techcombank và Masterise Group đồng độc quyền tài trợ",
-  "MBB: MB Group – Kết nối sức mạnh, nâng tầm thị trường chứng khoán Việt Nam.",
-  "TCB: Techcombank thông báo thay đổi nhân sự cấp cao"
+  "TCB: Moody’s nâng hạng Techcombank: Sự ghi nhận của quốc tế đối với năng lực và tầm vóc ngân hàng Việt",
+  "VPB: Cuộc đua tìm kiếm cổ phiếu ngân hàng được yêu thích nhất năm 2026: VPB bứt tốc, STB và HDB cạnh tranh sít sao",
+  "TCB: ĐHĐCĐ Techcombank thông qua kế hoạch thành lập ngân hàng tại Trung tâm Tài chính Quốc tế Việt Nam (VIFC)"
  ],
  "policy_news": [
-  "BIDV được Ngân hàng Nhà nước chấp thuận tăng vốn thêm gần 14.000 tỷ đồng",
-  "Thủ tướng Lào và Phu nhân đến Hà Nội, thăm chính thức Việt Nam và dự các Hội nghị cấp cao CLMV 12, ACMECS 11",
-  "Khối ngoại bất ngờ mua ròng hơn 600 tỷ đồng trong ngày kỷ niệm 30 năm chứng khoán Việt Nam, cổ phiếu nào được “gom” mạnh nhất?",
-  "Vừa huy động 5.218 tỷ đồng trái phiếu với lãi suất lên tới 14,5%/năm, CII bất ngờ đổi phương án phân bổ vốn",
-  "2 lần VN-Index ‘chao đảo’, có lúc thổi bay 36 tỷ USD vốn hoá"
+  "ACB được Moody’s nâng hạng lên Ba2 chỉ sau 6 tháng ghi nhận triển vọng Tích cực",
+  "Pinetree mừng sinh nhật 7 tuổi với \"Đua Top Giao Dịch\" và margin 0%",
+  "Moody’s nâng hạng Techcombank: Sự ghi nhận của quốc tế đối với năng lực và tầm vóc ngân hàng Việt",
+  "Thống kê 10 năm hé lộ xác suất tăng điểm của VN-Index trong tháng 12",
+  "Thủ tướng yêu cầu giảm mặt bằng lãi suất cho vay"
  ],
  "us_events": [
   "04/12 20:30 Non-farm Payrolls",
