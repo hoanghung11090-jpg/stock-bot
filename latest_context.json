@@ -1,23 +1,25 @@
 {
- "generated_at": "2026-12-01T11:12+07:00",
+ "generated_at": "2026-12-02T18:58+07:00",
  "thermometer": {
-  "label": "Trung tính",
-  "score": -1,
+  "label": "Tiêu cực",
+  "score": -3,
   "signals": [
+   "-1 Lợi suất Mỹ tăng mạnh",
+   "-1 Tỷ giá USD/VND tăng nhanh",
    "-1 Lãi suất qua đêm ≥ 5% (thanh khoản hệ thống căng)",
    "+1 NHNN bơm ròng qua OMO",
    "-1 Xu hướng kỹ thuật giảm (VNI dưới MA20, MA20 dưới MA50)"
   ]
  },
- "ai_view": "Kịch bản: Nghiêng đi ngang với nhịp hồi kỹ thuật, vùng cản gần là MA20 quanh 1.705 điểm và xa hơn là MA50 quanh 1.731 điểm.\nĐộng lực: Chứng khoán Mỹ khởi sắc, VIX hạ nhiệt, NHNN bơm ròng qua OMO và chỉ đạo giảm lãi suất cho vay hỗ trợ tâm lý, nhưng thanh khoản thấp và USD/VND nhích lên khiến lực cầu còn dè dặt.\nDanh mục: Việc Moody's nâng hạng và kế hoạch lập ngân hàng tại VIFC tạo điểm cộng tâm lý cho TCB, VPB được chú ý nhờ mức độ yêu thích, còn MBB, VPX và SSI chưa có tin riêng nên chủ yếu đi theo nhịp chung của nhóm ngân hàng và chứng khoán.\nSai nếu: VN-Index vượt và giữ vững trên MA20 với thanh khoản cải thiện rõ thì kịch bản chuyển sang nghiêng tăng, còn nếu chỉ số đảo chiều mất toàn bộ mức hồi của phiên trước thì sẽ chuyển sang nghiêng giảm.",
+ "ai_view": "Kịch bản: Nghiêng giảm hoặc đi ngang yếu, với vùng kháng cự gần ở MA20 quanh 1.704 điểm và xa hơn là MA50 quanh 1.728 điểm.\nĐộng lực: Áp lực tỷ giá USD/VND và lợi suất trái phiếu Mỹ tăng đè nặng tâm lý, dù NHNN vẫn bơm ròng qua OMO và thanh khoản thị trường thấp hơn trung bình.\nDanh mục: Khoản vay hợp vốn quốc tế 1,45 tỷ USD hỗ trợ tâm lý ở TCB, tin VPB thiên về hình ảnh nên ít tác động, còn MBB, SSI và VPX chủ yếu đi theo nhịp chung của thị trường.\nSai nếu: VN-Index bật lại vượt MA20 với thanh khoản tăng lên trên mức trung bình, trong khi áp lực tỷ giá hạ nhiệt.",
  "vnindex": {
-  "last": 1666.73,
-  "pct": 0.8525752735017766,
-  "ma20": 1705.2635,
-  "ma50": 1730.8526,
-  "pct5": -1.7918380333973638,
-  "vol_vs_avg": 0.384612454616448,
-  "date": "2026-12-01"
+  "last": 1669.74,
+  "pct": -0.3776691904275986,
+  "ma20": 1704.2365,
+  "ma50": 1728.0956,
+  "pct5": -1.0495125781504688,
+  "vol_vs_avg": 0.7603023550045995,
+  "date": "2026-12-02"
  },
  "vn_money_market": {
   "session": "30/11",
@@ -34,73 +36,72 @@
  "foreign_flow_market": null,
  "markets": {
   "DXY": {
-   "last": 104.34,
-   "pct": 0.32
+   "last": 104.69,
+   "pct": -0.03
   },
   "US10Y": {
-   "last": 4.92,
-   "pct": -0.26
+   "last": 5.05,
+   "pct": 2.66
   },
   "VIX": {
-   "last": 21.96,
-   "pct": -7.77
+   "last": 19.58,
+   "pct": 1.66
   },
   "S&P 500": {
-   "last": 7344.73,
-   "pct": 0.65
+   "last": 7404.2,
+   "pct": 0.81
   },
   "Nasdaq": {
-   "last": 24479.21,
-   "pct": 1.45
+   "last": 24800.05,
+   "pct": 1.31
   },
   "S&P fut (tối nay)": {
-   "last": 7367.0,
-   "pct": 0.8
+   "last": 7410.5,
+   "pct": -0.06
   },
   "Nikkei": {
-   "last": 60418.79,
-   "pct": 0.58
+   "last": 60632.73,
+   "pct": 0.46
   },
   "KOSPI": {
-   "last": 5326.78,
-   "pct": 2.02
+   "last": 5348.86,
+   "pct": 1.22
   },
   "Hang Seng": {
-   "last": 22713.59,
-   "pct": -0.82
+   "last": 22663.35,
+   "pct": -0.6
   },
   "Brent": {
-   "last": 89.34,
-   "pct": -6.39
+   "last": 96.13,
+   "pct": 1.41
   },
   "WTI": {
-   "last": 83.79,
-   "pct": 0.85
+   "last": 87.59,
+   "pct": 1.37
   },
   "Vàng (HĐTL)": {
-   "last": 3667.1,
-   "pct": 0.76
+   "last": 3660.2,
+   "pct": 0.9
   },
   "USD/VND": {
-   "last": 25860.0,
-   "pct": 0.14
+   "last": 25985.0,
+   "pct": 0.48
   },
   "USD/CNY": {
-   "last": 6.64,
-   "pct": -0.35
+   "last": 6.65,
+   "pct": -0.23
   }
  },
  "watchlist_news": [
-  "TCB: Moody’s nâng hạng Techcombank: Sự ghi nhận của quốc tế đối với năng lực và tầm vóc ngân hàng Việt",
-  "VPB: Cuộc đua tìm kiếm cổ phiếu ngân hàng được yêu thích nhất năm 2026: VPB bứt tốc, STB và HDB cạnh tranh sít sao",
-  "TCB: ĐHĐCĐ Techcombank thông qua kế hoạch thành lập ngân hàng tại Trung tâm Tài chính Quốc tế Việt Nam (VIFC)"
+  "TCB: Techcombank huy động thành công khoản vay hợp vốn quốc tế 1,45 tỷ USD, lớn nhất thị trường Việt Nam năm 2026",
+  "VPB: Dấu ấn VPBank trong dòng chảy tài chính và văn hóa quốc tế"
  ],
  "policy_news": [
-  "ACB được Moody’s nâng hạng lên Ba2 chỉ sau 6 tháng ghi nhận triển vọng Tích cực",
-  "Pinetree mừng sinh nhật 7 tuổi với \"Đua Top Giao Dịch\" và margin 0%",
-  "Moody’s nâng hạng Techcombank: Sự ghi nhận của quốc tế đối với năng lực và tầm vóc ngân hàng Việt",
-  "Thống kê 10 năm hé lộ xác suất tăng điểm của VN-Index trong tháng 12",
-  "Thủ tướng yêu cầu giảm mặt bằng lãi suất cho vay"
+  "Lãnh đạo NHNN nói gì về tình hình lãi suất, tỷ giá, thanh khoản cuối năm 2026?",
+  "Sáng 2/12: NHNN niêm yết tỷ giá trung tâm ở mức 25.700 đồng",
+  "UBCKNN đưa AI vào hệ thống giám sát thị trường chứng khoán",
+  "Đề xuất miễn thuế TNCN với thu nhập từ kinh doanh cung cấp suất ăn cho cơ sở giáo dục, cơ sở khám, chữa bệnh",
+  "Tuổi trẻ Chính phủ phải chủ động bám sát thực tiễn, kịp thời tháo gỡ điểm nghẽn cho người dân, doanh nghiệp"
  ],
  "us_events": [
   "04/12 20:30 Non-farm Payrolls",
