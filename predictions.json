@@ -59,6 +59,11 @@
  },
  "2026-12-02": {
   "label": "Tiêu cực",
+  "score": -3,
+  "result": "sai"
+ },
+ "2026-12-05": {
+  "label": "Tiêu cực",
   "score": -3
  }
 }

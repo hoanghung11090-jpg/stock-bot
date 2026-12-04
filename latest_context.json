@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-02T18:58+07:00",
+ "generated_at": "2026-12-05T04:38+07:00",
  "thermometer": {
   "label": "Tiêu cực",
   "score": -3,
   "signals": [
-   "-1 Lợi suất Mỹ tăng mạnh",
-   "-1 Tỷ giá USD/VND tăng nhanh",
+   "-1 Chứng khoán Mỹ giảm mạnh",
+   "-1 Châu Á giảm đồng loạt",
    "-1 Lãi suất qua đêm ≥ 5% (thanh khoản hệ thống căng)",
    "+1 NHNN bơm ròng qua OMO",
    "-1 Xu hướng kỹ thuật giảm (VNI dưới MA20, MA20 dưới MA50)"
   ]
  },
- "ai_view": "Kịch bản: Nghiêng giảm hoặc đi ngang yếu, với vùng kháng cự gần ở MA20 quanh 1.704 điểm và xa hơn là MA50 quanh 1.728 điểm.\nĐộng lực: Áp lực tỷ giá USD/VND và lợi suất trái phiếu Mỹ tăng đè nặng tâm lý, dù NHNN vẫn bơm ròng qua OMO và thanh khoản thị trường thấp hơn trung bình.\nDanh mục: Khoản vay hợp vốn quốc tế 1,45 tỷ USD hỗ trợ tâm lý ở TCB, tin VPB thiên về hình ảnh nên ít tác động, còn MBB, SSI và VPX chủ yếu đi theo nhịp chung của thị trường.\nSai nếu: VN-Index bật lại vượt MA20 với thanh khoản tăng lên trên mức trung bình, trong khi áp lực tỷ giá hạ nhiệt.",
+ "ai_view": "Kịch bản: Nghiêng giảm hoặc đi ngang yếu, chỉ số vẫn dưới MA20 (khoảng 1.696) và MA50 (khoảng 1.723) nên vùng này là kháng cự cần chú ý.\nĐộng lực: Áp lực bán tháo trên chứng khoán toàn cầu cùng VIX tăng vọt có thể đè nặng tâm lý, dù NHNN hoán đổi 2 tỷ USD và bơm gần 50.000 tỷ đồng giúp hỗ trợ thanh khoản.\nDanh mục: TCB có thể được hỗ trợ tâm lý khi MBS đưa vào danh mục tháng 12 với dư địa tăng trên 50%, còn VPB, MBB, VPX, SSI chủ yếu chịu tác động chung từ thanh khoản hệ thống và tâm lý thị trường.\nSai nếu: VN-Index vượt lên trên MA20 với thanh khoản cao hơn mức trung bình và khối ngoại tiếp tục mua ròng.",
  "vnindex": {
-  "last": 1669.74,
-  "pct": -0.3776691904275986,
-  "ma20": 1704.2365,
-  "ma50": 1728.0956,
-  "pct5": -1.0495125781504688,
-  "vol_vs_avg": 0.7603023550045995,
-  "date": "2026-12-02"
+  "last": 1659.55,
+  "pct": 0.5946391552608343,
+  "ma20": 1696.0135,
+  "ma50": 1722.7466,
+  "pct5": 0.34161678456978706,
+  "vol_vs_avg": 0.8441673695209936,
+  "date": "2026-12-04"
  },
  "vn_money_market": {
   "session": "30/11",
@@ -36,77 +36,76 @@
  "foreign_flow_market": null,
  "markets": {
   "DXY": {
-   "last": 104.69,
-   "pct": -0.03
+   "last": 104.93,
+   "pct": -0.1
   },
   "US10Y": {
-   "last": 5.05,
-   "pct": 2.66
+   "last": 5.02,
+   "pct": -1.06
   },
   "VIX": {
-   "last": 19.58,
-   "pct": 1.66
+   "last": 21.67,
+   "pct": 17.39
   },
   "S&P 500": {
-   "last": 7404.2,
-   "pct": 0.81
+   "last": 7297.07,
+   "pct": -1.47
   },
   "Nasdaq": {
-   "last": 24800.05,
-   "pct": 1.31
+   "last": 24186.78,
+   "pct": -2.37
   },
   "S&P fut (tối nay)": {
-   "last": 7410.5,
-   "pct": -0.06
+   "last": 7298.0,
+   "pct": -1.58
   },
   "Nikkei": {
-   "last": 60632.73,
-   "pct": 0.46
+   "last": 59944.73,
+   "pct": -2.7
   },
   "KOSPI": {
-   "last": 5348.86,
-   "pct": 1.22
+   "last": 5241.55,
+   "pct": -5.01
   },
   "Hang Seng": {
-   "last": 22663.35,
-   "pct": -0.6
+   "last": 22272.52,
+   "pct": -1.17
   },
   "Brent": {
-   "last": 96.13,
-   "pct": 1.41
+   "last": 91.5,
+   "pct": -1.55
   },
   "WTI": {
-   "last": 87.59,
-   "pct": 1.37
+   "last": 83.02,
+   "pct": -1.59
   },
   "Vàng (HĐTL)": {
-   "last": 3660.2,
-   "pct": 0.9
+   "last": 3809.2,
+   "pct": 1.02
   },
   "USD/VND": {
-   "last": 25985.0,
-   "pct": 0.48
+   "last": 26073.0,
+   "pct": -0.48
   },
   "USD/CNY": {
    "last": 6.65,
-   "pct": -0.23
+   "pct": -0.09
   }
  },
  "watchlist_news": [
-  "TCB: Techcombank huy động thành công khoản vay hợp vốn quốc tế 1,45 tỷ USD, lớn nhất thị trường Việt Nam năm 2026",
-  "VPB: Dấu ấn VPBank trong dòng chảy tài chính và văn hóa quốc tế"
+  "TCB: FPT, TCB, VCB dẫn đầu danh mục 8 cổ phiếu tháng 12 của MBS với dư địa tăng giá trên 50%"
  ],
  "policy_news": [
-  "Lãnh đạo NHNN nói gì về tình hình lãi suất, tỷ giá, thanh khoản cuối năm 2026?",
-  "Sáng 2/12: NHNN niêm yết tỷ giá trung tâm ở mức 25.700 đồng",
-  "UBCKNN đưa AI vào hệ thống giám sát thị trường chứng khoán",
-  "Đề xuất miễn thuế TNCN với thu nhập từ kinh doanh cung cấp suất ăn cho cơ sở giáo dục, cơ sở khám, chữa bệnh",
-  "Tuổi trẻ Chính phủ phải chủ động bám sát thực tiễn, kịp thời tháo gỡ điểm nghẽn cho người dân, doanh nghiệp"
+  "Khối ngoại đảo chiều mua ròng phiên VN-Index tăng điểm, rót hơn trăm tỷ gom một cổ phiếu \"hot\"",
+  "Chứng khoán tăng theo đà mua ròng của khối ngoại",
+  "Người nộp thuế cần biết gì để tránh bị tạm hoãn xuất cảnh?",
+  "Vietlott đón nhận cờ thi đua của Chính phủ nhân kỷ niệm 15 năm thành lập",
+  "Nóng: Ngân hàng Nhà nước hoán đổi thành công 2 tỷ USD, bơm gần 50.000 tỷ đồng ra thị trường trong ngày 4/12"
  ],
  "us_events": [
-  "04/12 20:30 Non-farm Payrolls",
   "10/12 02:00 Fed công bố lãi suất (FOMC)",
   "10/12 20:30 CPI Mỹ",
-  "23/12 20:30 Core PCE"
+  "23/12 20:30 Core PCE",
+  "08/01 20:30 Non-farm Payrolls"
  ]
 }
