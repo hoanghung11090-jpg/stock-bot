@@ -1,31 +1,27 @@
 {
- "generated_at": "2026-12-05T04:38+07:00",
+ "generated_at": "2026-12-08T10:09+07:00",
  "thermometer": {
-  "label": "Tiêu cực",
-  "score": -3,
+  "label": "Trung tính",
+  "score": -1,
   "signals": [
-   "-1 Chứng khoán Mỹ giảm mạnh",
-   "-1 Châu Á giảm đồng loạt",
-   "-1 Lãi suất qua đêm ≥ 5% (thanh khoản hệ thống căng)",
-   "+1 NHNN bơm ròng qua OMO",
    "-1 Xu hướng kỹ thuật giảm (VNI dưới MA20, MA20 dưới MA50)"
   ]
  },
- "ai_view": "Kịch bản: Nghiêng giảm hoặc đi ngang yếu, chỉ số vẫn dưới MA20 (khoảng 1.696) và MA50 (khoảng 1.723) nên vùng này là kháng cự cần chú ý.\nĐộng lực: Áp lực bán tháo trên chứng khoán toàn cầu cùng VIX tăng vọt có thể đè nặng tâm lý, dù NHNN hoán đổi 2 tỷ USD và bơm gần 50.000 tỷ đồng giúp hỗ trợ thanh khoản.\nDanh mục: TCB có thể được hỗ trợ tâm lý khi MBS đưa vào danh mục tháng 12 với dư địa tăng trên 50%, còn VPB, MBB, VPX, SSI chủ yếu chịu tác động chung từ thanh khoản hệ thống và tâm lý thị trường.\nSai nếu: VN-Index vượt lên trên MA20 với thanh khoản cao hơn mức trung bình và khối ngoại tiếp tục mua ròng.",
+ "ai_view": "Kịch bản: Nghiêng đi ngang yếu dưới MA20 quanh 1.690 điểm, kháng cự xa hơn là MA50 quanh 1.718 điểm.\nĐộng lực: Tâm lý thận trọng từ việc chứng khoán Mỹ giảm và VIX tăng, cùng thanh khoản trong nước thấp và NHNN hút ròng qua OMO.\nDanh mục: Tin của MBB và VPB chủ yếu mang tính hoạt động kinh doanh, ít tác động tới giá, trong khi nhóm ngân hàng chịu áp lực từ tin hạ chỉ tiêu lợi nhuận và tín dụng tiến sát mục tiêu.\nSai nếu: VN-Index bứt lên trên MA20 với thanh khoản cải thiện rõ rệt, hoặc giảm sâu về hướng vùng 1.580 điểm mà công ty chứng khoán đã dự báo.",
  "vnindex": {
-  "last": 1659.55,
-  "pct": 0.5946391552608343,
-  "ma20": 1696.0135,
-  "ma50": 1722.7466,
-  "pct5": 0.34161678456978706,
-  "vol_vs_avg": 0.8441673695209936,
-  "date": "2026-12-04"
+  "last": 1654.92,
+  "pct": -0.1737242128121541,
+  "ma20": 1689.6655,
+  "ma50": 1717.6852,
+  "pct5": -1.2618804703860786,
+  "vol_vs_avg": 0.19627879437911872,
+  "date": "2026-12-08"
  },
  "vn_money_market": {
-  "session": "30/11",
-  "omo": "bơm",
-  "omo_bn": "21.090",
-  "overnight": 6.1
+  "session": "7/12",
+  "omo": "hút",
+  "omo_bn": "22.229",
+  "overnight": 4.5
  },
  "deposit_12m": {
   "updated": "2026-11-12",
@@ -36,71 +32,72 @@
  "foreign_flow_market": null,
  "markets": {
   "DXY": {
-   "last": 104.93,
-   "pct": -0.1
+   "last": 104.71,
+   "pct": -0.18
   },
   "US10Y": {
-   "last": 5.02,
-   "pct": -1.06
+   "last": 5.0,
+   "pct": -0.36
   },
   "VIX": {
-   "last": 21.67,
-   "pct": 17.39
+   "last": 23.26,
+   "pct": 7.34
   },
   "S&P 500": {
-   "last": 7297.07,
-   "pct": -1.47
+   "last": 7222.54,
+   "pct": -1.02
   },
   "Nasdaq": {
-   "last": 24186.78,
-   "pct": -2.37
+   "last": 23826.03,
+   "pct": -1.49
   },
   "S&P fut (tối nay)": {
-   "last": 7298.0,
-   "pct": -1.58
+   "last": 7240.5,
+   "pct": -0.88
   },
   "Nikkei": {
-   "last": 59944.73,
-   "pct": -2.7
+   "last": 59357.21,
+   "pct": -0.45
   },
   "KOSPI": {
-   "last": 5241.55,
-   "pct": -5.01
+   "last": 5266.85,
+   "pct": 0.82
   },
   "Hang Seng": {
-   "last": 22272.52,
-   "pct": -1.17
+   "last": 22515.8,
+   "pct": 0.73
   },
   "Brent": {
-   "last": 91.5,
-   "pct": -1.55
+   "last": 89.61,
+   "pct": -2.2
   },
   "WTI": {
-   "last": 83.02,
-   "pct": -1.59
+   "last": 81.23,
+   "pct": -2.31
   },
   "Vàng (HĐTL)": {
-   "last": 3809.2,
-   "pct": 1.02
+   "last": 3806.1,
+   "pct": 0.6
   },
   "USD/VND": {
-   "last": 26073.0,
-   "pct": -0.48
+   "last": 26040.0,
+   "pct": -0.13
   },
   "USD/CNY": {
-   "last": 6.65,
-   "pct": -0.09
+   "last": 6.67,
+   "pct": 0.05
   }
  },
  "watchlist_news": [
-  "TCB: FPT, TCB, VCB dẫn đầu danh mục 8 cổ phiếu tháng 12 của MBS với dư địa tăng giá trên 50%"
+  "MBB: MB mang giải pháp tài chính chuyên biệt đến cộng đồng nhà bán hàng online",
+  "VPB: VPBank tri ân khách hàng với đêm nhạc đặc quyền cùng Đức Trí"
  ],
  "policy_news": [
-  "Khối ngoại đảo chiều mua ròng phiên VN-Index tăng điểm, rót hơn trăm tỷ gom một cổ phiếu \"hot\"",
-  "Chứng khoán tăng theo đà mua ròng của khối ngoại",
-  "Người nộp thuế cần biết gì để tránh bị tạm hoãn xuất cảnh?",
-  "Vietlott đón nhận cờ thi đua của Chính phủ nhân kỷ niệm 15 năm thành lập",
-  "Nóng: Ngân hàng Nhà nước hoán đổi thành công 2 tỷ USD, bơm gần 50.000 tỷ đồng ra thị trường trong ngày 4/12"
+  "Một công ty chứng khoán dự báo kịch bản VN-Index lùi về vùng 1.580 điểm",
+  "Loạt ngân hàng hạ chỉ tiêu lợi nhuận vì giảm lãi suất",
+  "Nhà bán hàng và cuộc đua tăng trưởng đa kênh, tuân thủ thuế",
+  "Tín dụng tiến sát mục tiêu tăng trưởng 15%",
+  "Tuyên bố chung Việt Nam - Cộng hòa Czech về kết quả chuyến thăm chính thức của Thủ tướng Cộng hòa Czech Andrej Babis"
  ],
  "us_events": [
   "10/12 02:00 Fed công bố lãi suất (FOMC)",
