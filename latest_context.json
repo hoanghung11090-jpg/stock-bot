@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T10:09+07:00",
+ "generated_at": "2026-12-09T07:18+07:00",
  "thermometer": {
   "label": "Trung tính",
   "score": -1,
@@ -7,21 +7,21 @@
    "-1 Xu hướng kỹ thuật giảm (VNI dưới MA20, MA20 dưới MA50)"
   ]
  },
- "ai_view": "Kịch bản: Nghiêng đi ngang yếu dưới MA20 quanh 1.690 điểm, kháng cự xa hơn là MA50 quanh 1.718 điểm.\nĐộng lực: Tâm lý thận trọng từ việc chứng khoán Mỹ giảm và VIX tăng, cùng thanh khoản trong nước thấp và NHNN hút ròng qua OMO.\nDanh mục: Tin của MBB và VPB chủ yếu mang tính hoạt động kinh doanh, ít tác động tới giá, trong khi nhóm ngân hàng chịu áp lực từ tin hạ chỉ tiêu lợi nhuận và tín dụng tiến sát mục tiêu.\nSai nếu: VN-Index bứt lên trên MA20 với thanh khoản cải thiện rõ rệt, hoặc giảm sâu về hướng vùng 1.580 điểm mà công ty chứng khoán đã dự báo.",
+ "ai_view": "Kịch bản: VN-Index nghiêng đi ngang yếu dưới MA20 (khoảng 1.689 điểm), và vùng 1.689–1.717 điểm (MA20–MA50) là kháng cự cần vượt để cải thiện xu hướng.\nĐộng lực: Chứng khoán Mỹ và châu Á tích cực cùng VIX hạ nhiệt có thể hỗ trợ tâm lý, nhưng áp lực bán của khối ngoại ở bluechip và kỳ vọng lãi suất liên ngân hàng nhích lên cuối năm vẫn kìm chân dòng tiền.\nDanh mục: Tin MBB mở văn phòng tại Singapore và mở rộng giải pháp cho nhà bán hàng online chủ yếu hỗ trợ dài hạn, còn lưu ý của SSI Research về tháng cuối năm có thể khiến nhóm chứng khoán thận trọng hơn, trong khi VPB, VPX và TCB chưa có tin riêng.\nSai nếu: VN-Index lấy lại MA20 với thanh khoản trên trung bình và khối ngoại ngừng bán ròng mạnh ở nhóm bluechip.",
  "vnindex": {
-  "last": 1654.92,
-  "pct": -0.1737242128121541,
-  "ma20": 1689.6655,
-  "ma50": 1717.6852,
-  "pct5": -1.2618804703860786,
-  "vol_vs_avg": 0.19627879437911872,
+  "last": 1642.96,
+  "pct": -0.8951622632404344,
+  "ma20": 1689.0675,
+  "ma50": 1717.446,
+  "pct5": -1.9754544857911616,
+  "vol_vs_avg": 1.0632555262183652,
   "date": "2026-12-08"
  },
  "vn_money_market": {
-  "session": "7/12",
+  "session": "8/12",
   "omo": "hút",
-  "omo_bn": "22.229",
-  "overnight": 4.5
+  "omo_bn": "8.269",
+  "overnight": 4.0
  },
  "deposit_12m": {
   "updated": "2026-11-12",
@@ -32,72 +32,73 @@
  "foreign_flow_market": null,
  "markets": {
   "DXY": {
-   "last": 104.71,
-   "pct": -0.18
+   "last": 104.75,
+   "pct": 0.11
   },
   "US10Y": {
    "last": 5.0,
-   "pct": -0.36
+   "pct": -0.0
   },
   "VIX": {
-   "last": 23.26,
-   "pct": 7.34
+   "last": 21.83,
+   "pct": -6.15
   },
   "S&P 500": {
-   "last": 7222.54,
-   "pct": -1.02
+   "last": 7257.08,
+   "pct": 0.48
   },
   "Nasdaq": {
-   "last": 23826.03,
-   "pct": -1.49
+   "last": 24026.1,
+   "pct": 0.84
   },
   "S&P fut (tối nay)": {
-   "last": 7240.5,
-   "pct": -0.88
+   "last": 7233.5,
+   "pct": 0.03
   },
   "Nikkei": {
-   "last": 59357.21,
-   "pct": -0.45
+   "last": 59416.02,
+   "pct": -0.35
   },
   "KOSPI": {
-   "last": 5266.85,
-   "pct": 0.82
+   "last": 5328.41,
+   "pct": 2.0
   },
   "Hang Seng": {
-   "last": 22515.8,
-   "pct": 0.73
+   "last": 22552.78,
+   "pct": 0.9
   },
   "Brent": {
-   "last": 89.61,
-   "pct": -2.2
+   "last": 90.64,
+   "pct": 0.83
   },
   "WTI": {
-   "last": 81.23,
-   "pct": -2.31
+   "last": 82.14,
+   "pct": 0.67
   },
   "Vàng (HĐTL)": {
-   "last": 3806.1,
-   "pct": 0.6
+   "last": 3777.3,
+   "pct": -0.2
   },
   "USD/VND": {
-   "last": 26040.0,
-   "pct": -0.13
+   "last": 26008.0,
+   "pct": -0.25
   },
   "USD/CNY": {
-   "last": 6.67,
-   "pct": 0.05
+   "last": 6.66,
+   "pct": -0.11
   }
  },
  "watchlist_news": [
-  "MBB: MB mang giải pháp tài chính chuyên biệt đến cộng đồng nhà bán hàng online",
-  "VPB: VPBank tri ân khách hàng với đêm nhạc đặc quyền cùng Đức Trí"
+  "SSI: SSI Research lưu ý quan trọng về diễn biến thị trường chứng khoán tháng cuối năm",
+  "MBB: MB thành lập Văn phòng đại diện tại Singapore",
+  "MBB: MB mang giải pháp tài chính chuyên biệt đến cộng đồng nhà bán hàng online"
  ],
  "policy_news": [
-  "Một công ty chứng khoán dự báo kịch bản VN-Index lùi về vùng 1.580 điểm",
-  "Loạt ngân hàng hạ chỉ tiêu lợi nhuận vì giảm lãi suất",
-  "Nhà bán hàng và cuộc đua tăng trưởng đa kênh, tuân thủ thuế",
-  "Tín dụng tiến sát mục tiêu tăng trưởng 15%",
-  "Tuyên bố chung Việt Nam - Cộng hòa Czech về kết quả chuyến thăm chính thức của Thủ tướng Cộng hòa Czech Andrej Babis"
+  "Ngân hàng hạ dự báo lạm phát, nâng kỳ vọng tỷ giá và lãi suất liên ngân hàng tháng 12",
+  "Một mã bluechip bất ngờ bị khối ngoại \"xả\" 1.900 tỷ đồng phiên VN-Index giảm mạnh",
+  "Thủ tướng Cộng hòa Czech: Mở rộng hợp tác phát triển hạ tầng, công nghiệp với Việt Nam",
+  "Tín dụng cuối năm áp sát mục tiêu 15%, ưu tiên vốn cho sản xuất, kinh doanh",
+  "TRỰC TIẾP [Livestream]: Giải đáp mới nhất về thuế để yên tâm xuất nhập cảnh"
  ],
  "us_events": [
   "10/12 02:00 Fed công bố lãi suất (FOMC)",

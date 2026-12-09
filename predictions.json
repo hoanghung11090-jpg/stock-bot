@@ -65,9 +65,13 @@
  "2026-12-05": {
   "label": "Tiêu cực",
   "score": -3,
-  "result": "sai"
+  "result": "đúng"
  },
  "2026-12-08": {
+  "label": "Trung tính",
+  "score": -1
+ },
+ "2026-12-09": {
   "label": "Trung tính",
   "score": -1
  }
