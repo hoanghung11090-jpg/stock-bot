@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T07:18+07:00",
+ "generated_at": "2026-12-10T11:34+07:00",
  "thermometer": {
   "label": "Trung tính",
   "score": -1,
@@ -7,20 +7,20 @@
    "-1 Xu hướng kỹ thuật giảm (VNI dưới MA20, MA20 dưới MA50)"
   ]
  },
- "ai_view": "Kịch bản: VN-Index nghiêng đi ngang yếu dưới MA20 (khoảng 1.689 điểm), và vùng 1.689–1.717 điểm (MA20–MA50) là kháng cự cần vượt để cải thiện xu hướng.\nĐộng lực: Chứng khoán Mỹ và châu Á tích cực cùng VIX hạ nhiệt có thể hỗ trợ tâm lý, nhưng áp lực bán của khối ngoại ở bluechip và kỳ vọng lãi suất liên ngân hàng nhích lên cuối năm vẫn kìm chân dòng tiền.\nDanh mục: Tin MBB mở văn phòng tại Singapore và mở rộng giải pháp cho nhà bán hàng online chủ yếu hỗ trợ dài hạn, còn lưu ý của SSI Research về tháng cuối năm có thể khiến nhóm chứng khoán thận trọng hơn, trong khi VPB, VPX và TCB chưa có tin riêng.\nSai nếu: VN-Index lấy lại MA20 với thanh khoản trên trung bình và khối ngoại ngừng bán ròng mạnh ở nhóm bluechip.",
+ "ai_view": "Kịch bản: Đi ngang nghiêng thận trọng, chỉ số vẫn nằm dưới MA20 quanh 1.681 điểm và MA50 quanh 1.713 điểm, nên vùng 1.681 là ngưỡng cản gần cần vượt qua.\nĐộng lực: Tỷ giá USD/VND hạ nhiệt và chỉ đạo của Chính phủ với NHNN về lãi suất, tỷ giá, tín dụng là điểm tựa, nhưng thanh khoản rất thấp so với trung bình và hợp đồng tương lai S&P giảm khiến dòng tiền dè dặt.\nDanh mục: Chương trình vay mua ô tô với Ford hỗ trợ mảng tín dụng bán lẻ của VPB ở mức nhỏ, báo cáo \"sóng hồi\" của SSI cải thiện tâm lý nhóm chứng khoán, còn TCB, MBB, VPX chưa có tin riêng và nhiều khả năng đi theo nhịp chung của ngành.\nSai nếu: VN-Index vượt và giữ được trên MA20 kèm thanh",
  "vnindex": {
-  "last": 1642.96,
-  "pct": -0.8951622632404344,
-  "ma20": 1689.0675,
-  "ma50": 1717.446,
-  "pct5": -1.9754544857911616,
-  "vol_vs_avg": 1.0632555262183652,
-  "date": "2026-12-08"
+  "last": 1664.24,
+  "pct": -0.46292419765786574,
+  "ma20": 1681.38,
+  "ma50": 1713.2434,
+  "pct5": 0.8789263762774668,
+  "vol_vs_avg": 0.3109295527899148,
+  "date": "2026-12-10"
  },
  "vn_money_market": {
-  "session": "8/12",
+  "session": "9/12",
   "omo": "hút",
-  "omo_bn": "8.269",
+  "omo_bn": "1.798",
   "overnight": 4.0
  },
  "deposit_12m": {
@@ -32,78 +32,77 @@
  "foreign_flow_market": null,
  "markets": {
   "DXY": {
-   "last": 104.75,
-   "pct": 0.11
+   "last": 104.68,
+   "pct": -0.05
   },
   "US10Y": {
-   "last": 5.0,
-   "pct": -0.0
+   "last": 4.94,
+   "pct": -1.34
   },
   "VIX": {
-   "last": 21.83,
-   "pct": -6.15
+   "last": 20.73,
+   "pct": -5.04
   },
   "S&P 500": {
-   "last": 7257.08,
-   "pct": 0.48
+   "last": 7258.07,
+   "pct": 0.01
   },
   "Nasdaq": {
-   "last": 24026.1,
-   "pct": 0.84
+   "last": 24063.38,
+   "pct": 0.16
   },
   "S&P fut (tối nay)": {
-   "last": 7233.5,
-   "pct": 0.03
+   "last": 7220.75,
+   "pct": -0.56
   },
   "Nikkei": {
-   "last": 59416.02,
-   "pct": -0.35
+   "last": 59864.88,
+   "pct": 0.86
   },
   "KOSPI": {
-   "last": 5328.41,
-   "pct": 2.0
+   "last": 5361.54,
+   "pct": 1.91
   },
   "Hang Seng": {
-   "last": 22552.78,
-   "pct": 0.9
+   "last": 22439.6,
+   "pct": -0.02
   },
   "Brent": {
-   "last": 90.64,
-   "pct": 0.83
+   "last": 87.75,
+   "pct": -3.31
   },
   "WTI": {
-   "last": 82.14,
-   "pct": 0.67
+   "last": 81.94,
+   "pct": -0.43
   },
   "Vàng (HĐTL)": {
-   "last": 3777.3,
-   "pct": -0.2
+   "last": 3811.3,
+   "pct": 0.37
   },
   "USD/VND": {
-   "last": 26008.0,
-   "pct": -0.25
+   "last": 25951.0,
+   "pct": -0.22
   },
   "USD/CNY": {
-   "last": 6.66,
-   "pct": -0.11
+   "last": 6.67,
+   "pct": -0.06
   }
  },
  "watchlist_news": [
-  "SSI: SSI Research lưu ý quan trọng về diễn biến thị trường chứng khoán tháng cuối năm",
-  "MBB: MB thành lập Văn phòng đại diện tại Singapore",
-  "MBB: MB mang giải pháp tài chính chuyên biệt đến cộng đồng nhà bán hàng online"
+  "VPB: Ford hợp tác VIB, VPBank triển khai chương trình vay mua ôtô",
+  "SSI: VN-Index bật tăng từ đáy, SSI gọi tên 11 cổ phiếu có cơ hội đón \"sóng hồi\""
  ],
  "policy_news": [
-  "Ngân hàng hạ dự báo lạm phát, nâng kỳ vọng tỷ giá và lãi suất liên ngân hàng tháng 12",
-  "Một mã bluechip bất ngờ bị khối ngoại \"xả\" 1.900 tỷ đồng phiên VN-Index giảm mạnh",
-  "Thủ tướng Cộng hòa Czech: Mở rộng hợp tác phát triển hạ tầng, công nghiệp với Việt Nam",
-  "Tín dụng cuối năm áp sát mục tiêu 15%, ưu tiên vốn cho sản xuất, kinh doanh",
-  "TRỰC TIẾP [Livestream]: Giải đáp mới nhất về thuế để yên tâm xuất nhập cảnh"
+  "Chính phủ có chỉ đạo mới đối với Ngân hàng Nhà nước về lãi suất, tỷ giá và tín dụng",
+  "Nhìn lại 17 lần Fed tăng lãi suất, chuyên gia hé lộ một quy luật đáng chú ý của VN-Index",
+  "Fed tăng lãi suất",
+  "Tin vui kép: Khối ngoại \"xuống tiền\" mua mạnh trong ngày VN-Index bật tăng gần 30 điểm",
+  "Lãi suất, tỷ giá cuối năm qua góc nhìn của các ngân hàng"
  ],
  "us_events": [
-  "10/12 02:00 Fed công bố lãi suất (FOMC)",
   "10/12 20:30 CPI Mỹ",
   "23/12 20:30 Core PCE",
-  "08/01 20:30 Non-farm Payrolls"
+  "08/01 20:30 Non-farm Payrolls",
+  "28/01 02:00 Fed công bố lãi suất (FOMC)"
  ]
 }

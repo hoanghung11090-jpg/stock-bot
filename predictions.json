@@ -73,6 +73,11 @@
  },
  "2026-12-09": {
   "label": "Trung tính",
+  "score": -1,
+  "result": "sai"
+ },
+ "2026-12-10": {
+  "label": "Trung tính",
   "score": -1
  }
 }
