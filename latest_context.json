@@ -1,23 +1,24 @@
 {
- "generated_at": "2026-12-11T13:47+07:00",
+ "generated_at": "2026-12-12T13:45+07:00",
  "thermometer": {
   "label": "Tiêu cực",
-  "score": -2,
+  "score": -3,
   "signals": [
-   "-1 VIX > 25 (thị trường toàn cầu sợ hãi)",
    "-1 Châu Á giảm đồng loạt",
+   "-1 Tỷ giá USD/VND tăng nhanh",
    "+1 NHNN bơm ròng qua OMO",
+   "-1 Khối ngoại bán ròng mạnh (≥ 500 tỷ)",
    "-1 Xu hướng kỹ thuật giảm (VNI dưới MA20, MA20 dưới MA50)"
   ]
  },
- "ai_view": "Kịch bản: Nghiêng giảm hoặc đi ngang yếu khi VN-Index nằm dưới cả MA20 (khoảng 1.678 điểm) lẫn MA50 (khoảng 1.712 điểm), hai vùng này là kháng cự cần chú ý.\nĐộng lực: Việc Fed nâng lãi suất làm chứng khoán toàn cầu bán tháo, VIX tăng vọt và tỷ giá USD/VND nhích lên, trong khi việc NHNN bơm ròng qua OMO chỉ hỗ trợ phần nào cho thanh khoản đang thấp.\nDanh mục: Các tin về TCB (AI, Merchant), MBB (nhân sự) và VPB (chương trình Tết) chủ yếu mang tính hoạt động thường nhật, nên nhóm ngân hàng và chứng khoán (gồm VPX, SSI) nhiều khả năng vẫn chịu chi phối bởi tâm lý chung.\nSai nếu: VN-Index lấy lại MA20 với thanh khoản cải thiện rõ, đồng thời chứng khoán Mỹ, châu Á hồi phục và VIX hạ nhiệt.",
+ "ai_view": "Kịch bản: Nghiêng giảm hoặc đi ngang yếu khi VN-Index vẫn nằm dưới cả MA20 (khoảng 1.678 điểm) lẫn MA50 (khoảng 1.712 điểm), vùng MA20 là kháng cự gần cần chú ý.\nĐộng lực: Khối ngoại bán ròng mạnh cùng tỷ giá USD/VND tăng và chứng khoán châu Á giảm sâu đang đè nặng tâm lý thị trường.\nDanh mục: Tin vinh danh và sự kiện thương hiệu của VPB, TCB chỉ mang tính hình ảnh, khó đỡ giá khi nhóm ngân hàng đang chịu áp lực xả từ khối ngoại.\nSai nếu: VN-Index lấy lại MA20 với thanh khoản vượt mức trung bình và khối ngoại chuyển sang mua ròng.",
  "vnindex": {
-  "last": 1663.34,
-  "pct": -0.5197275168507764,
-  "ma20": 1678.199,
-  "ma50": 1711.68,
-  "pct5": 0.22837516194149643,
-  "vol_vs_avg": 0.5484815650995265,
+  "last": 1660.1,
+  "pct": -0.7135039443072255,
+  "ma20": 1678.037,
+  "ma50": 1711.6152,
+  "pct5": 0.033141514265921934,
+  "vol_vs_avg": 0.8748990325121971,
   "date": "2026-12-11"
  },
  "vn_money_market": {
@@ -32,77 +33,79 @@
   "max_private": 7.0,
   "max_private_banks": "MBV, PGBank, Sacombank, VCBNeo, VIB"
  },
- "foreign_flow_market": null,
+ "foreign_flow_market": {
+  "side": "bán",
+  "amount": "2.200",
+  "unit": "tỷ"
+ },
  "markets": {
   "DXY": {
-   "last": 105.6,
-   "pct": -0.07
+   "last": 105.49,
+   "pct": -0.17
   },
   "US10Y": {
-   "last": 4.93,
-   "pct": -0.16
+   "last": 4.88,
+   "pct": -0.93
   },
   "VIX": {
-   "last": 26.23,
-   "pct": 26.53
+   "last": 23.25,
+   "pct": -11.36
   },
   "S&P 500": {
-   "last": 7046.57,
-   "pct": -2.91
+   "last": 7066.17,
+   "pct": 0.28
   },
   "Nasdaq": {
-   "last": 23334.34,
-   "pct": -3.03
+   "last": 23587.96,
+   "pct": 1.09
   },
   "S&P fut (tối nay)": {
-   "last": 7022.75,
-   "pct": -0.43
+   "last": 7068.75,
+   "pct": 0.22
   },
   "Nikkei": {
    "last": 57564.61,
    "pct": -3.76
   },
   "KOSPI": {
-   "last": 5067.69,
-   "pct": -5.3
+   "last": 5064.32,
+   "pct": -5.36
   },
   "Hang Seng": {
-   "last": 22241.6,
-   "pct": -0.82
+   "last": 22227.41,
+   "pct": -0.88
   },
   "Brent": {
-   "last": 87.46,
-   "pct": -3.02
+   "last": 83.04,
+   "pct": -7.92
   },
   "WTI": {
-   "last": 79.31,
-   "pct": -3.17
+   "last": 77.2,
+   "pct": -5.75
   },
   "Vàng (HĐTL)": {
-   "last": 3677.8,
-   "pct": -1.82
+   "last": 3743.7,
+   "pct": -0.06
   },
   "USD/VND": {
-   "last": 25977.0,
-   "pct": 0.1
+   "last": 26085.0,
+   "pct": 0.52
   },
   "USD/CNY": {
    "last": 6.68,
-   "pct": 0.06
+   "pct": -0.03
   }
  },
  "watchlist_news": [
-  "TCB: Tiến sĩ người Việt sinh năm 1992 từng làm việc cho tỷ phú Elon Musk, nay về đầu quân cho Techcombank, hiến kế phát triển AI Việt Nam",
-  "TCB: Techcombank mở rộng Merchant, kết nối hộ kinh doanh với hệ sinh thái tăng trưởng toàn diện",
-  "MBB: MB có Phó Tổng Giám đốc mới",
-  "VPB: VPBank khởi động mùa Tết, lì xì hộ kinh doanh gần 1,6 tỷ đồng"
+  "VPB: Từ Beyond Success - Vượt trên thành công tới góc nhìn mới về sự thịnh vượng của VPBank Diamond",
+  "TCB: Techcombank được tôn vinh tại ACGS20 và VNCG50 năm 2026"
  ],
  "policy_news": [
-  "Fed tăng lãi suất, chuyên gia chỉ tên 4 nhóm cổ phiếu hiếm hoi có khả năng \"ngược dòng\"",
-  "Giá USD ngân hàng đảo chiều tăng khi Fed nâng lãi suất",
-  "Tỷ giá USD ngân hàng đồng loạt tăng",
-  "NHNN đề xuất quy định mới về quản lý ngoại hối trong kinh doanh casino",
-  "Không phải mọi trường hợp nợ thuế đều bị tạm hoãn xuất cảnh"
+  "Lãi suất ngân hàng Agribank mới nhất tháng 12/2026: Gửi kỳ hạn nào được hưởng lãi cao nhất?",
+  "Khối ngoại bán ròng hơn 2.200 tỷ đồng trong tuần, một cổ phiếu bluechip bị \"xả\" gần 2.000 tỷ",
+  "Vietcap dự báo bất ngờ về VN-Index vào cuối năm 2027, hé lộ 4 cổ phiếu tiềm năng",
+  "Quy định về thu phí thanh toán qua NHNN khi tài khoản ngoại tệ không đủ số dư",
+  "Khối ngoại mạnh tay \"xả\" hơn 500 tỷ đồng một cổ phiếu ngân hàng trong phiên cuối tuần"
  ],
  "us_events": [
   "23/12 20:30 Core PCE",
