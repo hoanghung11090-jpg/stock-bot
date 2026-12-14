@@ -129,8 +129,10 @@ def gemini(v):
                 time.sleep(30)
                 continue
             if r.status_code != 200:
-                last = f"{model}: {r.status_code} {r.text[:300]}"
+                last = f"{model}: {r.status_code} " + " ".join(r.text.split())[:700]
                 print(last)
+                if r.status_code in (400, 401, 403):
+                    return None, last
                 break
             j = r.json()
             print("Gemini:", model, "usage", j.get("usageMetadata"))
