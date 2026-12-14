@@ -4,30 +4,30 @@ on:
   workflow_dispatch:
     inputs:
       video_id:
-        description: "Video ID để test (để trống = video mới nhất trong 24h)"
+        description: "Video ID để test (để trống = tự chọn từ RSS)"
         required: false
         default: ""
       max_age_hours:
-        description: "Lấy video trong bao nhiêu giờ qua"
+        description: "Khung giờ lọc RSS (để trống = 24h, sáng thứ 2 là 72h)"
         required: false
-        default: "24"
+        default: ""
 
 jobs:
   digest:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests youtube-transcript-api
-      - name: Tóm tắt livestream Nhật Quang
+      - run: pip install requests
+      - name: Tóm tắt livestream Nhật Quang (Gemini)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          YT_SUMMARY_MODEL: ${{ vars.YT_SUMMARY_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           VIDEO_ID: ${{ github.event.inputs.video_id }}
           MAX_AGE_HOURS: ${{ github.event.inputs.max_age_hours }}
         run: python youtube_digest.py
