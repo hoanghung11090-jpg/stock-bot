@@ -61,8 +61,17 @@ def alert(step, err):
 
 
 def feed():
-    r = requests.get(RSS, headers=UA, timeout=20)
-    r.raise_for_status()
+    # RSS của YouTube thỉnh thoảng trả 503 tạm thời: thử lại 3 lần, cách 20 giây
+    for attempt in range(3):
+        try:
+            r = requests.get(RSS, headers=UA, timeout=20)
+            r.raise_for_status()
+            break
+        except requests.RequestException as e:
+            print(f"RSS lỗi lần {attempt + 1}: {e}")
+            if attempt == 2:
+                raise
+            time.sleep(20)
     root = ET.fromstring(r.content)
     out = []
     for e in root.findall("a:entry", NS):
@@ -243,9 +252,12 @@ def main():
     try:
         videos = feed()
     except Exception as e:  # noqa: BLE001
-        alert("đọc RSS YouTube", f"{type(e).__name__}: {e}")
-        sys.exit(2)
-    if not videos:
+        if not vid:
+            alert("đọc RSS YouTube (đã thử 3 lần)", f"{type(e).__name__}: {e}")
+            sys.exit(2)
+        print("RSS lỗi nhưng đã có VIDEO_ID, chạy tiếp:", e)
+        videos = []
+    if not videos and not vid:
         alert("đọc RSS YouTube", "RSS trả về 0 video (kênh đổi ID hoặc YouTube chặn)")
         sys.exit(2)
     print(f"RSS: {len(videos)} video, khung {max_age:.0f}h")
