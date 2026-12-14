@@ -25,11 +25,12 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AI_MODEL: ${{ vars.AI_MODEL }}
+          PORTFOLIO_JSON: ${{ secrets.PORTFOLIO_JSON }}   # danh mục: chỉ dùng trong bộ nhớ, không in log, không ghi file
         run: python macro_report.py
       - name: Lưu lịch sử nhận định
         run: |
           git config user.name "stock-bot"
           git config user.email "stock-bot@users.noreply.github.com"
-          git add predictions.json latest_context.json
+          git add predictions.json latest_context.json flows/ 2>/dev/null || git add predictions.json latest_context.json
           git commit -m "Nhận định $(TZ=Asia/Ho_Chi_Minh date +%F)" || echo "Không có thay đổi"
           git pull --rebase && git push
