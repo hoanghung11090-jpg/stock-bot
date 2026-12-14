@@ -1,0 +1,33 @@
+name: YouTube Digest
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "Video ID để test (để trống = video mới nhất trong 24h)"
+        required: false
+        default: ""
+      max_age_hours:
+        description: "Lấy video trong bao nhiêu giờ qua"
+        required: false
+        default: "24"
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests youtube-transcript-api
+      - name: Tóm tắt livestream Nhật Quang
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YT_SUMMARY_MODEL: ${{ vars.YT_SUMMARY_MODEL }}
+          VIDEO_ID: ${{ github.event.inputs.video_id }}
+          MAX_AGE_HOURS: ${{ github.event.inputs.max_age_hours }}
+        run: python youtube_digest.py
