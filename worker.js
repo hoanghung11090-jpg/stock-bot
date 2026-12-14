@@ -13,6 +13,7 @@
  *   PORTFOLIO_JSON      (Secret, tuỳ chọn) danh mục: {"cash":..., "positions":[{"symbol","qty","avg_price","stop_loss"}]}
  *
  * Lịch chạy (Settings -> Trigger events -> Cron Triggers, giờ UTC, thứ 2-6):
+ *   56 23 * * SUN-THU  -> 6:56 VN thứ 2-6, tóm tắt live Nhật Quang (youtube.yml, tin tới ~07:00)
  *   40 1 * * MON-FRI   -> 8:40 VN  ca sáng   (stock_bot.yml)
  *   40 5 * * MON-FRI   -> 12:40 VN ca chiều  (stock_bot.yml)
  *   45 13 * * MON-FRI  -> 20:45 VN bản tin   (macro.yml)
@@ -26,7 +27,7 @@ const PRED_URL = "https://raw.githubusercontent.com/hoanghung11090-jpg/stock-bot
 const WATCHLIST = ["VNINDEX", "VPB", "VPX", "TCB", "MBB", "SSI"];
 const GITHUB_REPO = "hoanghung11090-jpg/stock-bot";
 // Giờ UTC của lịch -> workflow (nhận diện theo giờ chạy, không phụ thuộc cách Cloudflare ghi chuỗi cron)
-const HOUR_TO_WORKFLOW = { 1: "stock_bot.yml", 5: "stock_bot.yml", 13: "macro.yml" };
+const HOUR_TO_WORKFLOW = { 23: "youtube.yml", 1: "stock_bot.yml", 5: "stock_bot.yml", 13: "macro.yml" };
 
 export default {
   // Cloudflare Cron Triggers: kích hoạt workflow GitHub đúng giờ
