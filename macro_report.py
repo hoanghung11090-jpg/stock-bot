@@ -926,7 +926,8 @@ def score_broker(vni, today_iso):
 
         def show(name, x):
             if x["result"] is None:
-                return f"{name}: {x['call']} → không chấm" + (" (nước đôi)" if x["call"] == "Nước đôi" else " (thiếu giá)")
+                return (f"{name}: Nước đôi/Xu hướng → không chấm T+1" if x["call"] == "Nước đôi"
+                        else f"{name}: {x['call']} → không chấm (thiếu giá)")
             mark = "✅ Đúng" if x["result"] == "Đúng" else "❌ Sai"
             return f"{name}: {x['call']} → {x['pct']:+.2f}% {mark}"
         L.append(show("VN-Index", sc["vnindex"]))
@@ -941,7 +942,7 @@ def score_broker(vni, today_iso):
         h = sum(x["result"] == "Đúng" for x in xs)
         return f"{h}/{len(xs)} ({h / len(xs) * 100:.0f}%)" if xs else "chưa có"
     base = sum(x["pct"] > 0 for x in vn)   # cùng các phiên đó, nếu lúc nào cũng đoán "Tăng"
-    L.append(f"Tích luỹ: VN-Index đúng {r(vn)} phiên · Mã đúng {r(st)} lượt"
+    L.append(f"Tích luỹ: VN-Index {r(vn)} phiên đúng · Mã {r(st)} lượt đúng"
              + (f" · Cơ sở 'luôn đoán Tăng' {base}/{len(vn)} ({base / len(vn) * 100:.0f}%)" if vn else ""))
     if len(vn) < 30:
         L.append(f"<i>Mới {len(vn)} phiên có chấm, cần ≥30 phiên để đánh giá độ uy tín.</i>")

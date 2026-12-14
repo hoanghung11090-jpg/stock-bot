@@ -27,6 +27,9 @@ NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
 UA = {"User-Agent": "Mozilla/5.0"}
 CALLS_FILE = "broker_calls.json"   # nhận định của Nhật Quang theo ngày giao dịch, macro_report.py chấm lúc 21h
 CALL_VALUES = {"Tăng", "Giảm", "Đi ngang", "Nước đôi"}
+# Câu trích phải có từ chỉ phiên kế tiếp thì mới được chấm T+1 (chốt chặn thứ 2, phòng Gemini chấm dễ dãi)
+T1_WORDS = re.compile(r"\bmai\b|đầu tuần|phiên (tới|sau|kế tiếp|thứ)|thứ (hai|ba|tư|năm|sáu|2|3|4|5|6)\b|t\s*\+\s*1",
+                      re.I)
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 # Thử lần lượt; model nào không tồn tại (404) thì sang model sau
 MODELS = [m for m in [os.getenv("GEMINI_MODEL"), "gemini-flash-latest", "gemini-2.5-flash"] if m]
@@ -121,16 +124,19 @@ Không nêu mốc thì ghi "Không nêu mốc cụ thể".
 Mã không được gọi tên trong video ghi đúng "MÃ: Không nhắc tới".
 Chỉ nói chung nhóm ngành mà không gọi tên mã thì ghi "MÃ: Không nhắc tên (nhóm ...: ...)".
 
-Sau phần tóm tắt, xuống dòng ghi đúng chữ JSON: rồi một khối JSON (không markdown) ghi nhận định cho
-PHIÊN GIAO DỊCH KẾ TIẾP sau video, theo mẫu:
-{{"vnindex": {{"call": "Tăng|Giảm|Đi ngang|Nước đôi", "basis": "trích ý chính, dưới 20 chữ"}},
- "stocks": {{"VPB": {{"call": "...", "basis": "..."}}}}}}
-Quy tắc chấm "call":
-- Chỉ ghi Tăng / Giảm / Đi ngang khi Nhật Quang CHỐT RÕ kịch bản chính cho phiên kế tiếp.
-- Nói cả hai chiều ("tăng cũng được, giảm cũng được"), chỉ nêu điều kiện ("nếu giữ được mốc X thì..."),
-  hoặc chỉ nói xu hướng trung/dài hạn mà không nói phiên kế tiếp -> ghi "Nước đôi".
-- "stocks" chỉ gồm mã trong VPB, VPX, TCB, MBB, SSI được GỌI TÊN trong video; mã không nhắc thì bỏ hẳn khỏi "stocks".
-  Nhận định nắm giữ/tích luỹ chung chung không nói phiên kế tiếp -> "Nước đôi"."""
+Sau phần tóm tắt, xuống dòng ghi đúng chữ JSON: rồi một khối JSON (không markdown) theo mẫu:
+{{"vnindex": {{"call": "Tăng|Giảm|Đi ngang|Nước đôi", "t1_quote": "...", "basis": "..."}},
+ "stocks": {{"VPB": {{"call": "...", "t1_quote": "...", "basis": "..."}}}}}}
+Mục đích: chấm điểm độ chính xác cho PHIÊN GIAO DỊCH KẾ TIẾP (T+1) sau video. Quy tắc rất chặt:
+- "t1_quote": trích gần nguyên văn câu Nhật Quang nói TRỰC TIẾP về phiên kế tiếp, câu đó phải có từ chỉ thời gian
+  như "phiên mai", "ngày mai", "sáng mai", "đầu tuần", "phiên thứ Hai"... (thường ở phần trả lời câu hỏi tiêu đề cuối live).
+  Không có câu như vậy thì để "".
+- "call" chỉ được là Tăng / Giảm / Đi ngang khi có "t1_quote" và câu đó chốt RÕ MỘT kịch bản chính cho phiên kế tiếp.
+- Ghi "Nước đôi" (không chấm) khi: nói hai chiều ("tăng cũng được, giảm cũng được"); chỉ nêu điều kiện
+  ("nếu giữ được mốc X thì..."); hoặc chỉ là nhận định XU HƯỚNG TRUNG HẠN dù rất rõ ràng, ví dụ
+  "rủi ro rơi về 18", "xu thế giảm tiếp diễn", "chờ cú reset", "tuần sau còn yếu", "tích luỹ", "nắm giữ".
+- "basis": ý chính dưới 20 chữ (kể cả khi Nước đôi, để biết vì sao).
+- "stocks" chỉ gồm mã trong VPB, VPX, TCB, MBB, SSI được GỌI TÊN trong video; mã không nhắc thì bỏ hẳn."""
 
 
 def gemini(v):
@@ -194,14 +200,18 @@ def split_calls(text):
         j = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
     except ValueError:
         return summary, None
-    vn = (j.get("vnindex") or {})
-    calls = {"vnindex": {"call": vn.get("call") if vn.get("call") in CALL_VALUES else "Nước đôi",
-                         "basis": str(vn.get("basis") or "")[:120]}, "stocks": {}}
+    def clean(c):
+        call = c.get("call") if c.get("call") in CALL_VALUES else "Nước đôi"
+        quote = str(c.get("t1_quote") or "").strip()[:200]
+        out = {"call": call, "t1_quote": quote, "basis": str(c.get("basis") or "")[:120]}
+        if call != "Nước đôi" and not T1_WORDS.search(quote):
+            out["call"], out["downgraded_from"] = "Nước đôi", call   # không có câu nói rõ về phiên kế tiếp
+        return out
+    calls = {"vnindex": clean(j.get("vnindex") or {}), "stocks": {}}
     for sym, c in (j.get("stocks") or {}).items():
         sym = str(sym).upper()
         if sym in WATCH and isinstance(c, dict):
-            calls["stocks"][sym] = {"call": c.get("call") if c.get("call") in CALL_VALUES else "Nước đôi",
-                                    "basis": str(c.get("basis") or "")[:120]}
+            calls["stocks"][sym] = clean(c)
     return summary, calls
 
 
@@ -266,9 +276,12 @@ def main():
     if calls:
         entry.update(calls)
         save_call(entry)
-        c = calls["vnindex"]["call"]
-        mention = ", ".join(f"{k} {x['call']}" for k, x in calls["stocks"].items()) or "không mã nào"
-        tail = f"\n\nGhi nhận để chấm 21h: VN-Index {c}; {mention}."
+        def lab(x):
+            return x["call"] if x["call"] != "Nước đôi" else "Nước đôi/Xu hướng (không chấm)"
+        mention = ", ".join(f"{k} {lab(x)}" for k, x in calls["stocks"].items()) or "không nhắc mã nào"
+        tail = f"\n\nChấm T+1 lúc 21h: VN-Index {lab(calls['vnindex'])}; {mention}."
+        if calls["vnindex"]["t1_quote"] and calls["vnindex"]["call"] != "Nước đôi":
+            tail += f"\nCăn cứ: \"{calls['vnindex']['t1_quote']}\""
     else:
         save_call({**entry, "status": "không đọc được JSON nhận định"})
         tail = "\n\n⚠️ Không tách được nhận định để chấm điểm phiên này."
