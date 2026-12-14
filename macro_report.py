@@ -336,6 +336,88 @@ def ai_filter(items, min_score=NEWS_MIN_SCORE):
     return kept
 
 
+# ===================== DÒNG TIỀN: KHỐI NGOẠI & TỰ DOANH (CafeF) =====================
+CAFEF_FLOW = "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/"
+FLOW_SYMBOLS = ["VPB", "VPX", "TCB", "MBB", "SSI"]
+
+
+def _cafef(kind, symbol, size):
+    """kind: GDKhoiNgoai | GDTuDoanh. Trả về JSON 'Data' hoặc None."""
+    d = get_json(f"{CAFEF_FLOW}{kind}.ashx",
+                 {"Symbol": symbol, "StartDate": "", "EndDate": "", "PageIndex": 1, "PageSize": size})
+    if not d or not d.get("Success"):
+        return None
+    return d.get("Data")
+
+
+def _num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def cafef_flows(symbols=FLOW_SYMBOLS, days=5):
+    """
+    Khối ngoại & tự doanh theo mã và toàn sàn HOSE, phiên gần nhất + cộng dồn `days` phiên (đơn vị tỷ đồng).
+    Chỉ dùng số liệu CafeF trả về; mã không có dòng giao dịch trong phiên thì ghi rõ, KHÔNG tự điền số.
+    """
+    out = {"source": "CafeF (HOSE)", "market": {}, "symbols": {}}
+    # Danh sách phiên lấy theo mã thanh khoản cao (VPB luôn có giao dịch khối ngoại)
+    ref = _cafef("GDKhoiNgoai", "VPB", days)
+    if not ref or not ref.get("Data"):
+        print("CafeF khối ngoại: không lấy được dữ liệu")
+        return None
+    sessions = [r["Ngay"] for r in ref["Data"]][:days]
+    latest = ref.get("DateIndex") or sessions[0]
+    out["date"] = latest
+    tr = ref.get("TradingReport") or {}
+    fb, fs = _num(tr.get("gtMua")), _num(tr.get("gtBan"))           # đã là tỷ đồng
+    if fb is not None and fs is not None:
+        out["market"]["foreign_buy_bn"], out["market"]["foreign_sell_bn"] = fb, fs
+        out["market"]["foreign_net_bn"] = round(fb - fs, 1)
+
+    for sym in symbols:
+        info = {}
+        f = ref if sym == "VPB" else _cafef("GDKhoiNgoai", sym, days)
+        rows = (f or {}).get("Data") or []
+        if f is None:
+            info["foreign"] = "lỗi nguồn"
+        else:
+            by_date = {r["Ngay"]: r for r in rows}
+            r0 = by_date.get(latest)
+            info["foreign_net_bn"] = round(_num(r0["GTDGRong"]) / 1e9, 1) if r0 else None
+            if not r0:
+                info["foreign_note"] = f"không có giao dịch khối ngoại phiên {latest}"
+            info["foreign_net_5d_bn"] = round(sum(_num(by_date[d]["GTDGRong"]) or 0
+                                                  for d in sessions if d in by_date) / 1e9, 1)
+            if r0 and r0.get("DangSoHuu") is not None:
+                info["foreign_own_pct"] = r0["DangSoHuu"]
+        p = _cafef("GDTuDoanh", sym, days)
+        if p is None:
+            info["prop"] = "lỗi nguồn"
+        else:
+            prow = ((p.get("Data") or {}).get("ListDataTudoanh")) or []
+            pb = {r["Date"]: r for r in prow}
+            r0 = pb.get(latest)
+            if r0:
+                info["prop_net_bn"] = round(((_num(r0["GtMua"]) or 0) - (_num(r0["GtBan"]) or 0)) / 1e9, 1)
+            else:
+                info["prop_net_bn"] = 0.0
+                info["prop_note"] = f"không có giao dịch tự doanh phiên {latest}"
+            info["prop_net_5d_bn"] = round(sum(((_num(pb[d]["GtMua"]) or 0) - (_num(pb[d]["GtBan"]) or 0))
+                                               for d in sessions if d in pb) / 1e9, 1)
+            if sym == "VPB":
+                trp = p.get("TradingReport") or {}
+                if p.get("DateIndex") == latest and trp.get("TongGtMua") is not None:
+                    out["market"]["prop_net_bn"] = round(((_num(trp["TongGtMua"]) or 0)
+                                                          - (_num(trp["TongGtBan"]) or 0)) / 1e9, 1)
+        out["symbols"][sym] = info
+        time.sleep(0.3)
+    print(f"CafeF dòng tiền: phiên {latest}, {len(out['symbols'])} mã")
+    return out
+
+
 def foreign_flow_from(items):
     """Tìm số liệu khối ngoại mua/bán ròng toàn thị trường trong tiêu đề tin hôm nay (VD: 'Khối ngoại bán ròng 850 tỷ')."""
     import re
@@ -467,10 +549,13 @@ def score(data):
     add((mm.get("overnight") or 0) >= 5, -1, "Lãi suất qua đêm ≥ 5% (thanh khoản hệ thống căng)")
     add(mm.get("omo") == "bơm", +1, "NHNN bơm ròng qua OMO")
     ff = data.get("foreign_flow_market") or {}
-    try:
-        amt = float(ff.get("amount", "0").replace(".", "").replace(",", ".")) if ff.get("unit") == "tỷ" else 0
-    except ValueError:
-        amt = 0
+    if ff.get("net_bn") is not None:                       # số thật từ CafeF
+        amt = abs(ff["net_bn"])
+    else:                                                  # dự phòng: số đọc từ tiêu đề tin
+        try:
+            amt = float(ff.get("amount", "0").replace(".", "").replace(",", ".")) if ff.get("unit") == "tỷ" else 0
+        except ValueError:
+            amt = 0
     add(ff.get("side") == "bán" and amt >= 500, -1, "Khối ngoại bán ròng mạnh (≥ 500 tỷ)")
     add(ff.get("side") == "mua" and amt >= 500, +1, "Khối ngoại mua ròng mạnh (≥ 500 tỷ)")
     vni = g("VNINDEX")
@@ -489,29 +574,98 @@ def score(data):
     return pts, label, why
 
 
+# ===================== DANH MỤC CÁ NHÂN (PORTFOLIO_JSON, Secret) =====================
+# Định dạng: {"cash": 50000000, "positions": [{"symbol": "VPX", "qty": 1000, "avg_price": 33900, "stop_loss": 30000}]}
+# Danh mục KHÔNG bao giờ được in ra log (repo public) hay ghi vào file trong repo.
+
+def load_portfolio():
+    raw = os.getenv("PORTFOLIO_JSON", "").strip()
+    if not raw or DRY_RUN:
+        return None
+    try:
+        pf = json.loads(raw)
+        pos = [p for p in pf.get("positions", []) if p.get("symbol") and float(p.get("qty", 0)) > 0]
+        return {"cash": float(pf.get("cash", 0) or 0), "positions": pos}
+    except (ValueError, TypeError, AttributeError):
+        print("PORTFOLIO_JSON không đúng định dạng JSON (nội dung không in ra để bảo mật)")
+        return None
+
+
+def last_close(symbol):
+    """Giá đóng cửa gần nhất (đồng) từ VNDirect."""
+    now = int(time.time())
+    d = get_json("https://dchart-api.vndirect.com.vn/dchart/history",
+                 {"resolution": "D", "symbol": symbol, "from": now - 86400 * 15, "to": now})
+    if d and d.get("s") == "ok" and d.get("c"):
+        return round(d["c"][-1] * 1000)
+    return None
+
+
+def portfolio_view(pf):
+    """Lãi/lỗ, tỷ trọng, khoảng cách tới điểm cắt lỗ. Chỉ là phép tính, không phải khuyến nghị."""
+    rows, total_val = [], pf["cash"]
+    for p in pf["positions"]:
+        sym, qty, avg = p["symbol"].upper(), float(p["qty"]), float(p.get("avg_price") or 0)
+        price = last_close(sym)
+        if price is None:
+            rows.append({"symbol": sym, "error": "không lấy được giá"})
+            continue
+        val = qty * price
+        total_val += val
+        r = {"symbol": sym, "qty": qty, "avg": avg, "price": price, "value": val,
+             "pnl": (price - avg) * qty if avg else None,
+             "pnl_pct": (price / avg - 1) * 100 if avg else None}
+        stop = p.get("stop_loss")
+        if stop:
+            r["stop"] = float(stop)
+            r["to_stop_pct"] = (float(stop) / price - 1) * 100   # âm: còn cách bao nhiêu % trước khi chạm cắt lỗ
+            r["below_stop"] = price <= float(stop)
+        rows.append(r)
+    for r in rows:
+        if "value" in r:
+            r["weight_pct"] = r["value"] / total_val * 100 if total_val else None
+    stock_val = sum(r.get("value", 0) for r in rows)
+    return {"rows": rows, "cash": pf["cash"], "total": total_val, "stock_val": stock_val,
+            "cash_pct": pf["cash"] / total_val * 100 if total_val else None,
+            "pnl_total": sum(r["pnl"] for r in rows if r.get("pnl") is not None)}
+
+
+def portfolio_lines(pv):
+    """Các dòng hiển thị danh mục cho Telegram (HTML)."""
+    L = ["", "<b>💼 DANH MỤC (giá đóng cửa gần nhất)</b>"]
+    for r in pv["rows"]:
+        if "error" in r:
+            L.append(f"{r['symbol']}: <i>{r['error']}</i>")
+            continue
+        pnl = f"{r['pnl_pct']:+.1f}% ({r['pnl'] / 1e6:+,.1f} tr)" if r.get("pnl_pct") is not None else "n/a"
+        if not r.get("stop"):
+            stop, warn = " · <i>chưa đặt cắt lỗ</i>", ""
+        elif r["price"] <= r["stop"]:
+            stop, warn = f" · cắt lỗ {r['stop']:,.0f}", " 🔴 <b>ĐÃ THỦNG cắt lỗ</b>"
+        else:
+            stop = f" · cắt lỗ {r['stop']:,.0f} (còn {-r['to_stop_pct']:.1f}%)"
+            warn = " ⚠️ gần cắt lỗ" if r["to_stop_pct"] > -3 else ""
+        L.append(f"<b>{r['symbol']}</b> {r['price']:,.0f} | vốn {r['avg']:,.0f} | {pnl} | tỷ trọng "
+                 f"{r['weight_pct']:.0f}%{stop}{warn}")
+    L.append(f"Tiền mặt {pv['cash_pct']:.0f}% · Tổng tài sản {pv['total'] / 1e6:,.1f} tr · "
+             f"Lãi/lỗ CP {pv['pnl_total'] / 1e6:+,.1f} tr")
+    return L
+
+
 # ===================== AI NHẬN ĐỊNH (TUỲ CHỌN) =====================
-def ai_view(data, pts, label, horizon):
-    """Gọi Claude API viết nhận định ngắn. Không có key hoặc lỗi thì trả về None."""
+ANALYST_MODEL = os.getenv("ANALYST_MODEL", "") or AI_MODEL
+CRITIC_MODEL = os.getenv("CRITIC_MODEL", "") or AI_MODEL
+
+
+def ai_call(prompt, model, max_tokens=1500):
+    """Gọi Claude, trả về văn bản hoặc None."""
     if not AI_KEY:
         return None
-    prompt = (
-        f"Bạn là chuyên viên phân tích chứng khoán Việt Nam. Dữ liệu (JSON): "
-        f"{json.dumps(data, ensure_ascii=False, default=str)}\n"
-        f"Nhiệt kế quy tắc: {pts} điểm ({label}).\n\n"
-        f"Viết nhận định VN-Index cho {horizon}, tiếng Việt, ĐÚNG 4 dòng, mỗi dòng 1 câu ngắn, không markdown:\n"
-        "Dòng 1 - 'Kịch bản:' nghiêng tăng/giảm/đi ngang và vùng điểm cần chú ý (dựa trên MA20/MA50 trong dữ liệu).\n"
-        "Dòng 2 - 'Động lực:' 1-2 yếu tố quan trọng nhất (vĩ mô, dòng tiền, tin chính sách).\n"
-        "Dòng 3 - 'Danh mục:' tác động của tin trong watchlist_news_titles tới mã liên quan (VPB, VPX, TCB, MBB, SSI); "
-        "nếu không có tin thì nhận xét chung cho nhóm ngân hàng/chứng khoán.\n"
-        "Dòng 4 - 'Sai nếu:' điều kiện làm kịch bản sai.\n"
-        "Quy tắc: không nhắc lại bảng số liệu, không bịa số ngoài JSON, không khẳng định xu hướng (tăng/giảm) "
-        "của chỉ số nào nếu JSON không cho thấy thay đổi đó, không khuyến nghị mua/bán mã cụ thể."
-    )
     try:
-        r = requests.post("https://api.anthropic.com/v1/messages", timeout=60,
+        r = requests.post("https://api.anthropic.com/v1/messages", timeout=90,
                           headers={"x-api-key": AI_KEY, "anthropic-version": "2023-06-01",
                                    "content-type": "application/json"},
-                          json={"model": AI_MODEL, "max_tokens": 1500,
+                          json={"model": model, "max_tokens": max_tokens,
                                 "messages": [{"role": "user", "content": prompt}]})
         if r.status_code != 200:
             print("AI lỗi:", r.status_code, r.text[:300])
@@ -520,6 +674,61 @@ def ai_view(data, pts, label, horizon):
     except (requests.RequestException, KeyError, ValueError) as e:
         print("AI lỗi:", e)
         return None
+
+
+def _json_from(text):
+    import re
+    try:
+        return json.loads(re.search(r"\{.*\}", text, re.S).group(0))
+    except (AttributeError, ValueError, TypeError):
+        return None
+
+
+def ai_council(data, pts, label, horizon, pv, history):
+    """
+    Hội đồng 2 bước.
+      Bước 1 - Phân tích: dữ liệu cứng (vĩ mô, dòng tiền khối ngoại/tự doanh, kỹ thuật) + vị thế danh mục.
+      Bước 2 - Phản biện: đọc phân tích + lịch sử dự đoán đúng/sai, chỉ ra ít nhất 2 điểm mù/rủi ro.
+    Trả về {"market": [...], "portfolio": [...], "blind_spots": [...], "portfolio_risk": str} hoặc None.
+    Phần 'market' và 'blind_spots' không được nhắc tới vị thế cá nhân (vì được lưu vào repo public).
+    """
+    if not AI_KEY:
+        return None
+    pf_txt = "Không có dữ liệu danh mục."
+    if pv:
+        pf_txt = json.dumps([{k: v for k, v in r.items() if k != "value"} for r in pv["rows"]]
+                            + [{"cash_pct": pv["cash_pct"]}], ensure_ascii=False, default=str)
+    rules = ("Quy tắc bắt buộc: chỉ dùng số liệu có trong dữ liệu; thiếu số thì ghi 'chưa có dữ liệu', không suy đoán; "
+             "không khuyến nghị mua/bán; chỉ nêu kịch bản, mức rủi ro và điều kiện cần theo dõi. Tiếng Việt, câu ngắn.")
+    p1 = (f"Bạn là chuyên viên phân tích chứng khoán Việt Nam.\nDữ liệu thị trường (JSON): "
+          f"{json.dumps(data, ensure_ascii=False, default=str)}\n"
+          f"Nhiệt kế quy tắc: {pts} điểm ({label}).\nVị thế danh mục nhà đầu tư (JSON, bí mật): {pf_txt}\n\n"
+          f"Phân tích cho {horizon}. Trả về DUY NHẤT một JSON:\n"
+          '{"market": ["Kịch bản: ...", "Dòng tiền: ... (khối ngoại/tự doanh toàn sàn và theo mã, dùng đúng số)", '
+          '"Động lực: ...", "Sai nếu: ..."], '
+          '"portfolio": ["1 dòng cho mỗi mã đang nắm: vị thế lãi/lỗ, khoảng cách cắt lỗ, dòng tiền của mã đó, rủi ro chính"]}\n'
+          "Phần 'market' KHÔNG nhắc tới vị thế, giá vốn hay tỷ trọng của nhà đầu tư. Nếu không có danh mục thì 'portfolio' là [].\n"
+          + rules)
+    a1 = ai_call(p1, ANALYST_MODEL)
+    j1 = _json_from(a1 or "")
+    if not j1:
+        return None
+    hist = json.dumps(history, ensure_ascii=False)
+    p2 = (f"Bạn là trưởng bộ phận quản trị rủi ro, nhiệm vụ là PHẢN BIỆN bản phân tích dưới đây.\n"
+          f"Bản phân tích: {json.dumps(j1, ensure_ascii=False)}\n"
+          f"Dữ liệu thị trường (JSON): {json.dumps(data, ensure_ascii=False, default=str)}\n"
+          f"Lịch sử nhận định gần đây và kết quả đúng/sai (JSON): {hist}\n"
+          f"Vị thế danh mục (JSON, bí mật): {pf_txt}\n\n"
+          "Tìm ít nhất 2 điểm mù hoặc lý do khiến kịch bản có thể sai (ví dụ: dữ liệu thiếu/cũ, bẫy thanh khoản, "
+          "đáo hạn phái sinh, cơ cấu ETF, sự kiện Mỹ, mẫu sai lặp lại trong lịch sử). Trả về DUY NHẤT một JSON:\n"
+          '{"blind_spots": ["Điểm mù 1: ...", "Điểm mù 2: ..."], '
+          '"history_lesson": "1 câu rút ra từ các lần sai trước (hoặc \'chưa đủ lịch sử\')", '
+          '"portfolio_risk": "1-2 câu về rủi ro lớn nhất của danh mục (bỏ trống nếu không có danh mục)"}\n'
+          "'blind_spots' và 'history_lesson' KHÔNG nhắc tới vị thế, giá vốn hay tỷ trọng của nhà đầu tư.\n" + rules)
+    j2 = _json_from(ai_call(p2, CRITIC_MODEL) or "") or {}
+    return {"market": j1.get("market") or [], "portfolio": j1.get("portfolio") or [] if pv else [],
+            "blind_spots": j2.get("blind_spots") or [], "history_lesson": j2.get("history_lesson") or "",
+            "portfolio_risk": (j2.get("portfolio_risk") or "") if pv else ""}
 
 
 # ===================== ĐỐI CHIẾU DỰ BÁO =====================
@@ -631,7 +840,17 @@ def main():
     keep = {t for _, t, _ in ai_filter([(w, t, l) for _, w, t, l in wl_cand] + pol_cand)}
     wl = [x for x in wl_cand if x[2] in keep][:6]
     news = [x for x in pol_cand if x[1] in keep][:5]
-    data["foreign_flow_market"] = ff and {k: ff[k] for k in ("side", "amount", "unit")}
+    flows = cafef_flows()
+    data["flows"] = flows
+    if flows and flows["market"].get("foreign_net_bn") is not None:
+        net = flows["market"]["foreign_net_bn"]
+        data["foreign_flow_market"] = {"side": "mua" if net >= 0 else "bán", "net_bn": net,
+                                       "date": flows["date"], "source": "CafeF"}
+    else:
+        missing.append("Dòng tiền CafeF")
+        data["foreign_flow_market"] = ff and {k: ff[k] for k in ("side", "amount", "unit")}
+    pf = load_portfolio()
+    pv = portfolio_view(pf) if pf else None
     data["watchlist_news_titles"] = [f"{sym}: {t}" for sym, _, t, _ in wl]
     data["policy_news_titles"] = [t for _, t, _ in news]
     if FRED_KEY:
@@ -671,9 +890,25 @@ def main():
     if len(missing) >= 3:
         L.append(f"⚠️ Thiếu dữ liệu: {esc(', '.join(missing))}")
 
-    view = ai_view(data, pts, label, "tuần giao dịch tới" if friday else "phiên giao dịch ngày mai")
-    if view:
-        L += ["", "<b>🤖 Nhận định AI</b>", esc(view)]
+    history = [{"date": k, **{x: v.get(x) for x in ("label", "score", "result")}}
+               for k, v in sorted(preds.items()) if k < today.isoformat()][-10:]
+    council = ai_council(data, pts, label, "tuần giao dịch tới" if friday else "phiên giao dịch ngày mai",
+                         pv, history)
+    view = "\n".join(council["market"]) if council else None
+    if council and council["market"]:
+        L += ["", "<b>🤖 Nhận định (bước 1: phân tích)</b>"] + [esc(x) for x in council["market"]]
+    if council and council["blind_spots"]:
+        L += ["", "<b>🛡 Phản biện (bước 2)</b>"] + [esc(x) for x in council["blind_spots"]]
+        if council["history_lesson"]:
+            L.append("Bài học: " + esc(council["history_lesson"]))
+
+    if pv:
+        L += portfolio_lines(pv)
+        if council and council["portfolio"]:
+            L += [esc(x) for x in council["portfolio"]]
+        if council and council["portfolio_risk"]:
+            L.append("⚠️ " + esc(council["portfolio_risk"]))
+        L.append("<i>Phép tính tự động trên dữ liệu anh khai báo, không phải khuyến nghị mua/bán.</i>")
 
     # ---------- 3. Việt Nam ----------
     L += ["", "<b>🇻🇳 VIỆT NAM</b>"]
@@ -684,8 +919,27 @@ def main():
         p5 = f"5 phiên {vni['pct5']:+.1f}% · " if vni.get("pct5") is not None else ""
         vol = f" · KL {vni['vol_vs_avg']:.1f}x TB20" if vni.get("vol_vs_avg") else ""
         L.append(f"  {p5}{trend_txt} MA20 {vni['ma20']:,.0f}{ma50}{vol}")
-    if ff:
-        L.append(f"Khối ngoại {ff['side']} ròng {ff['amount']} {ff['unit']} <i>({ff['time']:%d/%m})</i>")
+    if flows:
+        m = flows["market"]
+        parts = []
+        if m.get("foreign_net_bn") is not None:
+            parts.append(f"NN {m['foreign_net_bn']:+,.1f} tỷ")
+        if m.get("prop_net_bn") is not None:
+            parts.append(f"Tự doanh {m['prop_net_bn']:+,.1f} tỷ")
+        L.append(f"<b>💸 Dòng tiền phiên {flows['date'][:5]}</b> <i>(CafeF)</i>")
+        if parts:
+            L.append("  HOSE: " + " · ".join(parts))
+        for sym, i in flows["symbols"].items():
+            fn = (f"NN {i['foreign_net_bn']:+,.1f} (5p {i['foreign_net_5d_bn']:+,.1f})"
+                  if i.get("foreign_net_bn") is not None else ("NN " + (i.get("foreign") or "không GD")))
+            pn = (f"TD {i['prop_net_bn']:+,.1f} (5p {i['prop_net_5d_bn']:+,.1f})"
+                  if "prop_net_bn" in i else "TD " + i.get("prop", "n/a"))
+            if i.get("prop_note"):
+                pn = f"TD không GD (5p {i.get('prop_net_5d_bn', 0):+,.1f})"
+            L.append(f"  {sym}: {fn} · {pn}")
+        L.append("  <i>đơn vị tỷ đồng, 5p = cộng dồn 5 phiên</i>")
+    elif ff:
+        L.append(f"Khối ngoại {ff['side']} ròng {ff['amount']} {ff['unit']} <i>({ff['time']:%d/%m}, theo tin)</i>")
     if mm:
         on = f"{mm['overnight']:.2f}%" if mm["overnight"] is not None else "n/a"
         L.append(f"Qua đêm liên NH {on} · OMO NHNN {mm['omo']} ròng {mm['omo_bn']} tỷ <i>(tin {mm['session']})</i>")
@@ -746,10 +1000,18 @@ def main():
                "foreign_flow_market": data.get("foreign_flow_market"),
                "markets": {k: {"last": round(v["last"], 2), "pct": round(v["pct"], 2)}
                            for k, v in data.items() if isinstance(v, dict) and "pct" in v and "last" in v and k != "VNINDEX"},
+               "flows": flows,
+               "ai_critic": {"blind_spots": council["blind_spots"], "history_lesson": council["history_lesson"]}
+               if council else None,
                "watchlist_news": data["watchlist_news_titles"], "policy_news": data["policy_news_titles"],
                "us_events": [f"{t:%d/%m %H:%M} {n}" for t, n in us_ev if t]}
         with open("latest_context.json", "w", encoding="utf-8") as f:
             json.dump(ctx, f, ensure_ascii=False, indent=1, default=str)
+        if flows:   # lưu dòng tiền theo phiên vào repo (dữ liệu thị trường công khai)
+            os.makedirs("flows", exist_ok=True)
+            dd, mo, yy = flows["date"].split("/")
+            with open(f"flows/{yy}-{mo}-{dd}.json", "w", encoding="utf-8") as f:
+                json.dump(flows, f, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@
  *   CHAT_ID             (Text)    chỉ trả lời chat này, người lạ nhắn sẽ bị bỏ qua
  *   AI_MODEL            (Text, tuỳ chọn) mặc định claude-opus-5-5
  *   GITHUB_TOKEN        (Secret)  token GitHub fine-grained, chỉ quyền Actions: Read and write cho repo stock-bot
+ *   PORTFOLIO_JSON      (Secret, tuỳ chọn) danh mục: {"cash":..., "positions":[{"symbol","qty","avg_price","stop_loss"}]}
  *
  * Lịch chạy (Settings -> Trigger events -> Cron Triggers, giờ UTC, thứ 2-6):
  *   40 1 * * MON-FRI   -> 8:40 VN  ca sáng   (stock_bot.yml)
@@ -21,6 +22,7 @@
  */
 
 const CONTEXT_URL = "https://raw.githubusercontent.com/hoanghung11090-jpg/stock-bot/main/latest_context.json";
+const PRED_URL = "https://raw.githubusercontent.com/hoanghung11090-jpg/stock-bot/main/predictions.json";
 const WATCHLIST = ["VNINDEX", "VPB", "VPX", "TCB", "MBB", "SSI"];
 const GITHUB_REPO = "hoanghung11090-jpg/stock-bot";
 // Giờ UTC của lịch -> workflow (nhận diện theo giờ chạy, không phụ thuộc cách Cloudflare ghi chuỗi cron)
@@ -102,18 +104,24 @@ async function handle(env, msg) {
     if (img) content.push({ type: "image", source: { type: "base64", media_type: img.type, data: img.data } });
   }
 
-  const [context, quotes] = await Promise.all([loadContext(), liveQuotes()]);
+  const [context, quotes, history] = await Promise.all([loadContext(), liveQuotes(), loadHistory()]);
+  const portfolio = await portfolioSummary(env, quotes);
   content.push({
     type: "text",
     text:
       `Bối cảnh thị trường (bản tin gần nhất, JSON): ${JSON.stringify(context)}\n` +
-      `Giá hiện tại danh mục (JSON, giá nghìn đồng): ${JSON.stringify(quotes)}\n\n` +
+      `Giá hiện tại danh mục (JSON, giá nghìn đồng): ${JSON.stringify(quotes)}\n` +
+      `3 nhận định gần nhất của bot và kết quả đúng/sai (JSON): ${JSON.stringify(history)}\n` +
+      `Vị thế thật của nhà đầu tư (JSON, giá đồng; pnl_pct = lãi/lỗ %, to_stop_pct âm = còn cách cắt lỗ bao nhiêu %, ` +
+      `below_stop = đã thủng cắt lỗ): ${portfolio ? JSON.stringify(portfolio) : "chưa khai báo"}\n\n` +
       `Tin/câu hỏi của nhà đầu tư: ${text || "(xem ảnh đính kèm)"}\n\n` +
       "Trả lời bằng tiếng Việt, ngắn gọn, không markdown, tối đa ~12 dòng, theo cấu trúc:\n" +
       "Tóm tắt: nội dung chính của tin (1-2 câu).\n" +
       "Tác động: tới thị trường chung và từng mã liên quan trong danh mục VPB, VPX, TCB, MBB, SSI (tích cực/tiêu cực/trung tính, vì sao).\n" +
       "Mức độ: ngắn hạn hay dài hạn, mạnh hay yếu.\n" +
       "Cần theo dõi: 1-2 dấu hiệu xác nhận hoặc phủ định.\n" +
+      "Vị thế: nếu câu hỏi liên quan mã đang nắm hoặc việc mua/bán thêm, nêu lãi/lỗ hiện tại, tỷ trọng, khoảng cách cắt lỗ " +
+      "và rủi ro tập trung (tỷ trọng một mã/nhóm ngân hàng); chỉ nêu dữ kiện và rủi ro, không quyết định thay nhà đầu tư.\n" +
       "Quy tắc: phân biệt rõ dữ kiện trong tin và nhận định của bạn; không bịa số liệu; nếu không chắc thì nói không chắc; " +
       "không khuyến nghị mua/bán cụ thể.",
   });
@@ -142,6 +150,44 @@ async function askClaude(env, content) {
   return j.content.map((b) => b.text || "").join("").trim();
 }
 
+async function loadHistory() {
+  try {
+    const r = await fetch(PRED_URL, { cf: { cacheTtl: 300 } });
+    if (!r.ok) return [];
+    const p = await r.json();
+    return Object.keys(p).sort().slice(-3).map((d) => ({ date: d, ...p[d] }));
+  } catch (e) {
+    return [];
+  }
+}
+
+async function portfolioSummary(env, quotes) {
+  // Danh mục chỉ nằm trong Secret của Worker, không ghi ra đâu khác
+  if (!env.PORTFOLIO_JSON) return null;
+  let pf;
+  try { pf = JSON.parse(env.PORTFOLIO_JSON); } catch (e) { return { error: "PORTFOLIO_JSON sai định dạng" }; }
+  const positions = (pf.positions || []).filter((p) => p.symbol && p.qty > 0);
+  const extra = positions.map((p) => p.symbol.toUpperCase()).filter((s) => !(s in quotes));
+  if (extra.length) Object.assign(quotes, await liveQuotes(extra));
+  const cash = Number(pf.cash || 0);
+  const rows = positions.map((p) => {
+    const sym = p.symbol.toUpperCase(), q = quotes[sym];
+    if (!q) return { symbol: sym, error: "không lấy được giá" };
+    const price = Math.round(q.price * 1000), avg = Number(p.avg_price || 0), qty = Number(p.qty);
+    const r = { symbol: sym, qty, avg_price: avg, price, value: qty * price,
+                pnl_pct: avg ? +((price / avg - 1) * 100).toFixed(1) : null };
+    if (p.stop_loss) {
+      r.stop_loss = Number(p.stop_loss);
+      r.to_stop_pct = +((r.stop_loss / price - 1) * 100).toFixed(1);
+      r.below_stop = price <= r.stop_loss;
+    }
+    return r;
+  });
+  const total = cash + rows.reduce((a, r) => a + (r.value || 0), 0);
+  rows.forEach((r) => { if (r.value) r.weight_pct = +(r.value / total * 100).toFixed(1); });
+  return { positions: rows, cash_pct: total ? +(cash / total * 100).toFixed(1) : null };
+}
+
 async function loadContext() {
   try {
     const r = await fetch(CONTEXT_URL, { cf: { cacheTtl: 300 } });
@@ -151,11 +197,11 @@ async function loadContext() {
   }
 }
 
-async function liveQuotes() {
+async function liveQuotes(symbols = WATCHLIST) {
   // Giá gần nhất + % ngày từ VNDirect (nếu nguồn chặn thì bỏ qua)
   const now = Math.floor(Date.now() / 1000);
   const out = {};
-  await Promise.all(WATCHLIST.map(async (s) => {
+  await Promise.all(symbols.map(async (s) => {
     try {
       const r = await fetch(`https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=${s}&from=${now - 864000}&to=${now}`,
         { headers: { "User-Agent": "Mozilla/5.0" } });
