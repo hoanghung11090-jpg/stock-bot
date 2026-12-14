@@ -185,8 +185,11 @@ NEWS_KEYWORDS = ["nhnn", "ngân hàng nhà nước", "lãi suất", "tỷ giá",
                  "thông tư", "công văn", "ủy ban chứng khoán", "ubcknn", "nâng hạng", "ftse", "msci", "fed",
                  "khối ngoại", "margin", "tín dụng", "đầu tư công", "thuế", "gdp", "cpi", "pmi", "vn-index",
                  "thanh tra", "room", "trái phiếu", "omo", "tín phiếu"]
+# Lớp lọc 1 (không tốn tiền): tin PR, quảng cáo, bảng lãi suất tiết kiệm
 NEWS_EXCLUDE = ["ưu đãi", "đồng hành", "khuyến mãi", "top50", "top 50", "top 10", "privilege", "giá vàng",
-                "vinh danh", "giải thưởng", "giành cú đúp", "forbes", "euromoney", "trải nghiệm"]
+                "vinh danh", "tôn vinh", "giải thưởng", "giành cú đúp", "forbes", "euromoney", "trải nghiệm",
+                "tri ân", "ra mắt thẻ", "hoàn tiền", "quà tặng", "minigame", "sự kiện ra mắt", "diamond",
+                "beyond success", "chung tay", "trao tặng", "từ thiện", "thịnh vượng của"]
 
 
 # Báo Điện tử Chính phủ không có RSS: đọc trực tiếp trang chuyên mục.
@@ -265,7 +268,9 @@ BANK_NAMES = ["vietcombank", "bidv", "vietinbank", "agribank", "mb", "vpbank", "
               "shb", "hdbank", "acb", "vib", "tpbank", "ocb", "msb", "lpbank"]
 # Tin tổng hợp nhiều ngân hàng (bảng lãi suất, so sánh tiền gửi...) không phải tin riêng của mã
 GENERIC_PATTERNS = [r"lãi suất ngân hàng (ngày|hôm nay)", r"nhận được bao nhiêu", r"gửi tiết kiệm",
-                    r"ngân hàng nào", r"lãi suất tiết kiệm", r"top \d+"]
+                    r"ngân hàng nào", r"lãi suất tiết kiệm", r"top \d+", r"bảng lãi suất",
+                    r"lãi suất .{0,40}mới nhất", r"kỳ hạn nào", r"hưởng lãi cao nhất", r"gửi \d+ (triệu|tỷ)",
+                    r"lãi suất ngân hàng [a-zà-ỹ]+ (tháng|mới)"]
 
 
 def watchlist_news(items, limit=10):
@@ -283,6 +288,52 @@ def watchlist_news(items, limit=10):
                 out.append((sym, when, title, link))
                 break
     return out[:limit]
+
+
+NEWS_FILTER_MODEL = os.getenv("NEWS_FILTER_MODEL", "") or "claude-haiku-5-5"
+NEWS_MIN_SCORE = 3
+_score_cache = {}
+
+
+def score_news(titles):
+    """
+    Lớp lọc 2: Claude Haiku (rẻ nhất) chấm mức tác động của từng tiêu đề tới TTCK VN / danh mục, thang 1-5.
+    Trả về {tiêu đề: điểm}. Không có khoá hoặc lỗi -> trả {} (giữ nguyên kết quả lọc từ khoá).
+    """
+    todo = [t for t in dict.fromkeys(titles) if t not in _score_cache]
+    if todo and AI_KEY:
+        numbered = "\n".join(f"{i + 1}. {t}" for i, t in enumerate(todo[:60]))
+        prompt = ("Chấm điểm mức độ tác động của từng tiêu đề tin tới thị trường chứng khoán Việt Nam "
+                  "hoặc các mã VPB, VPX, TCB, MBB, SSI, thang 1-5:\n"
+                  "5 = chính sách/số liệu vĩ mô lớn, sự kiện doanh nghiệp trọng yếu (phát hành, kết quả kinh doanh, thanh tra);\n"
+                  "3 = có liên quan, ảnh hưởng vừa; 1 = PR, quảng cáo, giải thưởng, bảng lãi suất tiết kiệm, tin đời sống.\n"
+                  "Chỉ trả về JSON dạng mảng số nguyên theo đúng thứ tự, không giải thích.\n\n" + numbered)
+        try:
+            r = requests.post("https://api.anthropic.com/v1/messages", timeout=40,
+                              headers={"x-api-key": AI_KEY, "anthropic-version": "2023-06-01",
+                                       "content-type": "application/json"},
+                              json={"model": NEWS_FILTER_MODEL, "max_tokens": 400,
+                                    "messages": [{"role": "user", "content": prompt}]})
+            if r.status_code == 200:
+                import re
+                txt = "".join(b.get("text", "") for b in r.json()["content"])
+                scores = json.loads(re.search(r"\[[\d,\s]*\]", txt).group(0))
+                for t, sc in zip(todo, scores):
+                    _score_cache[t] = int(sc)
+            else:
+                print("Lọc tin AI lỗi:", r.status_code, r.text[:200])
+        except Exception as e:  # noqa: BLE001 - lọc AI lỗi thì vẫn dùng kết quả lọc từ khoá
+            print("Lọc tin AI lỗi:", e)
+    return {t: _score_cache[t] for t in titles if t in _score_cache}
+
+
+def ai_filter(items, min_score=NEWS_MIN_SCORE):
+    """Bỏ tin bị Haiku chấm dưới ngưỡng. Tin chưa được chấm (do lỗi) thì giữ lại."""
+    scores = score_news([t for _, t, _ in items])
+    kept = [it for it in items if scores.get(it[1], min_score) >= min_score]
+    if scores:
+        print(f"Lọc tin AI: giữ {len(kept)}/{len(items)} tin (ngưỡng {min_score}/5)")
+    return kept
 
 
 def foreign_flow_from(items):
@@ -574,9 +625,12 @@ def main():
     feed = fetch_feed_items(now)
     if not feed:
         missing.append("Tin tức")
-    wl = watchlist_news(feed, limit=6)
-    news = policy_news_from(feed, limit=5)
-    ff = foreign_flow_from(feed)
+    ff = foreign_flow_from(feed)                          # số liệu khối ngoại lấy trước khi lọc
+    wl_cand = watchlist_news(feed, limit=15)
+    pol_cand = policy_news_from(feed, limit=15)
+    keep = {t for _, t, _ in ai_filter([(w, t, l) for _, w, t, l in wl_cand] + pol_cand)}
+    wl = [x for x in wl_cand if x[2] in keep][:6]
+    news = [x for x in pol_cand if x[1] in keep][:5]
     data["foreign_flow_market"] = ff and {k: ff[k] for k in ("side", "amount", "unit")}
     data["watchlist_news_titles"] = [f"{sym}: {t}" for sym, _, t, _ in wl]
     data["policy_news_titles"] = [t for _, t, _ in news]

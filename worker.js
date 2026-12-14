@@ -9,14 +9,34 @@
  *   ANTHROPIC_API_KEY   (Secret)  khoá Claude API
  *   CHAT_ID             (Text)    chỉ trả lời chat này, người lạ nhắn sẽ bị bỏ qua
  *   AI_MODEL            (Text, tuỳ chọn) mặc định claude-opus-5-5
+ *   GITHUB_TOKEN        (Secret)  token GitHub fine-grained, chỉ quyền Actions: Read and write cho repo stock-bot
+ *
+ * Lịch chạy (Settings -> Trigger events -> Cron Triggers, giờ UTC, thứ 2-6):
+ *   40 1 * * MON-FRI   -> 8:40 VN  ca sáng   (stock_bot.yml)
+ *   40 5 * * MON-FRI   -> 12:40 VN ca chiều  (stock_bot.yml)
+ *   45 13 * * MON-FRI  -> 20:45 VN bản tin   (macro.yml)
+ * Cloudflare chạy đúng giờ rồi gọi workflow_dispatch của GitHub (thay cho cron của GitHub vốn hay trễ hàng giờ).
  *
  * Sau khi deploy, mở https://<tên-worker>.<tài-khoản>.workers.dev/setup một lần để đăng ký webhook với Telegram.
  */
 
 const CONTEXT_URL = "https://raw.githubusercontent.com/hoanghung11090-jpg/stock-bot/main/latest_context.json";
 const WATCHLIST = ["VNINDEX", "VPB", "VPX", "TCB", "MBB", "SSI"];
+const GITHUB_REPO = "hoanghung11090-jpg/stock-bot";
+const CRON_TO_WORKFLOW = {
+  "40 1 * * MON-FRI": "stock_bot.yml",
+  "40 5 * * MON-FRI": "stock_bot.yml",
+  "45 13 * * MON-FRI": "macro.yml",
+};
 
 export default {
+  // Cloudflare Cron Triggers: kích hoạt workflow GitHub đúng giờ
+  async scheduled(event, env, ctx) {
+    const wf = CRON_TO_WORKFLOW[event.cron];
+    if (!wf) return;
+    ctx.waitUntil(dispatchWorkflow(env, wf));
+  },
+
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const hookPath = "/hook/" + (await sha256(env.TELEGRAM_BOT_TOKEN || "")).slice(0, 24);
@@ -43,6 +63,29 @@ export default {
     return new Response("Stock bot worker is running.");
   },
 };
+
+async function dispatchWorkflow(env, workflow) {
+  // Thử lại 3 lần; vẫn lỗi thì báo về Telegram để biết bot không chạy
+  let last = "";
+  for (let i = 0; i < 3; i++) {
+    const r = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/actions/workflows/${workflow}/dispatches`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "stock-bot-worker",
+      },
+      body: JSON.stringify({ ref: "main" }),
+    });
+    if (r.status === 204) return;
+    last = `${r.status} ${(await r.text()).slice(0, 150)}`;
+    await new Promise((res) => setTimeout(res, 5000));
+  }
+  if (env.CHAT_ID) {
+    await reply(env, env.CHAT_ID, `⚠️ Không kích hoạt được ${workflow} trên GitHub: ${last}`);
+  }
+}
 
 async function handle(env, msg) {
   const chatId = msg.chat.id;

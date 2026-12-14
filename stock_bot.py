@@ -288,10 +288,13 @@ def news_watch(now):
         news_ready = True
     if not fresh:
         return
-    wl = mr.watchlist_news(fresh, limit=5)
+    wl_cand = mr.watchlist_news(fresh, limit=10)
+    pol_cand = [(w, t, l) for w, t, l in mr.policy_news_from(fresh, limit=10)
+                if any(k in t.lower() for k in mr.PRIORITY_KEYWORDS)]
+    keep = {t for _, t, _ in mr.ai_filter([(w, t, l) for _, w, t, l in wl_cand] + pol_cand)}
+    wl = [x for x in wl_cand if x[2] in keep][:5]
     wl_titles = {t for _, _, t, _ in wl}
-    pol = [(w, t, l) for w, t, l in mr.policy_news_from(fresh, limit=5)
-           if t not in wl_titles and any(k in t.lower() for k in mr.PRIORITY_KEYWORDS)]
+    pol = [x for x in pol_cand if x[1] in keep and x[1] not in wl_titles][:5]
     if not wl and not pol:
         return
     lines = ["📰 TIN MỚI"]
@@ -337,8 +340,14 @@ def run_github_shift():
       - Ca chiều: chờ tới 13:00, quét tới 14:45, chờ 15:05 lưu snapshot + gửi tóm tắt rồi thoát.
     """
     print("GitHub Actions - bắt đầu ca:", datetime.now(TZ).strftime("%d/%m %H:%M"))
-    if datetime.now(TZ).weekday() >= 5:
+    now0 = datetime.now(TZ)
+    if now0.weekday() >= 5:
         print("Cuối tuần, thoát.")
+        return
+    t0 = (now0.hour, now0.minute)
+    # Chặn ca bị kích hoạt sai giờ (tránh chờ vô ích rồi hết thời gian chạy trước giờ mở cửa)
+    if t0 < (8, 25) or (11, 30) <= t0 < (12, 25) or t0 > (15, 30):
+        print("Ca được gọi ngoài khung giờ hợp lệ, thoát.")
         return
     announced = False
     scans = 0
