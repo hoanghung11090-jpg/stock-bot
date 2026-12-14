@@ -57,6 +57,11 @@ last_sent = {}   # key cảnh báo -> thời điểm gửi gần nhất
 limit_state = {} # mã -> {"date", "hit_ceil", "hit_floor"}: đã chạm trần/sàn trong phiên chưa
 latest = {}      # mã -> dữ liệu mới nhất (dùng cho snapshot)
 
+# Chốt chặn im lặng: nguồn giá lỗi liên tiếp thì báo Telegram, không để bot "chết lặng"
+FAIL_SCANS_ALERT = 3     # số lượt quét lỗi liên tiếp (mỗi lượt ~30-60 giây) trước khi cảnh báo
+ALERT_MUTE_MIN = 30      # sau khi cảnh báo, không nhắc lại trong 30 phút
+health = {"fail_scans": 0, "since": None, "muted_until": None, "alerted": False}
+
 
 # ===================== DỮ LIỆU =====================
 def fetch_daily(symbol, now):
@@ -307,9 +312,37 @@ def news_watch(now):
 
 
 # ===================== VÒNG LẶP =====================
+def check_health(now, failed):
+    """
+    Một lượt quét bị tính là lỗi khi quá nửa số mã không lấy được giá từ mọi nguồn.
+    Lỗi {FAIL_SCANS_ALERT} lượt liên tiếp -> cảnh báo, rồi im {ALERT_MUTE_MIN} phút; có lại dữ liệu -> báo phục hồi.
+    """
+    if len(failed) * 2 > len(SYMBOLS):
+        health["fail_scans"] += 1
+        health["since"] = health["since"] or now
+        muted = health["muted_until"] and now < health["muted_until"]
+        if health["fail_scans"] >= FAIL_SCANS_ALERT and not muted:
+            down = ", ".join(n for n, _, _ in SOURCES)
+            mins = int((now - health["since"]).total_seconds() // 60)
+            send(f"⚠️ MẤT NGUỒN GIÁ từ {health['since']:%H:%M} (~{mins} phút, {health['fail_scans']} lượt quét liên tiếp)\n"
+                 f"Mã lỗi: {', '.join(failed)}\nNguồn đã thử: {down}\n"
+                 f"Trong lúc này bot KHÔNG thể cảnh báo giá. Nhắc lại sau {ALERT_MUTE_MIN} phút nếu chưa khắc phục.",
+                 markdown=False)
+            health["muted_until"] = now + timedelta(minutes=ALERT_MUTE_MIN)
+            health["alerted"] = True
+    else:
+        if health["alerted"]:
+            mins = int((now - health["since"]).total_seconds() // 60)
+            send(f"✅ Nguồn giá hoạt động lại lúc {now:%H:%M} (gián đoạn ~{mins} phút).", markdown=False)
+        health.update(fail_scans=0, since=None, muted_until=None, alerted=False)
+
+
 def scan(now, notify=True):
+    failed = []
     for sym in SYMBOLS:
         d = fetch_daily(sym, now)
+        if not d:
+            failed.append(sym)
         a = analyze(sym, d, now) if d else None
         if not a:
             continue
@@ -323,6 +356,8 @@ def scan(now, notify=True):
         if fresh and notify:
             send(format_msg(a, fresh))
         time.sleep(0.5)   # giãn cách giữa các mã, tránh bị chặn
+    if notify:
+        check_health(now, failed)
 
 
 def save_snapshot(now):

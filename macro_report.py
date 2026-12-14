@@ -860,6 +860,94 @@ def perf_line(perf, need=30):
     return line
 
 
+# ===================== CHẤM ĐIỂM NHẬT QUANG =====================
+CALLS_FILE = "broker_calls.json"
+FLAT_BAND = {"VNINDEX": 0.3}     # % — "Đi ngang" đúng khi |biến động| nhỏ hơn ngưỡng này
+FLAT_BAND_STOCK = 1.0
+
+
+def day_pct(symbol, date_iso):
+    """% thay đổi giá đóng cửa của `symbol` trong phiên `date_iso` (VNDirect). None nếu không có."""
+    now = int(time.time())
+    d = get_json("https://dchart-api.vndirect.com.vn/dchart/history",
+                 {"resolution": "D", "symbol": symbol, "from": now - 86400 * 20, "to": now})
+    if not d or d.get("s") != "ok" or len(d.get("c") or []) < 2:
+        return None
+    days = [datetime.fromtimestamp(t, TZ).date().isoformat() for t in d["t"]]
+    if date_iso not in days:
+        return None
+    i = days.index(date_iso)
+    return round((d["c"][i] / d["c"][i - 1] - 1) * 100, 2) if i > 0 else None
+
+
+def judge(call, pct, band):
+    """Tăng = đóng cửa tăng, Giảm = đóng cửa giảm, Đi ngang = |%| < ngưỡng. Nước đôi / thiếu giá -> không chấm."""
+    if call not in ("Tăng", "Giảm", "Đi ngang") or pct is None:
+        return None
+    ok = pct > 0 if call == "Tăng" else pct < 0 if call == "Giảm" else abs(pct) < band
+    return "Đúng" if ok else "Sai"
+
+
+def score_broker(vni, today_iso):
+    """Chấm nhận định Nhật Quang của phiên hôm nay bằng giá đóng cửa thật. Trả về các dòng hiển thị (HTML)."""
+    try:
+        with open(CALLS_FILE, encoding="utf-8") as f:
+            calls = json.load(f)
+    except (OSError, ValueError):
+        calls = {}
+    L = ["", "<b>🎯 Chấm điểm Nhật Quang hôm nay</b>"]
+    e = calls.get(today_iso)
+    session_done = bool(vni and vni["date"] == today_iso)
+    if not e:
+        L.append("Chưa có nhận định cho phiên này (module 7h chưa chạy hoặc chưa lưu).")
+        if calls:   # đã có lịch sử mà hôm nay thiếu -> module 7h có vấn đề
+            issue("Nhận định Nhật Quang (không có bản ghi hôm nay)")
+    elif e.get("status") != "ok":
+        L.append(f"Không chấm: {esc(e.get('status'))}.")
+    elif not session_done:
+        L.append("Chưa có giá đóng cửa phiên hôm nay, để chấm sau.")
+    else:
+        if "scored" not in e:
+            sc = {}
+            vc = e["vnindex"]["call"]
+            sc["vnindex"] = {"call": vc, "pct": round(vni["pct"], 2),
+                             "result": judge(vc, vni["pct"], FLAT_BAND["VNINDEX"])}
+            sc["stocks"] = {}
+            for sym, c in e.get("stocks", {}).items():
+                pct = day_pct(sym, today_iso) if c["call"] in ("Tăng", "Giảm", "Đi ngang") else None
+                if c["call"] in ("Tăng", "Giảm", "Đi ngang") and pct is None:
+                    issue(f"Giá đóng cửa {sym} để chấm Nhật Quang")
+                sc["stocks"][sym] = {"call": c["call"], "pct": pct, "result": judge(c["call"], pct, FLAT_BAND_STOCK)}
+            e["scored"] = sc
+            if not DRY_RUN:
+                with open(CALLS_FILE, "w", encoding="utf-8") as f:
+                    json.dump(calls, f, ensure_ascii=False, indent=1)
+        sc = e["scored"]
+
+        def show(name, x):
+            if x["result"] is None:
+                return f"{name}: {x['call']} → không chấm" + (" (nước đôi)" if x["call"] == "Nước đôi" else " (thiếu giá)")
+            mark = "✅ Đúng" if x["result"] == "Đúng" else "❌ Sai"
+            return f"{name}: {x['call']} → {x['pct']:+.2f}% {mark}"
+        L.append(show("VN-Index", sc["vnindex"]))
+        L += [show(sym, x) for sym, x in sc["stocks"].items()]
+        if not sc["stocks"]:
+            L.append("Không nhắc tên mã nào trong 5 mã.")
+    # Tích luỹ toàn bộ lịch sử
+    vn = [x["scored"]["vnindex"] for x in calls.values() if x.get("scored") and x["scored"]["vnindex"]["result"]]
+    st = [y for x in calls.values() if x.get("scored") for y in x["scored"]["stocks"].values() if y["result"]]
+
+    def r(xs):
+        h = sum(x["result"] == "Đúng" for x in xs)
+        return f"{h}/{len(xs)} ({h / len(xs) * 100:.0f}%)" if xs else "chưa có"
+    base = sum(x["pct"] > 0 for x in vn)   # cùng các phiên đó, nếu lúc nào cũng đoán "Tăng"
+    L.append(f"Tích luỹ: VN-Index đúng {r(vn)} phiên · Mã đúng {r(st)} lượt"
+             + (f" · Cơ sở 'luôn đoán Tăng' {base}/{len(vn)} ({base / len(vn) * 100:.0f}%)" if vn else ""))
+    if len(vn) < 30:
+        L.append(f"<i>Mới {len(vn)} phiên có chấm, cần ≥30 phiên để đánh giá độ uy tín.</i>")
+    return L
+
+
 # ===================== TIN NHẮN =====================
 def esc(t):
     """Escape cho Telegram HTML."""
@@ -1089,6 +1177,7 @@ def main():
     L.append("<i>Thang điểm: mỗi tín hiệu ±1, cộng lại. ≥ +2 Rủi ro thấp · −1…+1 Trung bình · ≤ −2 Rủi ro cao. "
              "MA20/MA50 = giá TB 20/50 phiên.</i>")
     L.append("🎯 Hiệu suất điểm rủi ro vs VN-Index phiên sau: " + esc(perf_line(perf)))
+    L += score_broker(vni, today.isoformat())
     # Dữ liệu cũ (CafeF chưa cập nhật phiên hôm nay) cũng tính là nguồn lỗi
     if flows and vni and flows.get("date"):
         dd, mo, yy = flows["date"].split("/")

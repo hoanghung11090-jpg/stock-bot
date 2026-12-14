@@ -12,6 +12,7 @@ import re
 import sys
 import time
 import datetime as dt
+import json
 import xml.etree.ElementTree as ET
 
 import requests
@@ -24,6 +25,8 @@ VN = dt.timezone(dt.timedelta(hours=7))
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
       "media": "http://search.yahoo.com/mrss/"}
 UA = {"User-Agent": "Mozilla/5.0"}
+CALLS_FILE = "broker_calls.json"   # nhận định của Nhật Quang theo ngày giao dịch, macro_report.py chấm lúc 21h
+CALL_VALUES = {"Tăng", "Giảm", "Đi ngang", "Nước đôi"}
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 # Thử lần lượt; model nào không tồn tại (404) thì sang model sau
 MODELS = [m for m in [os.getenv("GEMINI_MODEL"), "gemini-flash-latest", "gemini-2.5-flash"] if m]
@@ -116,7 +119,18 @@ Không nêu mốc thì ghi "Không nêu mốc cụ thể".
 3) Soi 5 mã
 Đúng 5 dòng theo thứ tự VPB, VPX, TCB, MBB, SSI dạng "MÃ: nhận định ngắn".
 Mã không được gọi tên trong video ghi đúng "MÃ: Không nhắc tới".
-Chỉ nói chung nhóm ngành mà không gọi tên mã thì ghi "MÃ: Không nhắc tên (nhóm ...: ...)"."""
+Chỉ nói chung nhóm ngành mà không gọi tên mã thì ghi "MÃ: Không nhắc tên (nhóm ...: ...)".
+
+Sau phần tóm tắt, xuống dòng ghi đúng chữ JSON: rồi một khối JSON (không markdown) ghi nhận định cho
+PHIÊN GIAO DỊCH KẾ TIẾP sau video, theo mẫu:
+{{"vnindex": {{"call": "Tăng|Giảm|Đi ngang|Nước đôi", "basis": "trích ý chính, dưới 20 chữ"}},
+ "stocks": {{"VPB": {{"call": "...", "basis": "..."}}}}}}
+Quy tắc chấm "call":
+- Chỉ ghi Tăng / Giảm / Đi ngang khi Nhật Quang CHỐT RÕ kịch bản chính cho phiên kế tiếp.
+- Nói cả hai chiều ("tăng cũng được, giảm cũng được"), chỉ nêu điều kiện ("nếu giữ được mốc X thì..."),
+  hoặc chỉ nói xu hướng trung/dài hạn mà không nói phiên kế tiếp -> ghi "Nước đôi".
+- "stocks" chỉ gồm mã trong VPB, VPX, TCB, MBB, SSI được GỌI TÊN trong video; mã không nhắc thì bỏ hẳn khỏi "stocks".
+  Nhận định nắm giữ/tích luỹ chung chung không nói phiên kế tiếp -> "Nước đôi"."""
 
 
 def gemini(v):
@@ -129,7 +143,7 @@ def gemini(v):
              "video_metadata": {"fps": 0.1}},
             {"text": prompt_for(v)},
         ]}],
-        "generationConfig": {"maxOutputTokens": 2048, "temperature": 0.2,
+        "generationConfig": {"maxOutputTokens": 4096, "temperature": 0.2,
                              "mediaResolution": "MEDIA_RESOLUTION_LOW"},
     }
     last = ""
@@ -170,6 +184,46 @@ def gemini(v):
     return None, last
 
 
+def split_calls(text):
+    """Tách khối JSON nhận định ra khỏi phần tóm tắt. Trả về (tóm tắt, dict nhận định hoặc None)."""
+    i = text.rfind("JSON:")
+    if i < 0:
+        return text.strip(), None
+    summary, raw = text[:i].strip(), text[i + 5:].replace("```json", "").replace("```", "")
+    try:
+        j = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
+    except ValueError:
+        return summary, None
+    vn = (j.get("vnindex") or {})
+    calls = {"vnindex": {"call": vn.get("call") if vn.get("call") in CALL_VALUES else "Nước đôi",
+                         "basis": str(vn.get("basis") or "")[:120]}, "stocks": {}}
+    for sym, c in (j.get("stocks") or {}).items():
+        sym = str(sym).upper()
+        if sym in WATCH and isinstance(c, dict):
+            calls["stocks"][sym] = {"call": c.get("call") if c.get("call") in CALL_VALUES else "Nước đôi",
+                                    "basis": str(c.get("basis") or "")[:120]}
+    return summary, calls
+
+
+def save_call(entry):
+    """Ghi nhận định vào broker_calls.json theo ngày giao dịch hôm nay (giờ VN). Chỉ chạy tự động, không DRY_RUN."""
+    if DRY or os.getenv("VIDEO_ID"):
+        print("Không lưu nhận định (DRY_RUN hoặc chạy thử với VIDEO_ID).", json.dumps(entry, ensure_ascii=False))
+        return
+    today = dt.datetime.now(VN).date()
+    if today.weekday() >= 5:
+        return
+    try:
+        with open(CALLS_FILE, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        data = {}
+    data[today.isoformat()] = entry
+    with open(CALLS_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    print("Đã lưu nhận định phiên", today.isoformat())
+
+
 def main():
     vid = (os.getenv("VIDEO_ID") or "").strip()
     max_age = float(os.getenv("MAX_AGE_HOURS") or default_age())
@@ -192,6 +246,7 @@ def main():
     else:
         cands = pick(videos, max_age)
     if not cands:
+        save_call({"status": "không có video"})
         send(f"🎥 Nhật Quang: không có video/livestream mới trong {max_age:.0f}h qua.")
         return
     v = cands[0]
@@ -201,11 +256,24 @@ def main():
     except Exception as e:  # noqa: BLE001
         summary, note = None, f"{type(e).__name__}: {e}"
     if not summary:
+        save_call({"status": "lỗi Gemini", "video_id": v["id"]})
         send(f"🎥 Nhật Quang – {v['title']}\nhttps://youtu.be/{v['id']}\n\n"
              f"Gemini chưa đọc được video nên không tóm tắt (không đoán từ tiêu đề).\nLý do: {note[:400]}")
         sys.exit(2)
+    summary, calls = split_calls(summary)
+    entry = {"status": "ok", "video_id": v["id"], "title": v["title"],
+             "published": v["published"].astimezone(VN).isoformat(timespec="minutes")}
+    if calls:
+        entry.update(calls)
+        save_call(entry)
+        c = calls["vnindex"]["call"]
+        mention = ", ".join(f"{k} {x['call']}" for k, x in calls["stocks"].items()) or "không mã nào"
+        tail = f"\n\nGhi nhận để chấm 21h: VN-Index {c}; {mention}."
+    else:
+        save_call({**entry, "status": "không đọc được JSON nhận định"})
+        tail = "\n\n⚠️ Không tách được nhận định để chấm điểm phiên này."
     pub = v["published"].astimezone(VN).strftime("%H:%M %d/%m")
-    send(f"🎥 NHẬT QUANG – {pub}\n{v['title']}\nhttps://youtu.be/{v['id']}\n\n{summary}\n\n"
+    send(f"🎥 NHẬT QUANG – {pub}\n{v['title']}\nhttps://youtu.be/{v['id']}\n\n{summary}{tail}\n\n"
          f"(Tóm tắt bằng {note}, có thể sai – xem video để kiểm chứng)")
 
 
