@@ -1,16 +1,16 @@
 """Tóm tắt livestream/video mới nhất của kênh Nhật Quang, gửi Telegram lúc 07:00 (thứ 2–6).
 
-Luồng: RSS kênh -> video mới nhất trong 24h -> phụ đề tiếng Việt -> Claude Haiku tóm tắt 3 mục.
-Không có phụ đề thì báo rõ, không tóm tắt từ tiêu đề.
+Luồng: RSS kênh -> chọn video (24h; sáng thứ 2 lấy 72h, ưu tiên livestream) -> Gemini xem thẳng link YouTube
+-> tóm tắt 3 mục dưới 200 chữ -> Telegram.
+YouTube chặn IP GitHub khi lấy phụ đề, nên để Gemini (cùng hệ Google) tự đọc video.
 
-Env: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ANTHROPIC_API_KEY,
-     YT_SUMMARY_MODEL (mặc định claude-haiku-5-5), VIDEO_ID (tuỳ chọn, để test 1 video cụ thể),
-     MAX_AGE_HOURS (mặc định 24), DRY_RUN=1 (in ra log, không gửi Telegram)
+Env: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, GEMINI_API_KEY,
+     GEMINI_MODEL (tuỳ chọn), VIDEO_ID (tuỳ chọn, test 1 video), MAX_AGE_HOURS (tuỳ chọn), DRY_RUN=1
 """
 import os
 import re
 import sys
-import json
+import time
 import datetime as dt
 import xml.etree.ElementTree as ET
 
@@ -19,12 +19,14 @@ import requests
 CHANNEL_ID = "UCZQdpU9kfmwzYuKJWrb_1Hw"  # https://www.youtube.com/@nhatquang.channel
 RSS = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
 WATCH = ["VPB", "VPX", "TCB", "MBB", "SSI"]
-MODEL = os.getenv("YT_SUMMARY_MODEL") or "claude-haiku-5-5"
 DRY = os.getenv("DRY_RUN") == "1"
 VN = dt.timezone(dt.timedelta(hours=7))
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
       "media": "http://search.yahoo.com/mrss/"}
 UA = {"User-Agent": "Mozilla/5.0"}
+GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
+# Thử lần lượt; model nào không tồn tại (404) thì sang model sau
+MODELS = [m for m in [os.getenv("GEMINI_MODEL"), "gemini-3-flash", "gemini-2.5-flash", "gemini-flash-latest"] if m]
 
 
 def send(text):
@@ -51,37 +53,25 @@ def feed():
     return out
 
 
+def default_age():
+    """Sáng thứ 2 lấy 72h (để không bỏ sót live tối thứ 6), các ngày khác 24h."""
+    return 72 if dt.datetime.now(VN).weekday() == 0 else 24
+
+
 def pick(videos, max_age_h):
-    """Ưu tiên livestream trong khung giờ, rồi tới video thường; bỏ Shorts."""
+    """Lọc theo khung giờ, bỏ Shorts, ưu tiên livestream rồi tới video mới nhất.
+    RSS không có thời lượng, nên 'dài nhất' được thay bằng ưu tiên tiêu đề có chữ Livestream."""
     now = dt.datetime.now(dt.timezone.utc)
     fresh = [v for v in videos
              if now - v["published"] <= dt.timedelta(hours=max_age_h)
-             and not re.search(r"#(fyp|short|viral)", v["title"], re.I)]
-    live = [v for v in fresh if "livestream" in v["title"].lower() or "live" in v["title"].lower()]
-    return live or fresh
-
-
-def transcript(video_id):
-    """Trả về (text, ghi chú) hoặc (None, lý do)."""
-    try:
-        from youtube_transcript_api import YouTubeTranscriptApi
-    except ImportError:
-        return None, "chưa cài youtube-transcript-api"
-    try:
-        api = YouTubeTranscriptApi()
-        tl = api.list(video_id)
-        try:
-            t = tl.find_manually_created_transcript(["vi"])
-            kind = "phụ đề do kênh tạo"
-        except Exception:
-            t = tl.find_generated_transcript(["vi"])
-            kind = "phụ đề tự động của YouTube"
-        parts = t.fetch()
-        text = " ".join(getattr(p, "text", None) or p["text"] for p in parts)
-        text = re.sub(r"\s+", " ", text.replace("[âm nhạc]", " ")).strip()
-        return text, kind
-    except Exception as e:
-        return None, f"{type(e).__name__}: {str(e).splitlines()[0][:200]}"
+             and not re.search(r"#(fyp|shorts?|viral)", v["title"], re.I)]
+    seen, uniq = set(), []
+    for v in fresh:  # kênh hay đăng trùng 2 bản cùng tiêu đề
+        if v["title"] not in seen:
+            seen.add(v["title"])
+            uniq.append(v)
+    live = [v for v in uniq if re.search(r"\blive", v["title"], re.I)]
+    return (live or uniq)[:1]
 
 
 def title_question(title):
@@ -93,77 +83,92 @@ def title_question(title):
     return None
 
 
-def summarize(v, text):
+def prompt_for(v):
     q = title_question(v["title"])
-    prompt = f"""Bạn tóm tắt video chứng khoán "{v['title']}" của kênh Nhật Quang cho một nhà đầu tư.
-Chỉ dùng nội dung phụ đề dưới đây (phụ đề tự động có thể sai chính tả số/mã, hãy đọc theo ngữ cảnh).
-Tuyệt đối không thêm kiến thức bên ngoài, không suy diễn, không khuyến nghị mua/bán của riêng bạn.
-
-Trả lời bằng tiếng Việt, tổng dưới 250 chữ, văn bản thuần (không markdown, không **), đúng 3 mục:
+    return f"""Xem video YouTube "{v['title']}" của kênh Nhật Quang (chứng khoán Việt Nam) và tóm tắt cho nhà đầu tư.
+Chỉ dựa vào những gì Nhật Quang nói/trình chiếu trong video. Không thêm kiến thức bên ngoài, không suy diễn,
+không tự khuyến nghị mua/bán. Tiếng Việt, TỔNG DƯỚI 200 CHỮ, văn bản thuần (không markdown, không dấu *),
+đúng 3 mục sau:
 
 1) Câu hỏi tiêu đề & chốt đáp án
-- Câu hỏi: {q or "(tiêu đề không có câu hỏi)"}
-- Chốt: kết luận cuối phiên của Nhật Quang cho câu hỏi đó (Có / Không / Có điều kiện: điều kiện gì). Nếu không nói rõ, ghi "Không chốt rõ".
+Câu hỏi: {q or "(tiêu đề không có câu hỏi)"}
+Chốt: kết luận cuối video cho câu hỏi đó (Có / Không / Có điều kiện: điều kiện gì). Không nói rõ thì ghi "Không chốt rõ".
 
 2) Kịch bản VN-Index
-- Các mốc hỗ trợ / kháng cự (số điểm) và hành động chính được nhắc (giữ tiền, giải ngân, hạ tỷ trọng...). Không nhắc mốc nào thì ghi "Không nêu mốc cụ thể".
+Các mốc hỗ trợ/kháng cự (số điểm) và hành động chính được khuyên (giữ tiền, giải ngân, hạ tỷ trọng...).
+Không nêu mốc thì ghi "Không nêu mốc cụ thể".
 
 3) Soi 5 mã
-Một dòng cho mỗi mã theo đúng thứ tự VPB, VPX, TCB, MBB, SSI dạng "MÃ: nhận định".
-Mã nào không được nhắc trong phụ đề thì ghi đúng "MÃ: Không nhắc tới". Nếu chỉ nhắc chung "nhóm ngân hàng"/"nhóm chứng khoán" mà không gọi tên mã, ghi "MÃ: Không nhắc tên (chỉ nói chung nhóm ...: ...)".
-
-PHỤ ĐỀ:
-{text[:180000]}"""
-    r = requests.post("https://api.anthropic.com/v1/messages", timeout=180, headers={
-        "x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01",
-        "content-type": "application/json"},
-        json={"model": MODEL, "max_tokens": 900, "messages": [{"role": "user", "content": prompt}]})
-    r.raise_for_status()
-    j = r.json()
-    print("Token:", j.get("usage"))
-    return "".join(b.get("text", "") for b in j["content"]).strip()
+Đúng 5 dòng theo thứ tự VPB, VPX, TCB, MBB, SSI dạng "MÃ: nhận định ngắn".
+Mã không được gọi tên trong video ghi đúng "MÃ: Không nhắc tới".
+Chỉ nói chung nhóm ngành mà không gọi tên mã thì ghi "MÃ: Không nhắc tên (nhóm ...: ...)"."""
 
 
-def mentioned(text):
-    """Đếm số lần mỗi mã xuất hiện trong phụ đề để đối chiếu với AI (chống bịa)."""
-    up = text.upper()
-    return {s: len(re.findall(rf"\b{s}\b", up)) for s in WATCH}
+def gemini(v):
+    """Gửi thẳng link YouTube cho Gemini. Trả về (văn bản, model) hoặc (None, lý do)."""
+    key = os.environ["GEMINI_API_KEY"]
+    body = {
+        "contents": [{"parts": [
+            # fps thấp + độ phân giải thấp: livestream 2 tiếng vẫn nằm gọn trong giới hạn token
+            {"file_data": {"file_uri": f"https://www.youtube.com/watch?v={v['id']}"},
+             "video_metadata": {"fps": 0.1}},
+            {"text": prompt_for(v)},
+        ]}],
+        "generationConfig": {"maxOutputTokens": 2048, "temperature": 0.2,
+                             "mediaResolution": "MEDIA_RESOLUTION_LOW"},
+    }
+    last = ""
+    for model in MODELS:
+        for attempt in range(2):
+            r = requests.post(GEMINI.format(model), headers={"x-goog-api-key": key}, json=body, timeout=600)
+            if r.status_code == 404:
+                last = f"{model}: 404"
+                break
+            if r.status_code in (429, 500, 503) and attempt == 0:
+                print(f"{model}: {r.status_code}, thử lại sau 30s")
+                time.sleep(30)
+                continue
+            if r.status_code != 200:
+                last = f"{model}: {r.status_code} {r.text[:300]}"
+                print(last)
+                break
+            j = r.json()
+            print("Gemini:", model, "usage", j.get("usageMetadata"))
+            cand = (j.get("candidates") or [{}])[0]
+            text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
+            if not text.strip():
+                last = f"{model}: không có nội dung ({cand.get('finishReason')})"
+                print(last)
+                break
+            return text.replace("*", "").strip(), model
+        print(last)
+    return None, last
 
 
 def main():
-    max_age = float(os.getenv("MAX_AGE_HOURS") or 24)
     vid = (os.getenv("VIDEO_ID") or "").strip()
+    max_age = float(os.getenv("MAX_AGE_HOURS") or default_age())
     videos = feed()
-    print(f"RSS: {len(videos)} video")
+    print(f"RSS: {len(videos)} video, khung {max_age:.0f}h")
     if vid:
-        cands = [v for v in videos if v["id"] == vid] or [
-            {"id": vid, "title": "", "published": dt.datetime.now(dt.timezone.utc)}]
+        v = next((x for x in videos if x["id"] == vid),
+                 {"id": vid, "title": "", "published": dt.datetime.now(dt.timezone.utc)})
+        cands = [v]
     else:
         cands = pick(videos, max_age)
     if not cands:
         send(f"🎥 Nhật Quang: không có video/livestream mới trong {max_age:.0f}h qua.")
         return
-
-    reasons = []
-    for v in cands:  # kênh hay đăng trùng 2 bản live, thử lần lượt tới bản có phụ đề
-        text, note = transcript(v["id"])
-        print(f"{v['id']} | {v['title']} -> {note} ({len(text or '')} ký tự)")
-        if text and len(text) > 500:
-            break
-        reasons.append(f"{v['id']}: {note}")
-    else:
-        v = cands[0]
+    v = cands[0]
+    print("Chọn:", v["id"], "|", v["title"])
+    summary, note = gemini(v)
+    if not summary:
         send(f"🎥 Nhật Quang – {v['title']}\nhttps://youtu.be/{v['id']}\n\n"
-             f"Chưa lấy được phụ đề tiếng Việt nên không tóm tắt (không đoán từ tiêu đề).\n"
-             f"Lý do: {'; '.join(reasons)[:500]}")
-        sys.exit(0 if not reasons or "Blocked" not in " ".join(reasons) else 2)
-
-    summary = summarize(v, text)
-    count = mentioned(text)
-    print("Số lần nhắc mã trong phụ đề:", count)
+             f"Gemini chưa đọc được video nên không tóm tắt (không đoán từ tiêu đề).\nLý do: {note[:400]}")
+        sys.exit(2)
     pub = v["published"].astimezone(VN).strftime("%H:%M %d/%m")
     send(f"🎥 NHẬT QUANG – {pub}\n{v['title']}\nhttps://youtu.be/{v['id']}\n\n{summary}\n\n"
-         f"({note}; tóm tắt bằng AI, có thể sai – chỉ tham khảo)")
+         f"(Tóm tắt bằng {note}, có thể sai – xem video để kiểm chứng)")
 
 
 if __name__ == "__main__":
