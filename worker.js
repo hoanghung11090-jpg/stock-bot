@@ -23,16 +23,13 @@
 const CONTEXT_URL = "https://raw.githubusercontent.com/hoanghung11090-jpg/stock-bot/main/latest_context.json";
 const WATCHLIST = ["VNINDEX", "VPB", "VPX", "TCB", "MBB", "SSI"];
 const GITHUB_REPO = "hoanghung11090-jpg/stock-bot";
-const CRON_TO_WORKFLOW = {
-  "40 1 * * MON-FRI": "stock_bot.yml",
-  "40 5 * * MON-FRI": "stock_bot.yml",
-  "45 13 * * MON-FRI": "macro.yml",
-};
+// Giờ UTC của lịch -> workflow (nhận diện theo giờ chạy, không phụ thuộc cách Cloudflare ghi chuỗi cron)
+const HOUR_TO_WORKFLOW = { 1: "stock_bot.yml", 5: "stock_bot.yml", 13: "macro.yml" };
 
 export default {
   // Cloudflare Cron Triggers: kích hoạt workflow GitHub đúng giờ
   async scheduled(event, env, ctx) {
-    const wf = CRON_TO_WORKFLOW[event.cron];
+    const wf = HOUR_TO_WORKFLOW[new Date(event.scheduledTime).getUTCHours()];
     if (!wf) return;
     ctx.waitUntil(dispatchWorkflow(env, wf));
   },
