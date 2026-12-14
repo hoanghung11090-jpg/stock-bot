@@ -1,25 +1,24 @@
 {
- "generated_at": "2026-12-12T13:45+07:00",
+ "generated_at": "2026-12-14T21:00+07:00",
  "thermometer": {
-  "label": "Tiêu cực",
-  "score": -3,
+  "label": "Rủi ro thấp",
+  "score": 2,
   "signals": [
-   "-1 Châu Á giảm đồng loạt",
-   "-1 Tỷ giá USD/VND tăng nhanh",
+   "+1 Chứng khoán Mỹ tăng mạnh",
+   "+1 Châu Á tăng đồng loạt",
    "+1 NHNN bơm ròng qua OMO",
-   "-1 Khối ngoại bán ròng mạnh (≥ 500 tỷ)",
    "-1 Xu hướng kỹ thuật giảm (VNI dưới MA20, MA20 dưới MA50)"
   ]
  },
- "ai_view": "Kịch bản: Nghiêng giảm hoặc đi ngang yếu khi VN-Index vẫn nằm dưới cả MA20 (khoảng 1.678 điểm) lẫn MA50 (khoảng 1.712 điểm), vùng MA20 là kháng cự gần cần chú ý.\nĐộng lực: Khối ngoại bán ròng mạnh cùng tỷ giá USD/VND tăng và chứng khoán châu Á giảm sâu đang đè nặng tâm lý thị trường.\nDanh mục: Tin vinh danh và sự kiện thương hiệu của VPB, TCB chỉ mang tính hình ảnh, khó đỡ giá khi nhóm ngân hàng đang chịu áp lực xả từ khối ngoại.\nSai nếu: VN-Index lấy lại MA20 với thanh khoản vượt mức trung bình và khối ngoại chuyển sang mua ròng.",
+ "ai_view": "Trạng thái: rủi ro thấp theo điểm quy tắc +2. Lưu ý: VN-Index 1662.02 (+0.12%) vẫn dưới MA20 1674.39 và MA50 1710.10; thanh khoản bằng 0.81 lần trung bình; VIX ở mức 23.47.\nDòng tiền phiên 14/12/2026 (HOSE, CafeF): khối ngoại bán ròng 399.8 tỷ (mua 1463.24 tỷ, bán 1862.99 tỷ). Theo mã: MBB mua ròng 30.1 tỷ (5 phiên +78.7 tỷ); SSI mua ròng 19.6 tỷ (5 phiên -37.0 tỷ); VPB mua ròng 12.3 tỷ (5 phiên +25.6 tỷ); TCB bán ròng 4.6 tỷ (5 phiên +90.9 tỷ); VPX bán ròng 0.4 tỷ (5 phiên -3.1 tỷ). Tự doanh không giao dịch phiên 14/12; 5 phiên bán ròng TCB 31.9 tỷ, SSI 20.0 tỷ, MBB 18.4 tỷ, VPB 14.0 tỷ. Có tin một cổ phiếu ngân hàng bị khối ngoại bán gần 700 tỷ, chưa rõ mã.\nTỷ giá & lãi suất: USD/VND 26040, tăng 63 đồng; DXY 105.774 tăng nhẹ, tạo áp lực tỷ giá. US10Y ở mức 4.881%. OMO phiên 10/12: NHNN bơm 3.171 (theo nguồn). Lãi suất qua đêm 4.0%. Lãi suất huy động 12 tháng: Big4 6.8%, tư nhân cao nhất 7.0% (cập nhật 12/11/2026); tin tức cho thấy lãi suất đã hạ nhiệt nhưng thanh khoản chứng khoán vẫn thấp.\nRủi ro tăng nếu: VN-Index tiếp tục nằm dưới MA20 trong khi khối ngoại kéo dài chuỗi bán ròng toàn sàn; hoặc USD/VND và DXY cùng tăng tiếp đi kèm VIX duy trì trên 20.",
  "vnindex": {
-  "last": 1660.1,
-  "pct": -0.7135039443072255,
-  "ma20": 1678.037,
-  "ma50": 1711.6152,
-  "pct5": 0.033141514265921934,
-  "vol_vs_avg": 0.8748990325121971,
-  "date": "2026-12-11"
+  "last": 1662.02,
+  "pct": 0.11565568339257926,
+  "ma20": 1674.3915,
+  "ma50": 1710.1014,
+  "pct5": 0.25455422849560705,
+  "vol_vs_avg": 0.8084082911276919,
+  "date": "2026-12-14"
  },
  "vn_money_market": {
   "session": "10/12",
@@ -35,21 +34,22 @@
  },
  "foreign_flow_market": {
   "side": "bán",
-  "amount": "2.200",
-  "unit": "tỷ"
+  "net_bn": -399.8,
+  "date": "14/12/2026",
+  "source": "CafeF"
  },
  "markets": {
   "DXY": {
-   "last": 105.49,
-   "pct": -0.17
+   "last": 105.77,
+   "pct": 0.25
   },
   "US10Y": {
    "last": 4.88,
-   "pct": -0.93
+   "pct": -0.04
   },
   "VIX": {
-   "last": 23.25,
-   "pct": -11.36
+   "last": 23.47,
+   "pct": 0.95
   },
   "S&P 500": {
    "last": 7066.17,
@@ -60,52 +60,124 @@
    "pct": 1.09
   },
   "S&P fut (tối nay)": {
-   "last": 7068.75,
-   "pct": 0.22
+   "last": 7158.25,
+   "pct": 1.27
   },
   "Nikkei": {
-   "last": 57564.61,
-   "pct": -3.76
+   "last": 58683.56,
+   "pct": 1.94
   },
   "KOSPI": {
-   "last": 5064.32,
-   "pct": -5.36
+   "last": 5131.24,
+   "pct": 1.32
   },
   "Hang Seng": {
-   "last": 22227.41,
-   "pct": -0.88
+   "last": 22332.37,
+   "pct": 0.47
   },
   "Brent": {
-   "last": 83.04,
-   "pct": -7.92
+   "last": 85.43,
+   "pct": 0.78
   },
   "WTI": {
-   "last": 77.2,
-   "pct": -5.75
+   "last": 77.84,
+   "pct": 0.83
   },
   "Vàng (HĐTL)": {
-   "last": 3743.7,
-   "pct": -0.06
+   "last": 3728.0,
+   "pct": -0.42
   },
   "USD/VND": {
-   "last": 26085.0,
-   "pct": 0.52
+   "last": 26040.0,
+   "pct": 0.24
   },
   "USD/CNY": {
    "last": 6.68,
-   "pct": -0.03
+   "pct": 0.03
   }
  },
- "watchlist_news": [
-  "VPB: Từ Beyond Success - Vượt trên thành công tới góc nhìn mới về sự thịnh vượng của VPBank Diamond",
-  "TCB: Techcombank được tôn vinh tại ACGS20 và VNCG50 năm 2026"
+ "flows": {
+  "source": "CafeF (HOSE)",
+  "market": {
+   "foreign_buy_bn": 1463.24,
+   "foreign_sell_bn": 1862.99,
+   "foreign_net_bn": -399.8
+  },
+  "symbols": {
+   "VPB": {
+    "foreign_net_bn": 12.3,
+    "foreign_net_5d_bn": 25.6,
+    "foreign_own_pct": 22.21,
+    "prop_net_bn": 0.0,
+    "prop_note": "không có giao dịch tự doanh phiên 14/12/2026",
+    "prop_net_5d_bn": -14.0
+   },
+   "VPX": {
+    "foreign_net_bn": -0.4,
+    "foreign_net_5d_bn": -3.1,
+    "foreign_own_pct": 3.64,
+    "prop_net_bn": 0.0,
+    "prop_note": "không có giao dịch tự doanh phiên 14/12/2026",
+    "prop_net_5d_bn": 0.0
+   },
+   "TCB": {
+    "foreign_net_bn": -4.6,
+    "foreign_net_5d_bn": 90.9,
+    "foreign_own_pct": 31.41,
+    "prop_net_bn": 0.0,
+    "prop_note": "không có giao dịch tự doanh phiên 14/12/2026",
+    "prop_net_5d_bn": -31.9
+   },
+   "MBB": {
+    "foreign_net_bn": 30.1,
+    "foreign_net_5d_bn": 78.7,
+    "foreign_own_pct": 23.88,
+    "prop_net_bn": 0.0,
+    "prop_note": "không có giao dịch tự doanh phiên 14/12/2026",
+    "prop_net_5d_bn": -18.4
+   },
+   "SSI": {
+    "foreign_net_bn": 19.6,
+    "foreign_net_5d_bn": -37.0,
+    "foreign_own_pct": 29.26,
+    "prop_net_bn": 0.0,
+    "prop_note": "không có giao dịch tự doanh phiên 14/12/2026",
+    "prop_net_5d_bn": -20.0
+   }
+  },
+  "date": "14/12/2026"
+ },
+ "ai_critic": {
+  "blind_spots": [
+   "Nhãn 'rủi ro thấp' mâu thuẫn với chính dữ liệu: VN-Index dưới MA20 và MA50, khối ngoại bán ròng toàn sàn, VIX trên 20, tỷ giá tăng. Lịch sử nhãn chỉ đúng 9/19 lần, dưới 50%, nên mức tin cậy của điểm +2 thấp.",
+   "Dữ liệu lệch ngày và thiếu: OMO lấy từ phiên 10/12 và chưa rõ đơn vị, chưa có dữ liệu tín phiếu đáo hạn hay hút ròng; lãi suất huy động cập nhật từ 12/11; S&P 500 là giá đóng cửa 11/12. Các tín hiệu tích cực từ châu Á và hợp đồng tương lai S&P có thể che khuất áp lực nội địa.",
+   "Bẫy thanh khoản và sự kiện tháng 12 chưa được tính: thanh khoản chỉ bằng 0.81 lần trung bình. Tin một mã ngân hàng bị khối ngoại xả gần 700 tỷ cho thấy lực bán tập trung nhưng chưa rõ mã. Chưa có dữ liệu về đáo hạn phái sinh tháng 12 và kỳ cơ cấu ETF quý IV."
+  ]
+ },
+ "performance": {
+  "label": {
+   "n": 19,
+   "hit": 9
+  },
+  "direction": {
+   "n": 17,
+   "hit": 10
+  },
+  "baseline": {
+   "n": 13,
+   "hit": 5
+  }
+ },
+ "source_issues": [
+  "Lọc tin Haiku (sai định dạng, tin chưa được lọc AI)"
  ],
+ "watchlist_news": [],
  "policy_news": [
-  "Lãi suất ngân hàng Agribank mới nhất tháng 12/2026: Gửi kỳ hạn nào được hưởng lãi cao nhất?",
-  "Khối ngoại bán ròng hơn 2.200 tỷ đồng trong tuần, một cổ phiếu bluechip bị \"xả\" gần 2.000 tỷ",
-  "Vietcap dự báo bất ngờ về VN-Index vào cuối năm 2027, hé lộ 4 cổ phiếu tiềm năng",
-  "Quy định về thu phí thanh toán qua NHNN khi tài khoản ngoại tệ không đủ số dư",
-  "Khối ngoại mạnh tay \"xả\" hơn 500 tỷ đồng một cổ phiếu ngân hàng trong phiên cuối tuần"
+  "PNJ tăng trần, VN-Index hụt hơi cuối phiên",
+  "Một cổ phiếu ngân hàng bị khối ngoại \"xả\" gần 700 tỷ đồng phiên 14/12",
+  "Lãi suất đã hạ nhiệt, vì sao dòng tiền vẫn chưa trở lại thị trường chứng khoán?",
+  "Cuối năm sôi động, Pinetree tung Margin T+ lãi 0% cho nhà đầu tư",
+  "Lãi suất huy động hạ nhiệt, vì sao thanh khoản chứng khoán vẫn \"xuống đáy\"?"
  ],
  "us_events": [
   "23/12 20:30 Core PCE",

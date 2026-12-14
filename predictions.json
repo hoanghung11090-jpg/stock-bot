@@ -2,91 +2,165 @@
  "2026-11-13": {
   "label": "Trung tính",
   "score": -1,
-  "result": "đúng"
+  "result": "đúng",
+  "vni_pct": 0.01,
+  "next_pct": 0.11,
+  "dir_result": "sai",
+  "base_result": "đúng"
  },
  "2026-11-16": {
   "label": "Tiêu cực",
   "score": -4,
-  "result": "đúng"
+  "result": "đúng",
+  "vni_pct": 0.11,
+  "next_pct": -0.59,
+  "dir_result": "đúng",
+  "base_result": "sai"
  },
  "2026-11-17": {
   "label": "Tiêu cực",
   "score": -3,
-  "result": "đúng"
+  "result": "đúng",
+  "vni_pct": -0.59,
+  "next_pct": -1.37,
+  "dir_result": "đúng",
+  "base_result": "đúng"
  },
  "2026-11-18": {
   "label": "Trung tính",
   "score": -1,
-  "result": "sai"
+  "result": "sai",
+  "vni_pct": -1.37,
+  "next_pct": -0.79,
+  "dir_result": "đúng",
+  "base_result": "đúng"
  },
  "2026-11-19": {
   "label": "Trung tính",
   "score": 0,
-  "result": "đúng"
+  "result": "đúng",
+  "vni_pct": -0.79,
+  "next_pct": -0.05,
+  "base_result": "đúng"
  },
  "2026-11-20": {
   "label": "Tiêu cực",
   "score": -4,
-  "result": "sai"
+  "result": "sai",
+  "vni_pct": -0.05,
+  "next_pct": 0.49,
+  "dir_result": "sai",
+  "base_result": "sai"
  },
  "2026-11-23": {
   "label": "Tiêu cực",
-  "score": -2
+  "score": -2,
+  "vni_pct": 0.49,
+  "result": "đúng",
+  "next_pct": -0.57,
+  "dir_result": "đúng",
+  "base_result": "sai"
  },
  "2026-11-24": {
   "label": "Trung tính",
   "score": -1,
-  "result": "sai"
+  "result": "sai",
+  "next_pct": -0.57,
+  "dir_result": "đúng"
  },
  "2026-11-26": {
   "label": "Tiêu cực",
   "score": -2,
-  "result": "sai"
+  "result": "sai",
+  "vni_pct": -3.42,
+  "next_pct": 1.49,
+  "dir_result": "sai",
+  "base_result": "sai"
  },
  "2026-11-27": {
   "label": "Trung tính",
-  "score": -1
+  "score": -1,
+  "vni_pct": 1.49,
+  "result": "đúng",
+  "next_pct": -0.08,
+  "dir_result": "đúng",
+  "base_result": "sai"
  },
  "2026-11-28": {
   "label": "Trung tính",
   "score": 1,
-  "result": "sai"
+  "result": "đúng",
+  "next_pct": -0.08,
+  "dir_result": "sai"
  },
  "2026-12-01": {
   "label": "Trung tính",
   "score": -1,
-  "result": "sai"
+  "result": "sai",
+  "vni_pct": 1.42,
+  "next_pct": -0.38,
+  "dir_result": "đúng",
+  "base_result": "sai"
  },
  "2026-12-02": {
   "label": "Tiêu cực",
   "score": -3,
-  "result": "sai"
+  "result": "đúng",
+  "vni_pct": -0.38,
+  "next_pct": -1.2,
+  "dir_result": "đúng",
+  "base_result": "đúng"
  },
  "2026-12-05": {
   "label": "Tiêu cực",
   "score": -3,
-  "result": "đúng"
+  "result": "sai",
+  "next_pct": -0.11,
+  "dir_result": "đúng"
  },
  "2026-12-08": {
   "label": "Trung tính",
-  "score": -1
+  "score": -1,
+  "vni_pct": -0.9,
+  "result": "sai",
+  "next_pct": 1.77,
+  "dir_result": "sai",
+  "base_result": "sai"
  },
  "2026-12-09": {
   "label": "Trung tính",
   "score": -1,
-  "result": "sai"
+  "result": "đúng",
+  "vni_pct": 1.77,
+  "next_pct": 0.0
  },
  "2026-12-10": {
   "label": "Trung tính",
   "score": -1,
-  "result": "sai"
+  "result": "sai",
+  "vni_pct": 0.0,
+  "next_pct": -0.71,
+  "dir_result": "đúng"
  },
  "2026-12-11": {
   "label": "Tiêu cực",
-  "score": -2
+  "score": -2,
+  "vni_pct": -0.71,
+  "result": "sai",
+  "next_pct": 0.12,
+  "dir_result": "sai",
+  "base_result": "sai"
  },
  "2026-12-12": {
   "label": "Tiêu cực",
-  "score": -3
+  "score": -3,
+  "result": "sai",
+  "next_pct": 0.12,
+  "dir_result": "sai"
+ },
+ "2026-12-14": {
+  "label": "Rủi ro thấp",
+  "score": 2,
+  "vni_pct": 0.12
  }
 }
