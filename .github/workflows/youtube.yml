@@ -12,6 +12,9 @@ on:
         required: false
         default: ""
 
+permissions:
+  contents: write              # để lưu broker_calls.json (nhận định công khai của kênh) vào repo
+
 jobs:
   digest:
     runs-on: ubuntu-latest
@@ -31,3 +34,12 @@ jobs:
           VIDEO_ID: ${{ github.event.inputs.video_id }}
           MAX_AGE_HOURS: ${{ github.event.inputs.max_age_hours }}
         run: python youtube_digest.py
+      - name: Lưu nhận định để chấm điểm 21h
+        if: always()
+        run: |
+          [ -f broker_calls.json ] || exit 0
+          git config user.name "stock-bot"
+          git config user.email "stock-bot@users.noreply.github.com"
+          git add broker_calls.json
+          git commit -m "Nhận định Nhật Quang $(TZ=Asia/Ho_Chi_Minh date +%F)" || exit 0
+          git pull --rebase && git push
