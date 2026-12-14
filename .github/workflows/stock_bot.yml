@@ -1,13 +1,10 @@
 # Bot cảnh báo cổ phiếu - chạy 2 ca mỗi ngày thứ 2-6 trên máy chủ GitHub.
-# Giờ cron tính theo UTC: 01:40 UTC = 8:40 VN (ca sáng), 05:40 UTC = 12:40 VN (ca chiều).
-# Bật sớm 20 phút vì GitHub hay khởi động trễ vài phút; bot tự chờ tới giờ mở cửa.
+# KHÔNG dùng cron của GitHub (hay trễ hàng giờ). Cloudflare Worker (worker.js, Cron Triggers)
+# gọi workflow_dispatch đúng 8:40 (ca sáng) và 12:40 (ca chiều) giờ VN. Bot tự chờ tới giờ mở cửa.
 name: Stock Bot
 
 on:
-  schedule:
-    - cron: "40 1 * * 1-5"   # ca sáng
-    - cron: "40 5 * * 1-5"   # ca chiều + chốt phiên 15:05
-  workflow_dispatch:          # nút "Run workflow" để chạy thử bằng tay
+  workflow_dispatch:          # được Cloudflare gọi theo lịch, hoặc bấm "Run workflow" bằng tay
 
 permissions:
   contents: write             # để lưu file snapshot vào repo
@@ -34,6 +31,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # Haiku chấm điểm tin nóng
         run: python stock_bot.py
 
       - name: Lưu snapshot cuối phiên vào repo

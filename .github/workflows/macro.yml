@@ -1,9 +1,8 @@
-# Bản tin vĩ mô 21:00 thứ 2-6. 13:45 UTC = 20:45 VN, script tự chờ tới 21:00.
+# Bản tin vĩ mô 21:00 thứ 2-6. Cloudflare Worker gọi workflow_dispatch lúc 20:45 VN, script tự chờ tới 21:00.
+# KHÔNG dùng cron của GitHub (hay trễ hàng giờ).
 name: Macro Report
 
 on:
-  schedule:
-    - cron: "45 13 * * 1-5"
   workflow_dispatch:
 
 permissions:
