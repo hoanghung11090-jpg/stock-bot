@@ -33,10 +33,25 @@ def send(text):
     if DRY:
         print("---- TELEGRAM (DRY_RUN) ----\n" + text)
         return
-    r = requests.post(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage",
-                      json={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "text": text,
-                            "disable_web_page_preview": True}, timeout=20)
-    print("Telegram:", r.status_code)
+    for attempt in range(3):
+        try:
+            r = requests.post(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage",
+                              json={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "text": text[:4000],
+                                    "disable_web_page_preview": True}, timeout=20)
+            print("Telegram:", r.status_code)
+            if r.status_code == 200:
+                return True
+        except requests.RequestException as e:
+            print("Telegram lỗi:", e)
+        time.sleep(5)
+    return False
+
+
+def alert(step, err):
+    """Mọi lỗi đều báo về Telegram, không im lặng."""
+    msg = f"⚠️ Tóm tắt Nhật Quang lỗi ở bước: {step}\nChi tiết: {str(err)[:400]}"
+    print(msg)
+    send(msg)
 
 
 def feed():
@@ -120,7 +135,15 @@ def gemini(v):
     last = ""
     for model in MODELS:
         for attempt in range(2):
-            r = requests.post(GEMINI.format(model), headers={"x-goog-api-key": key}, json=body, timeout=600)
+            try:
+                r = requests.post(GEMINI.format(model), headers={"x-goog-api-key": key}, json=body, timeout=600)
+            except requests.RequestException as e:
+                last = f"{model}: lỗi mạng/timeout {type(e).__name__}"
+                print(last)
+                if attempt == 0:
+                    time.sleep(30)
+                    continue
+                break
             if r.status_code == 404:
                 last = f"{model}: 404"
                 break
@@ -150,7 +173,17 @@ def gemini(v):
 def main():
     vid = (os.getenv("VIDEO_ID") or "").strip()
     max_age = float(os.getenv("MAX_AGE_HOURS") or default_age())
-    videos = feed()
+    if not os.getenv("GEMINI_API_KEY"):
+        alert("kiểm tra cấu hình", "chưa có GEMINI_API_KEY trong GitHub Secrets")
+        sys.exit(2)
+    try:
+        videos = feed()
+    except Exception as e:  # noqa: BLE001
+        alert("đọc RSS YouTube", f"{type(e).__name__}: {e}")
+        sys.exit(2)
+    if not videos:
+        alert("đọc RSS YouTube", "RSS trả về 0 video (kênh đổi ID hoặc YouTube chặn)")
+        sys.exit(2)
     print(f"RSS: {len(videos)} video, khung {max_age:.0f}h")
     if vid:
         v = next((x for x in videos if x["id"] == vid),
@@ -163,7 +196,10 @@ def main():
         return
     v = cands[0]
     print("Chọn:", v["id"], "|", v["title"])
-    summary, note = gemini(v)
+    try:
+        summary, note = gemini(v)
+    except Exception as e:  # noqa: BLE001
+        summary, note = None, f"{type(e).__name__}: {e}"
     if not summary:
         send(f"🎥 Nhật Quang – {v['title']}\nhttps://youtu.be/{v['id']}\n\n"
              f"Gemini chưa đọc được video nên không tóm tắt (không đoán từ tiêu đề).\nLý do: {note[:400]}")
@@ -174,4 +210,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SystemExit:
+        raise
+    except Exception as e:  # noqa: BLE001 - lỗi bất ngờ cũng phải báo về Telegram
+        alert("không xác định", f"{type(e).__name__}: {e}")
+        sys.exit(2)
