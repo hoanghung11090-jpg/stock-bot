@@ -116,19 +116,22 @@ async function handle(env, msg) {
       `Vị thế thật của nhà đầu tư (JSON, giá đồng; pnl_pct = lãi/lỗ %, to_stop_pct âm = còn cách cắt lỗ bao nhiêu %, ` +
       `below_stop = đã thủng cắt lỗ): ${portfolio ? JSON.stringify(portfolio) : "chưa khai báo"}\n\n` +
       `Tin/câu hỏi của nhà đầu tư: ${text || "(xem ảnh đính kèm)"}\n\n` +
-      "Trả lời bằng tiếng Việt, ngắn gọn, không markdown, tối đa ~12 dòng, theo cấu trúc:\n" +
-      "Tóm tắt: nội dung chính của tin (1-2 câu).\n" +
-      "Tác động: tới thị trường chung và từng mã liên quan trong danh mục VPB, VPX, TCB, MBB, SSI (tích cực/tiêu cực/trung tính, vì sao).\n" +
-      "Mức độ: ngắn hạn hay dài hạn, mạnh hay yếu.\n" +
-      "Cần theo dõi: 1-2 dấu hiệu xác nhận hoặc phủ định.\n" +
-      "Vị thế: nếu câu hỏi liên quan mã đang nắm hoặc việc mua/bán thêm, nêu lãi/lỗ hiện tại, tỷ trọng, khoảng cách cắt lỗ " +
-      "và rủi ro tập trung (tỷ trọng một mã/nhóm ngân hàng); chỉ nêu dữ kiện và rủi ro, không quyết định thay nhà đầu tư.\n" +
-      "Quy tắc: phân biệt rõ dữ kiện trong tin và nhận định của bạn; không bịa số liệu; nếu không chắc thì nói không chắc; " +
-      "không khuyến nghị mua/bán cụ thể.",
+      "Trả lời bằng tiếng Việt, DƯỚI 150 CHỮ, văn bản thuần (không markdown, không **), đúng 3 phần theo thứ tự:\n" +
+      "Tình trạng vị thế:\n" +
+      "• Mỗi mã đang nắm CÓ LIÊN QUAN tới câu hỏi một dòng: lãi/lỗ %, tỷ trọng %, cách cắt lỗ % (thủng thì ghi rõ). " +
+      "Mã không liên quan thì bỏ qua. Không mã nào liên quan hoặc chưa khai báo danh mục: một dòng \"Không có vị thế liên quan.\"\n" +
+      "Góc nhìn thị trường:\n" +
+      "2-3 câu ngắn trả lời thẳng câu hỏi/tác động của tin. KHÔNG nhắc lại số đã nêu ở phần trên.\n" +
+      "Mốc cần theo dõi:\n" +
+      "• 1-2 mốc cụ thể (giá, sự kiện, dòng tiền) xác nhận hoặc phủ định góc nhìn.\n\n" +
+      "Quy tắc: chỉ dùng số có trong dữ liệu, thiếu thì ghi \"chưa có dữ liệu\"; chỉ dẫn lịch sử nhận định của bot " +
+      "khi câu hỏi hỏi về nó hoặc nó thay đổi kết luận; không ra lệnh mua/bán; " +
+      "không viết câu rào đón (\"đây chỉ là nhận định\", \"không chắc chắn\", \"chỉ là giả định\", \"không phải khuyến nghị\"); " +
+      "không mở bài, không kết bài.",
   });
 
   const answer = await askClaude(env, content);
-  await reply(env, chatId, answer + "\n\n— Nhận định tham khảo, không phải khuyến nghị đầu tư.");
+  await reply(env, chatId, answer);
 }
 
 async function askClaude(env, content) {
@@ -141,14 +144,20 @@ async function askClaude(env, content) {
     },
     body: JSON.stringify({
       model: env.AI_MODEL || "claude-opus-5-5",
-      max_tokens: 1200,
-      system: "Bạn là chuyên viên phân tích chứng khoán Việt Nam, trả lời thẳng thắn, có căn cứ, thận trọng.",
+      max_tokens: 1024,
+      system: "Bạn là chuyên viên phân tích chứng khoán Việt Nam. Trả lời cực ngắn, đi thẳng vào trọng tâm, " +
+        "mỗi số liệu chỉ nêu một lần, không rào đón, không tuyên bố miễn trừ.",
       messages: [{ role: "user", content }],
     }),
   });
   if (!r.ok) throw new Error(`Claude API ${r.status}: ${(await r.text()).slice(0, 200)}`);
   const j = await r.json();
-  return j.content.map((b) => b.text || "").join("").trim();
+  let out = j.content.map((b) => b.text || "").join("").trim();
+  if (j.stop_reason === "max_tokens") {
+    // Phòng xa: bị cắt thì bỏ dòng dở dang cuối cùng thay vì gửi câu cụt
+    out = out.slice(0, out.lastIndexOf("\n")).trim() || out;
+  }
+  return out;
 }
 
 async function loadHistory() {
