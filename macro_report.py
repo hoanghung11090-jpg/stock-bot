@@ -312,12 +312,17 @@ def score_news(titles):
             r = requests.post("https://api.anthropic.com/v1/messages", timeout=40,
                               headers={"x-api-key": AI_KEY, "anthropic-version": "2023-06-01",
                                        "content-type": "application/json"},
-                              json={"model": NEWS_FILTER_MODEL, "max_tokens": 400,
+                              json={"model": NEWS_FILTER_MODEL, "max_tokens": 800,
                                     "messages": [{"role": "user", "content": prompt}]})
             if r.status_code == 200:
                 import re
-                txt = "".join(b.get("text", "") for b in r.json()["content"])
-                scores = json.loads(re.search(r"\[[\d,\s]*\]", txt).group(0))
+                js = r.json()
+                txt = "".join(b.get("text", "") for b in js["content"] if b.get("type") == "text")
+                m = re.search(r"\[[^\[\]]*\]", txt, re.S)
+                if not m:
+                    print("Lọc tin AI: không đọc được kết quả", js.get("stop_reason"), repr(txt[:200]))
+                    return {t: _score_cache[t] for t in titles if t in _score_cache}
+                scores = [int(float(x)) for x in re.findall(r"\d+(?:\.\d+)?", m.group(0))]
                 for t, sc in zip(todo, scores):
                     _score_cache[t] = int(sc)
             else:
@@ -662,7 +667,7 @@ def ai_call(prompt, model, max_tokens=1500):
     if not AI_KEY:
         return None
     try:
-        r = requests.post("https://api.anthropic.com/v1/messages", timeout=90,
+        r = requests.post("https://api.anthropic.com/v1/messages", timeout=180,
                           headers={"x-api-key": AI_KEY, "anthropic-version": "2023-06-01",
                                    "content-type": "application/json"},
                           json={"model": model, "max_tokens": max_tokens,
@@ -670,17 +675,23 @@ def ai_call(prompt, model, max_tokens=1500):
         if r.status_code != 200:
             print("AI lỗi:", r.status_code, r.text[:300])
             return None
-        return "".join(b.get("text", "") for b in r.json()["content"]).strip()
+        js = r.json()
+        txt = "".join(b.get("text", "") for b in js["content"] if b.get("type") == "text").strip()
+        if js.get("stop_reason") == "max_tokens":
+            print("AI cảnh báo: bị cắt do max_tokens", model)
+        return txt
     except (requests.RequestException, KeyError, ValueError) as e:
         print("AI lỗi:", e)
         return None
 
 
-def _json_from(text):
+def _json_from(text, tag="AI"):
     import re
+    t = re.sub(r"```(?:json)?", "", text or "")
     try:
-        return json.loads(re.search(r"\{.*\}", text, re.S).group(0))
-    except (AttributeError, ValueError, TypeError):
+        return json.loads(t[t.index("{"): t.rindex("}") + 1])
+    except ValueError:
+        print(f"{tag}: không đọc được JSON:", repr((text or "")[:300]))
         return None
 
 
@@ -709,8 +720,8 @@ def ai_council(data, pts, label, horizon, pv, history):
           '"portfolio": ["1 dòng cho mỗi mã đang nắm: vị thế lãi/lỗ, khoảng cách cắt lỗ, dòng tiền của mã đó, rủi ro chính"]}\n'
           "Phần 'market' KHÔNG nhắc tới vị thế, giá vốn hay tỷ trọng của nhà đầu tư. Nếu không có danh mục thì 'portfolio' là [].\n"
           + rules)
-    a1 = ai_call(p1, ANALYST_MODEL)
-    j1 = _json_from(a1 or "")
+    a1 = ai_call(p1, ANALYST_MODEL, 4000)
+    j1 = _json_from(a1 or "", "Bước 1")
     if not j1:
         return None
     hist = json.dumps(history, ensure_ascii=False)
@@ -725,7 +736,8 @@ def ai_council(data, pts, label, horizon, pv, history):
           '"history_lesson": "1 câu rút ra từ các lần sai trước (hoặc \'chưa đủ lịch sử\')", '
           '"portfolio_risk": "1-2 câu về rủi ro lớn nhất của danh mục (bỏ trống nếu không có danh mục)"}\n'
           "'blind_spots' và 'history_lesson' KHÔNG nhắc tới vị thế, giá vốn hay tỷ trọng của nhà đầu tư.\n" + rules)
-    j2 = _json_from(ai_call(p2, CRITIC_MODEL) or "") or {}
+    j2 = _json_from(ai_call(p2, CRITIC_MODEL, 3000) or "", "Bước 2") or {}
+    print(f"Hội đồng AI: bước 1 {len(j1.get('market') or [])} ý, bước 2 {len(j2.get('blind_spots') or [])} điểm mù")
     return {"market": j1.get("market") or [], "portfolio": j1.get("portfolio") or [] if pv else [],
             "blind_spots": j2.get("blind_spots") or [], "history_lesson": j2.get("history_lesson") or "",
             "portfolio_risk": (j2.get("portfolio_risk") or "") if pv else ""}
