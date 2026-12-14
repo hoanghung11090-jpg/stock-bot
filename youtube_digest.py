@@ -26,7 +26,7 @@ NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
 UA = {"User-Agent": "Mozilla/5.0"}
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 # Thử lần lượt; model nào không tồn tại (404) thì sang model sau
-MODELS = [m for m in [os.getenv("GEMINI_MODEL"), "gemini-3-flash", "gemini-2.5-flash", "gemini-flash-latest"] if m]
+MODELS = [m for m in [os.getenv("GEMINI_MODEL"), "gemini-flash-latest", "gemini-2.5-flash"] if m]
 
 
 def send(text):
