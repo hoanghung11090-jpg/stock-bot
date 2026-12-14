@@ -1,0 +1,35 @@
+{
+ "2026-12-15": {
+  "status": "ok",
+  "video_id": "yG8sC7b_h2A",
+  "title": "Livestream 21h, CHỜ ĐỢI GIÓ ĐÔNG, KHI NÀO HÀNH ĐỘNG?| Cổ phiếu tiềm năng 15/12/2026",
+  "published": "2026-12-15T01:31+07:00",
+  "vnindex": {
+   "call": "Nước đôi",
+   "t1_quote": "nếu mà đẹp thì mai nó sẽ là một cây rút chân nằm đây",
+   "basis": "Dễ gặp bùng lỗ hơn bùng nổ, kiên nhẫn cầm tiền"
+  },
+  "stocks": {
+   "VPB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Cầu không vào, rủi ro rơi về 17-18"
+   },
+   "TCB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Thiếu dòng tiền, chưa thể mua"
+   },
+   "MBB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Gãy MA200 tuần, xu thế giảm tiếp diễn"
+   },
+   "SSI": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Vướng cản tử địa, rủi ro bulltrap cao"
+   }
+  }
+ }
+}
