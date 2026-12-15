@@ -1,0 +1,51 @@
+{
+ "source": "CafeF (HOSE)",
+ "market": {
+  "foreign_buy_bn": 1670.35,
+  "foreign_sell_bn": 1548.89,
+  "foreign_net_bn": 121.5
+ },
+ "symbols": {
+  "VPB": {
+   "foreign_net_bn": 30.4,
+   "foreign_net_5d_bn": 77.3,
+   "foreign_own_pct": 22.21,
+   "prop_net_bn": 0.0,
+   "prop_note": "không có giao dịch tự doanh phiên 15/12/2026",
+   "prop_net_5d_bn": 8.1
+  },
+  "VPX": {
+   "foreign_net_bn": 1.7,
+   "foreign_net_5d_bn": -3.4,
+   "foreign_own_pct": 5.28,
+   "prop_net_bn": 0.0,
+   "prop_note": "không có giao dịch tự doanh phiên 15/12/2026",
+   "prop_net_5d_bn": 0.0
+  },
+  "TCB": {
+   "foreign_net_bn": 6.5,
+   "foreign_net_5d_bn": 78.5,
+   "foreign_own_pct": 20.94,
+   "prop_net_bn": 0.0,
+   "prop_note": "không có giao dịch tự doanh phiên 15/12/2026",
+   "prop_net_5d_bn": -13.5
+  },
+  "MBB": {
+   "foreign_net_bn": 25.8,
+   "foreign_net_5d_bn": 59.8,
+   "foreign_own_pct": 23.9,
+   "prop_net_bn": 0.0,
+   "prop_note": "không có giao dịch tự doanh phiên 15/12/2026",
+   "prop_net_5d_bn": -12.0
+  },
+  "SSI": {
+   "foreign_net_bn": 56.7,
+   "foreign_net_5d_bn": 71.7,
+   "foreign_own_pct": 29.29,
+   "prop_net_bn": 0.0,
+   "prop_note": "không có giao dịch tự doanh phiên 15/12/2026",
+   "prop_net_5d_bn": -0.6
+  }
+ },
+ "date": "15/12/2026"
+}

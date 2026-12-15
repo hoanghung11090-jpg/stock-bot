@@ -30,6 +30,35 @@
     "t1_quote": "",
     "basis": "Vướng cản tử địa, rủi ro bulltrap cao"
    }
+  },
+  "scored": {
+   "vnindex": {
+    "call": "Nước đôi",
+    "pct": -0.17,
+    "result": null
+   },
+   "stocks": {
+    "VPB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "TCB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "MBB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "SSI": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    }
+   }
   }
  }
 }
