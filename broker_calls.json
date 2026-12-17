@@ -67,5 +67,38 @@
  "2026-12-17": {
   "status": "lỗi Gemini",
   "video_id": "C2Y5OwRxWwQ"
+ },
+ "2026-12-18": {
+  "status": "ok",
+  "video_id": "J8u_rX6sTHU",
+  "title": "CỔ PHIẾU ĐÃ RẺ, SAO DÒNG TIỀN BIGBOYS VẪN CHƯA NHẬP CUỘC?| Phân tích thị trường, cổ phiếu 17/12/2026",
+  "published": "2026-12-17T17:18+07:00",
+  "vnindex": {
+   "call": "Nước đôi",
+   "t1_quote": "",
+   "basis": "Xu hướng đi ngang quanh 1650 hoặc mở biên rơi"
+  },
+  "stocks": {
+   "VPB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Về đáy cũ, rủi ro thủng đáy ép bán"
+   },
+   "TCB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Hồi kỹ thuật rồi gặp cản rơi tiếp"
+   },
+   "MBB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Chỉ xem xét mua khi có reset game"
+   },
+   "SSI": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Kháng cự dày do lượng kẹp hàng lớn"
+   }
+  }
  }
 }
