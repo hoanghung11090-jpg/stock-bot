@@ -99,6 +99,35 @@
     "t1_quote": "",
     "basis": "Kháng cự dày do lượng kẹp hàng lớn"
    }
+  },
+  "scored": {
+   "vnindex": {
+    "call": "Nước đôi",
+    "pct": -0.32,
+    "result": null
+   },
+   "stocks": {
+    "VPB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "TCB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "MBB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "SSI": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    }
+   }
   }
  }
 }

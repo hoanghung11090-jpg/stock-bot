@@ -1,25 +1,23 @@
 {
- "generated_at": "2026-12-17T21:00+07:00",
+ "generated_at": "2026-12-18T21:00+07:00",
  "thermometer": {
   "label": "Rủi ro trung bình",
-  "score": 1,
+  "score": -1,
   "signals": [
-   "+1 Chứng khoán Mỹ tăng mạnh",
-   "+1 Châu Á tăng đồng loạt",
    "+1 NHNN bơm ròng qua OMO",
    "-1 Khối ngoại bán ròng mạnh (≥ 500 tỷ)",
    "-1 Xu hướng kỹ thuật giảm (VNI dưới MA20, MA20 dưới MA50)"
   ]
  },
- "ai_view": "Trạng thái: rủi ro trung bình. VN-Index ở 1.648,63 điểm (-0,54%), nằm dưới MA20 1.664,33 và MA50 1.704,10, giảm 1,40% sau 5 phiên, thanh khoản bằng 0,84 lần trung bình. Bên ngoài hỗ trợ một phần: VIX còn 22,22 (-6,5%), S&P fut +1,87%. Lợi suất US10Y tăng lên 4,943% là yếu tố bất lợi.\nDòng tiền phiên 17/12/2026 (HOSE): khối ngoại mua 1.054,07 tỷ, bán 1.801,01 tỷ, bán ròng 746,9 tỷ. Lực bán tập trung ở ngân hàng: TCB -93,6 tỷ (5 phiên -94,9 tỷ), MBB -76,8 tỷ (5 phiên -52,7 tỷ), VPB -10,7 tỷ (5 phiên vẫn +22,2 tỷ). SSI +0,5 tỷ (5 phiên +96,0 tỷ). VPX gần 0 (5 phiên -1,4 tỷ). Tự doanh không giao dịch phiên 17/12/2026; 5 phiên bán ròng VPB -15,5 tỷ, TCB -10,6 tỷ, MBB -4,0 tỷ, SSI -2,3 tỷ.\nTỷ giá & lãi suất: USD/VND ở 26.062 (+17 đồng, +0,07%), tỷ giá trung tâm lên cao kỷ lục theo tin tức dù DXY giảm còn 106,185. OMO phiên 10/12 bơm ròng 3.171 tỷ đồng, lãi suất qua đêm 4,0%; chưa có dữ liệu mới hơn. Huy động 12 tháng: Big4 6,8%, khối tư nhân cao nhất 7,0%. Mặt bằng lãi suất neo cao, tạo áp lực lên định giá.\nRủi ro tăng nếu: VN-Index không lấy lại được MA20 và khối ngoại tiếp tục bán ròng nhóm ngân hàng nhiều phiên liên tiếp. Rủi ro cũng tăng nếu tỷ giá trung tâm tiếp tục lập đỉnh mới, buộc lãi suất liên ngân hàng tăng.",
+ "ai_view": "Trạng thái: rủi ro trung bình (điểm quy tắc -1). VNINDEX đóng ở 1.643,33 (-0,32%), nằm dưới MA20 (1.662,02) và MA50 (1.702,18). Chỉ số giảm 1,01% sau 5 phiên, thanh khoản bằng 1,14 lần trung bình. VIX ở 20,73 (+1,72%).\nDòng tiền: Phiên 17/12/2026 khối ngoại bán ròng 746,9 tỷ trên HOSE (mua 1.054,07 tỷ, bán 1.801,01 tỷ). Theo mã: TCB -93,6 tỷ, MBB -76,8 tỷ, VPB -10,7 tỷ, SSI +0,5 tỷ, VPX ~0. Lũy kế 5 phiên: SSI +96,0 tỷ, VPB +22,2 tỷ, VPX -1,4 tỷ, MBB -52,7 tỷ, TCB -94,9 tỷ. Tự doanh không giao dịch phiên 17/12. Tự doanh lũy kế 5 phiên bán ròng: VPB -15,5 tỷ, TCB -10,6 tỷ, MBB -4,0 tỷ, SSI -2,3 tỷ. Phiên 18/12 có tin khối ngoại đảo chiều mua ròng nhờ cơ cấu ETF, nhưng số liệu chưa có dữ liệu.\nTỷ giá & lãi suất: USD/VND ở 26.045 (-0,07%), áp lực tỷ giá trong ngày chưa tăng. Tuy vậy, DXY ở 106,27 (+0,21%) và US10Y ở 4,979% vẫn ở vùng cao. OMO phiên 10/12 bơm ròng 3.171 tỷ đồng, lãi suất qua đêm 4,0%. Huy động 12 tháng: Big4 6,8%, mức cao nhất khối tư nhân 7,0% (cập nhật 12/11). Lãi suất Nhật lên cao nhất 31 năm là rủi ro bên ngoài.\nRủi ro tăng nếu: (1) VIX vượt 25, đồng thời khối ngoại quay lại bán ròng nhiều phiên liên tiếp sau đợt cơ cấu ETF; (2) DXY và lợi suất Mỹ tiếp tục tăng, đẩy USD/VND đi lên và lãi suất qua đêm tăng vượt mặt bằng hiện tại.",
  "vnindex": {
-  "last": 1648.63,
-  "pct": -0.5411438223938081,
-  "ma20": 1664.331,
-  "ma50": 1704.0962,
-  "pct5": -1.3994964205187643,
-  "vol_vs_avg": 0.8427236309248329,
-  "date": "2026-12-17"
+  "last": 1643.33,
+  "pct": -0.3214790462384043,
+  "ma20": 1662.0165,
+  "ma50": 1702.1834,
+  "pct5": -1.010180109631953,
+  "vol_vs_avg": 1.138079017402605,
+  "date": "2026-12-18"
  },
  "vn_money_market": {
   "session": "10/12",
@@ -41,60 +39,60 @@
  },
  "markets": {
   "DXY": {
-   "last": 106.19,
-   "pct": -0.41
+   "last": 106.27,
+   "pct": 0.21
   },
   "US10Y": {
-   "last": 4.94,
-   "pct": 0.98
+   "last": 4.98,
+   "pct": 0.16
   },
   "VIX": {
-   "last": 22.22,
-   "pct": -6.52
+   "last": 20.73,
+   "pct": 1.72
   },
   "S&P 500": {
-   "last": 6974.08,
-   "pct": 1.17
+   "last": 7196.6,
+   "pct": 3.19
   },
   "Nasdaq": {
-   "last": 23448.5,
-   "pct": 1.48
+   "last": 24420.18,
+   "pct": 4.14
   },
   "S&P fut (tối nay)": {
-   "last": 7102.5,
-   "pct": 1.87
+   "last": 7239.25,
+   "pct": 0.6
   },
   "Nikkei": {
-   "last": 59765.96,
-   "pct": 2.99
+   "last": 60482.35,
+   "pct": 1.2
   },
   "KOSPI": {
-   "last": 5153.66,
-   "pct": 2.26
+   "last": 5150.48,
+   "pct": -0.06
   },
   "Hang Seng": {
-   "last": 21872.67,
-   "pct": -0.38
+   "last": 22006.64,
+   "pct": 0.61
   },
   "Brent": {
-   "last": 87.02,
-   "pct": 0.97
+   "last": 88.01,
+   "pct": -1.84
   },
   "WTI": {
-   "last": 80.5,
-   "pct": 2.76
+   "last": 80.86,
+   "pct": -0.8
   },
   "Vàng (HĐTL)": {
-   "last": 3694.9,
-   "pct": 1.54
+   "last": 3657.4,
+   "pct": -2.07
   },
   "USD/VND": {
-   "last": 26062.0,
-   "pct": 0.07
+   "last": 26045.0,
+   "pct": -0.07
   },
   "USD/CNY": {
-   "last": 6.7,
-   "pct": 0.06
+   "last": 6.69,
+   "pct": -0.27
   }
  },
  "flows": {
@@ -150,33 +148,35 @@
  },
  "ai_critic": {
   "blind_spots": [
-   "Phiên 17/12/2026 là thứ Năm tuần thứ ba của tháng 12, theo lịch thường là ngày đáo hạn phái sinh VN30. Bản đánh giá không tách tác động đáo hạn khỏi đợt bán ròng ngân hàng và thanh khoản thấp. Dữ liệu phái sinh, cơ cấu lại ETF quý và giao dịch thỏa thuận: chưa có dữ liệu.",
-   "Dữ liệu thanh khoản hệ thống lệch ngày. OMO và lãi suất qua đêm dừng ở phiên 10/12, lãi suất huy động cập nhật 12/11. Vì vậy chưa kiểm chứng được tác động của tỷ giá trung tâm kỷ lục lên liên ngân hàng tuần này.",
-   "Yếu tố hỗ trợ bên ngoài dựa trên hợp đồng tương lai S&P chưa chốt phiên, trong khi S&P 500 cơ sở chỉ có số ngày 16/12. Nhãn rủi ro lịch sử chỉ đúng 11/22 lần, ngang tung đồng xu. Do đó mức 'trung bình' có độ tin cậy thấp, dễ đánh giá thấp rủi ro."
+   "Số liệu dòng tiền là của phiên 17/12, còn VNINDEX là của phiên 18/12. Phiên 17/12 cũng là thứ Năm thứ ba của tháng 12, tức ngày đáo hạn phái sinh, và sát phiên cơ cấu ETF 18/12. Vì vậy lượng bán ròng 746,9 tỷ có thể mang tính kỹ thuật, không hẳn là xu hướng. Số mua ròng của phiên 18/12 chưa có dữ liệu.",
+   "Dữ liệu lãi suất đã cũ: OMO và lãi suất qua đêm lấy từ phiên 10/12, lãi suất huy động cập nhật từ 12/11. Kết luận 'áp lực lãi suất chưa tăng' có thể không còn phản ánh thanh khoản hệ thống cuối năm.",
+   "Bản đánh giá bỏ qua phiên Mỹ 17/12 tăng mạnh (S&P 500 +3,19%, Nasdaq +4,14%) trong khi VIX vẫn tăng. Đây là tín hiệu trái chiều, chưa được giải thích. Ngoài ra, điểm quy tắc có tỷ lệ đúng xấp xỉ 50% (11/23 về nhãn, 11/20 về hướng), nên nhãn 'rủi ro trung bình' có độ tin cậy thấp."
   ]
  },
  "performance": {
   "label": {
-   "n": 22,
+   "n": 23,
    "hit": 11
   },
   "direction": {
-   "n": 19,
+   "n": 20,
    "hit": 11
   },
   "baseline": {
-   "n": 16,
-   "hit": 7
+   "n": 17,
+   "hit": 8
   }
  },
- "source_issues": [],
+ "source_issues": [
+  "CafeF dòng tiền (mới có phiên 17/12, chưa có phiên 18/12)"
+ ],
  "watchlist_news": [],
  "policy_news": [
-  "VN-Index mất mốc 1.650 điểm, cổ phiếu ngân hàng chịu áp lực",
-  "Khối ngoại thẳng tay bán ròng hơn 700 tỷ đồng, \"xả\" mạnh loạt cổ phiếu ngân hàng",
-  "Tỷ giá trung tâm lên cao kỷ lục",
-  "Vì sao lãi suất cho vay giảm chậm hơn lãi suất huy động?",
-  "Thị trường trái phiếu doanh nghiệp vẫn sôi động dù lãi suất cao"
+  "Phiên 18/12: Khối ngoại đảo chiều mua ròng phiên cơ cấu ETF, \"gom\" loạt cổ phiếu bluechips",
+  "Dự báo mới về lãi suất huy động năm 2027",
+  "Phó Chủ tịch UBCKNN: Năm 2027 có nhiều thách thức trong việc thu hút vốn ngoại",
+  "Giảm lãi suất là chưa đủ, Việt Nam cần một hệ thống tài chính cân bằng hơn",
+  "Lãi suất tại Nhật Bản lên cao nhất 31 năm"
  ],
  "us_events": [
   "23/12 20:30 Core PCE",
