@@ -129,5 +129,33 @@
     }
    }
   }
+ },
+ "2026-12-21": {
+  "status": "ok",
+  "video_id": "KwkZp4IyKdo",
+  "title": "VNINDEX MỞ BIÊN GIẢM, điều kiện ĐỦ để BIGBOYS THAM CHIẾN?| Phân tích thị trường, cổ phiếu 18/12/2026",
+  "published": "2026-12-18T17:31+07:00",
+  "vnindex": {
+   "call": "Nước đôi",
+   "t1_quote": "có khả năng tuần sau sẽ có một cái cú reset game. Có khả năng thôi cũng chưa chắc, có khi tuần sau nó kéo lại trụ",
+   "basis": "Nêu hai kịch bản tuần sau có thể rơi hoặc kéo trụ"
+  },
+  "stocks": {
+   "TCB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Cảnh báo mở biên rơi, không chốt phiên tới"
+   },
+   "MBB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Bắt đầu mở biên rơi, không chốt phiên tới"
+   },
+   "SSI": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Neo đáy cũ dễ rơi tiếp, không chốt phiên tới"
+   }
+  }
  }
 }
