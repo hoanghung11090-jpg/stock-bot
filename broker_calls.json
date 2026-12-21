@@ -156,6 +156,30 @@
     "t1_quote": "",
     "basis": "Neo đáy cũ dễ rơi tiếp, không chốt phiên tới"
    }
+  },
+  "scored": {
+   "vnindex": {
+    "call": "Nước đôi",
+    "pct": -1.5,
+    "result": null
+   },
+   "stocks": {
+    "TCB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "MBB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "SSI": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    }
+   }
   }
  }
 }

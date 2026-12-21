@@ -196,6 +196,15 @@
  "2026-12-18": {
   "label": "Rủi ro trung bình",
   "score": -1,
-  "vni_pct": -0.32
+  "vni_pct": -0.32,
+  "result": "sai",
+  "next_pct": -1.5,
+  "dir_result": "đúng",
+  "base_result": "đúng"
+ },
+ "2026-12-21": {
+  "label": "Rủi ro trung bình",
+  "score": 1,
+  "vni_pct": -1.5
  }
 }
