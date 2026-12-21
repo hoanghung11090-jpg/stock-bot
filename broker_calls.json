@@ -181,5 +181,38 @@
     }
    }
   }
+ },
+ "2026-12-22": {
+  "status": "ok",
+  "video_id": "C2Y5OwRxWwQ",
+  "title": "Livestream 21h, HOẢNG LOẠN - CALL MARGIN DIỄN RA CHƯA? | Cổ phiếu tiềm năng 22/12/2026",
+  "published": "2026-12-22T01:23+07:00",
+  "vnindex": {
+   "call": "Nước đôi",
+   "t1_quote": "Sáng mai thì chắc hoảng loạn rơi đầu phiên rồi trưa trưa hồi lại",
+   "basis": "Dự báo sáng rơi trưa hồi, chưa rõ hướng tiếp"
+  },
+  "stocks": {
+   "VPB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Xu hướng giảm về vùng 16-17 mới hồi"
+   },
+   "TCB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Dự kiến rơi tiếp về 18.5 hoặc 16.5"
+   },
+   "MBB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Chờ rơi về 15 mới có điểm hồi"
+   },
+   "SSI": {
+    "call": "Nước đôi",
+    "t1_quote": "Ví dụ SSI mà mai nó hồi lên đây là còn mệt nữa",
+    "basis": "Nêu điều kiện nếu mai hồi càng mất thời gian"
+   }
+  }
  }
 }
