@@ -1,25 +1,23 @@
 {
- "generated_at": "2026-12-21T21:00+07:00",
+ "generated_at": "2026-12-22T21:00+07:00",
  "thermometer": {
   "label": "Rủi ro trung bình",
-  "score": 1,
+  "score": -1,
   "signals": [
-   "+1 Chứng khoán Mỹ tăng mạnh",
-   "+1 Châu Á tăng đồng loạt",
    "+1 NHNN bơm ròng qua OMO",
    "-1 Khối ngoại bán ròng mạnh (≥ 500 tỷ)",
    "-1 Xu hướng kỹ thuật giảm (VNI dưới MA20, MA20 dưới MA50)"
   ]
  },
- "ai_view": "Trạng thái: rủi ro trung bình. VNINDEX đóng ở 1618,66 ngày 21/12, giảm 1,50%, nằm dưới MA20 (1658,51) và MA50 (1699,85), giảm 2,61% sau 5 phiên với khối lượng gấp 1,18 lần bình quân; bối cảnh quốc tế tích cực hơn (S&P fut +2,66%, VIX 17,35) giúp giới hạn mức rủi ro.\nDòng tiền (phiên 17/12/2026, HOSE, CafeF): khối ngoại mua 1.054,07 tỷ, bán 1.801,01 tỷ, bán ròng 746,9 tỷ. Bán ròng tập trung ở nhóm ngân hàng: TCB 93,6 tỷ, MBB 76,8 tỷ, VPB 10,7 tỷ. SSI gần cân bằng trong phiên nhưng mua ròng 96,0 tỷ sau 5 phiên. Tự doanh không giao dịch phiên 17/12; 5 phiên gần nhất tự doanh bán ròng VPB 15,5 tỷ. Dòng tiền ngày 21/12: chưa có dữ liệu.\nTỷ giá & lãi suất: USD/VND ở 26.120, nhích 0,02% dù DXY giảm còn 106,17; US10Y ở 5,007% vẫn là áp lực lên tỷ giá. NHNN bơm OMO 3.171 tỷ phiên 10/12, lãi suất qua đêm khi đó 4,0%. Tin mới nhất cho biết qua đêm giảm về 1,5% nhưng ngân hàng vẫn phải trả trên 8% để huy động vốn qua năm mới, cho thấy thanh khoản cuối năm phân hóa. Lãi suất tiết kiệm 12 tháng: Big4 6,8%, tư nhân cao nhất 7,0%.\nRủi ro tăng nếu: (1) VNINDEX tiếp tục nới rộng khoảng cách dưới MA20 kèm khối lượng cao hơn bình quân và khối ngoại duy trì bán ròng mạnh ở nhóm ngân hàng; (2) US10Y tiếp tục đi lên khiến USD/VND bị đẩy cao, hoặc lãi suất huy động liên ngân hàng cuối năm leo thang.",
+ "ai_view": "Trạng thái: rủi ro trung bình (điểm -1). VN-Index ở 1.619,59 điểm (+0,06%), nằm dưới MA20 (1.654,63) và MA50 (1.697,83), giảm 2,39% sau 5 phiên, thanh khoản bằng 1,08 lần trung bình. Bên ngoài kém thuận lợi: VIX 17,68 (+4%), KOSPI -2,21%, S&P futures tối 22/12 -0,52%.\nDòng tiền: phiên 17/12/2026 khối ngoại bán ròng 746,9 tỷ trên HOSE (mua 1.054,07 tỷ, bán 1.801,01 tỷ). Theo mã: TCB -93,6 tỷ (5 phiên -94,9 tỷ), MBB -76,8 tỷ (5 phiên -52,7 tỷ), VPB -10,7 tỷ (5 phiên +22,2 tỷ), SSI +0,5 tỷ (5 phiên +96,0 tỷ), VPX gần 0 (5 phiên -1,4 tỷ). Tự doanh không giao dịch phiên 17/12. Tự doanh 5 phiên bán ròng: VPB -15,5 tỷ, TCB -10,6 tỷ, MBB -4,0 tỷ, SSI -2,3 tỷ. Tiêu đề tin phiên 22/12 nêu khối ngoại đảo chiều mua ròng gần 400 tỷ; số chi tiết theo mã chưa có dữ liệu.\nTỷ giá & lãi suất: USD/VND 26.100 (+55 đồng, +0,21%) dù DXY 106,1 đi ngang, tức áp lực tỷ giá nội tại vẫn còn. US10Y ở 5,024%. Phiên 10/12 NHNN bơm ròng 3.171 tỷ qua OMO, lãi suất qua đêm 4,0%. Lãi suất huy động 12 tháng (cập nhật 12/11): Big4 6,8%, mức cao nhất khối tư nhân 7,0%. Số liệu thị trường tiền tệ sau 10/12 chưa có dữ liệu.\nRủi ro tăng nếu: (1) VN-Index đóng cửa dưới mốc 1.600 điểm, ngưỡng mà tiêu đề tin cho biết vừa bị thủng lần đầu sau 9 tháng; (2) khối ngoại quay lại bán ròng quy mô lớn ở nhóm ngân hàng trong khi USD/VND tiếp tục tăng và Brent duy trì quanh 91,8 USD (+1,31%).",
  "vnindex": {
-  "last": 1618.66,
-  "pct": -1.5012200836107104,
-  "ma20": 1658.51,
-  "ma50": 1699.8548,
-  "pct5": -2.608873539427914,
-  "vol_vs_avg": 1.1839247854509276,
-  "date": "2026-12-21"
+  "last": 1619.59,
+  "pct": 0.05745493185720374,
+  "ma20": 1654.6325,
+  "ma50": 1697.827,
+  "pct5": -2.386118444050689,
+  "vol_vs_avg": 1.0783532568660477,
+  "date": "2026-12-22"
  },
  "vn_money_market": {
   "session": "10/12",
@@ -41,60 +39,60 @@
  },
  "markets": {
   "DXY": {
-   "last": 106.17,
-   "pct": -0.11
+   "last": 106.1,
+   "pct": -0.06
   },
   "US10Y": {
-   "last": 5.01,
-   "pct": 0.56
+   "last": 5.02,
+   "pct": 0.28
   },
   "VIX": {
-   "last": 17.35,
-   "pct": -0.23
+   "last": 17.68,
+   "pct": 4.0
   },
   "S&P 500": {
-   "last": 7301.33,
-   "pct": 1.46
+   "last": 7349.16,
+   "pct": 0.66
   },
   "Nasdaq": {
-   "last": 24888.18,
-   "pct": 1.92
+   "last": 25017.28,
+   "pct": 0.52
   },
   "S&P fut (tối nay)": {
-   "last": 7406.75,
-   "pct": 2.66
+   "last": 7376.0,
+   "pct": -0.52
   },
   "Nikkei": {
-   "last": 61438.76,
-   "pct": 1.58
+   "last": 61013.6,
+   "pct": -0.69
   },
   "KOSPI": {
-   "last": 5290.34,
-   "pct": 2.72
+   "last": 5173.41,
+   "pct": -2.21
   },
   "Hang Seng": {
-   "last": 22214.8,
-   "pct": 0.95
+   "last": 22230.68,
+   "pct": 0.07
   },
   "Brent": {
-   "last": 88.68,
-   "pct": -1.49
+   "last": 91.8,
+   "pct": 1.31
   },
   "WTI": {
-   "last": 81.73,
-   "pct": 0.59
+   "last": 84.92,
+   "pct": 3.64
   },
   "Vàng (HĐTL)": {
-   "last": 3644.2,
-   "pct": -0.92
+   "last": 3595.9,
+   "pct": -1.1
   },
   "USD/VND": {
-   "last": 26120.0,
-   "pct": 0.02
+   "last": 26100.0,
+   "pct": 0.21
   },
   "USD/CNY": {
-   "last": 6.69,
-   "pct": -0.17
+   "last": 6.7,
+   "pct": -0.15
   }
  },
  "flows": {
@@ -150,36 +148,37 @@
  },
  "ai_critic": {
   "blind_spots": [
-   "Dữ liệu lệch ngày: dòng tiền ngoại lấy từ phiên 17/12 trong khi chỉ số là phiên 21/12 (dòng tiền phiên này chưa có dữ liệu). Tin tức cho thấy khối ngoại 'xả' hơn 500 tỷ ở một mã bluechip trong phiên VN-Index mất gần 25 điểm, nên mức bán ròng thực tế có thể bị đánh giá thấp. Lũy kế bán ròng 40.000 tỷ sau nâng hạng gợi ý áp lực mang tính cơ cấu (ETF/quỹ tái cơ cấu), không chỉ là biến động một phiên.",
-   "Dùng bối cảnh quốc tế để hạ mức rủi ro là thiếu căn cứ: thị trường trong nước giảm ngay trong phiên châu Á tăng mạnh (KOSPI, Nikkei), cho thấy tương quan đang đứt gãy. S&P 500 là số liệu ngày 18/12, còn hợp đồng tương lai mới phản ánh kỳ vọng. Đồng thời US10Y vượt 5% và đang tăng, đây là áp lực trực tiếp hơn với tỷ giá và dòng vốn ngoại.",
-   "Dữ liệu tiền tệ cũ: OMO và lãi suất qua đêm lấy từ phiên 10/12, lãi suất tiết kiệm cập nhật từ 12/11. Mức qua đêm thấp hiện tại có thể che giấu căng thẳng thanh khoản cuối năm, trong khi ngân hàng vẫn phải huy động trên 8%. Ngoài ra, nhãn rủi ro có độ tin cậy lịch sử thấp: chỉ 11/24 lần đúng, không vượt mức cơ sở, nên nhãn 'trung bình' không đủ chắc chắn để xem là giới hạn rủi ro."
+   "Dữ liệu dòng tiền lệch ngày. Số liệu chi tiết khối ngoại và tự doanh là của phiên 17/12, trong khi VN-Index lấy ngày 22/12; phiên 18-19/12 chưa có dữ liệu. Tiêu đề tin phiên 22/12 lại cho thấy khối ngoại đảo chiều mua ròng gần 400 tỷ. Vì vậy nhận định về áp lực bán ròng ở nhóm ngân hàng có thể đã lỗi thời. Dữ liệu thị trường tiền tệ (cập nhật 10/12) và lãi suất huy động (cập nhật 12/11) cũng cũ, nên đánh giá thanh khoản hệ thống chưa phản ánh hiện tại.",
+   "Ngưỡng 1.600 đang bị dùng sai vai trò. Bản đánh giá coi đây là ngưỡng kích hoạt rủi ro trong tương lai, nhưng tiêu đề tin cho biết chỉ số đã thủng mốc này. Chưa có dữ liệu giá thấp nhất trong phiên để xác nhận lần thủng xảy ra trong phiên hay ở phiên khác. Do đó điều kiện 'rủi ro tăng' có thể đã kích hoạt một phần mà chưa được tính vào điểm.",
+   "Độ tin cậy của điểm rủi ro thấp. Nhãn rủi ro chỉ đúng 12/25 lần, thấp hơn mức ngẫu nhiên; chiều hướng đúng 13/22 lần, so với mốc tham chiếu 9/19. Bên cạnh đó, tín hiệu Mỹ trái chiều: S&P 500 phiên 21/12 tăng nhưng hợp đồng tương lai tối 22/12 giảm, cùng US10Y trên 5%. Lịch phái sinh, cơ cấu ETF và sự kiện vĩ mô Mỹ sắp tới chưa có dữ liệu, nên điểm -1 có thể chưa phản ánh đúng mức rủi ro."
   ]
  },
  "performance": {
   "label": {
-   "n": 24,
-   "hit": 11
-  },
-  "direction": {
-   "n": 21,
+   "n": 25,
    "hit": 12
   },
+  "direction": {
+   "n": 22,
+   "hit": 13
+  },
   "baseline": {
-   "n": 18,
+   "n": 19,
    "hit": 9
   }
  },
  "source_issues": [
-  "RSS vnexpress.net/kinh-doanh (rỗng)",
-  "CafeF dòng tiền (mới có phiên 17/12, chưa có phiên 21/12)"
+  "CafeF dòng tiền (mới có phiên 17/12, chưa có phiên 22/12)"
  ],
- "watchlist_news": [],
+ "watchlist_news": [
+  "TCB: Sự tiếp sức từ “ông lớn” CUB trong thương vụ vay hợp vốn 1,45 tỷ USD của Techcombank"
+ ],
  "policy_news": [
-  "Một cổ phiếu Bluechips bị khối ngoại \"xả\" hơn 500 tỷ trong ngày VN-Index mất 25 điểm",
-  "Khối ngoại bán ròng 40.000 tỷ đồng sau nâng hạng, Chủ tịch FiinGroup tiết lộ một dòng tiền đang âm thầm chảy vào chứng khoán",
-  "Nhà đầu tư bán tháo trên diện rộng, VN-Index mất gần 25 điểm phiên đầu tuần",
-  "Thủ tướng: Phải tạo chuyển biến thực chất về năng lực tự chủ của nền kinh tế",
-  "Lãi suất qua đêm giảm sâu về 1,5%, các ngân hàng vẫn phải trả lãi trên 8% để có vốn qua năm mới"
+  "Phiên 22/12: Khối ngoại đảo chiều mua ròng gần 400 tỷ đồng, gom mạnh một cổ phiếu \"hot\"",
+  "VN-Index lần đầu thủng 1.600 điểm sau 9 tháng",
+  "Lãi suất năm 2027 có còn dư địa để giảm?",
+  "Cổ phiếu sàn HNX chuyển sang HoSE: Chỉ số VN-Index có tăng mạnh?",
+  "HDBank thúc đẩy chuyển đổi 165 triệu USD trái phiếu thành vốn cổ phần, tăng cường nội lực tài chính"
  ],
  "us_events": [
   "23/12 20:30 Core PCE",
