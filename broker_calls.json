@@ -243,5 +243,38 @@
     }
    }
   }
+ },
+ "2026-12-23": {
+  "status": "ok",
+  "video_id": "bhgKiRxpfpY",
+  "title": "Livestream 21h, NGÀY MAI VNI CÓ BÙNG NỔ? | Cổ phiếu tiềm năng 23/12/2026",
+  "published": "2026-12-23T02:14+07:00",
+  "vnindex": {
+   "call": "Nước đôi",
+   "t1_quote": "sáng mai qua nghĩ chắc là đua, nhưng mà chiều mai như thế nào thì hên xui",
+   "basis": "Dễ kéo sáng chiều tụt, rủi ro bẫy tăng giá"
+  },
+  "stocks": {
+   "VPB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Xu thế gãy giảm, hồi yếu"
+   },
+   "TCB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Kẹp hàng dày, chờ cắt lỗ"
+   },
+   "MBB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Kẹp hàng phía trên, xu thế giảm"
+   },
+   "SSI": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Kháng cự kẹp hàng lớn phía trên"
+   }
+  }
  }
 }
