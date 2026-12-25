@@ -28,6 +28,7 @@ UA = {"User-Agent": "Mozilla/5.0"}
 CALLS_FILE = "broker_calls.json"   # nhận định của Nhật Quang theo ngày giao dịch, macro_report.py chấm lúc 21h
 CALL_VALUES = {"Tăng", "Giảm", "Đi ngang", "Nước đôi"}
 # Câu trích phải có từ chỉ phiên kế tiếp thì mới được chấm T+1 (chốt chặn thứ 2, phòng Gemini chấm dễ dãi)
+MORNING_WORDS = re.compile(r"sáng|đầu phiên|mở cửa|ato\b", re.I)
 T1_WORDS = re.compile(r"\bmai\b|đầu tuần|phiên (tới|sau|kế tiếp|thứ)|thứ (hai|ba|tư|năm|sáu|2|3|4|5|6)\b|t\s*\+\s*1",
                       re.I)
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
@@ -75,7 +76,9 @@ def iso_seconds(d):
 
 def feed_api():
     """YouTube Data API v3 (chính thức, không bị chặn IP như RSS). Bỏ qua video sắp phát/đang phát."""
-    key = os.getenv("YOUTUBE_API_KEY") or os.getenv("GEMINI_API_KEY")
+    key = os.getenv("YOUTUBE_API_KEY")
+    if not key:
+        raise RuntimeError("chưa có YOUTUBE_API_KEY")
     r = requests.get(YT_API + "playlistItems", timeout=20, params={
         "part": "contentDetails,snippet", "playlistId": UPLOADS, "maxResults": 15, "key": key})
     if r.status_code != 200:
@@ -100,14 +103,15 @@ def feed_api():
 
 
 def feed():
-    try:
-        out = feed_api()
-        print(f"Nguồn video: YouTube Data API ({len(out)} video)")
-        return out
-    except (requests.RequestException, RuntimeError, ValueError, KeyError) as e:
-        print("YouTube Data API lỗi, chuyển sang RSS:", e)
+    if os.getenv("YOUTUBE_API_KEY"):
+        try:
+            out = feed_api()
+            print(f"Nguồn video: YouTube Data API ({len(out)} video)")
+            return out
+        except (requests.RequestException, RuntimeError, ValueError, KeyError) as e:
+            print("YouTube Data API lỗi, chuyển sang RSS:", e)
     last = None
-    for attempt, wait in enumerate([0, 20, 60, 120]):
+    for attempt, wait in enumerate([0, 30, 60, 120, 180, 240]):   # ~10 phút: YouTube 503 với IP GitHub thường chập chờn
         if wait:
             time.sleep(wait)
         for src in RSS_SOURCES:
@@ -192,7 +196,7 @@ Mã không được gọi tên trong video ghi đúng "MÃ: Không nhắc tới"
 Chỉ nói chung nhóm ngành mà không gọi tên mã thì ghi "MÃ: Không nhắc tên (nhóm ...: ...)".
 
 Sau phần tóm tắt, xuống dòng ghi đúng chữ JSON: rồi một khối JSON (không markdown) theo mẫu:
-{{"vnindex": {{"call": "Tăng|Giảm|Đi ngang|Nước đôi", "t1_quote": "...", "basis": "..."}},
+{{"vnindex": {{"call": "Tăng|Giảm|Đi ngang|Nước đôi", "morning_call": "Tăng|Giảm|Nước đôi", "t1_quote": "...", "basis": "..."}},
  "stocks": {{"VPB": {{"call": "...", "t1_quote": "...", "basis": "..."}}}}}}
 Mục đích: chấm điểm độ chính xác cho PHIÊN GIAO DỊCH KẾ TIẾP (T+1) sau video. Quy tắc rất chặt:
 - "t1_quote": trích gần nguyên văn câu Nhật Quang nói TRỰC TIẾP về phiên kế tiếp, câu đó phải có từ chỉ thời gian
@@ -202,6 +206,10 @@ Mục đích: chấm điểm độ chính xác cho PHIÊN GIAO DỊCH KẾ TIẾ
 - Ghi "Nước đôi" (không chấm) khi: nói hai chiều ("tăng cũng được, giảm cũng được"); chỉ nêu điều kiện
   ("nếu giữ được mốc X thì..."); hoặc chỉ là nhận định XU HƯỚNG TRUNG HẠN dù rất rõ ràng, ví dụ
   "rủi ro rơi về 18", "xu thế giảm tiếp diễn", "chờ cú reset", "tuần sau còn yếu", "tích luỹ", "nắm giữ".
+- "morning_call" (chỉ cho VN-Index): Nhật Quang hay nói diễn biến TRONG phiên kế tiếp, ví dụ "sáng mai rơi mạnh,
+  trưa hồi", "sáng mai đua, chiều hên xui". Ghi Tăng/Giảm theo PHIÊN SÁNG (từ mở cửa tới 11h30) khi câu trong
+  "t1_quote" nói rõ chiều của buổi sáng/đầu phiên; không nói rõ buổi sáng thì "Nước đôi".
+  "call" vẫn là chiều ĐÓNG CỬA cả phiên: "sáng rơi trưa hồi" mà không nói đóng cửa thế nào thì "call" = "Nước đôi".
 - "basis": ý chính dưới 20 chữ (kể cả khi Nước đôi, để biết vì sao).
 - "stocks" chỉ gồm mã trong VPB, VPX, TCB, MBB, SSI được GỌI TÊN trong video; mã không nhắc thì bỏ hẳn."""
 
@@ -303,7 +311,13 @@ def split_calls(text):
         if call != "Nước đôi" and not T1_WORDS.search(quote):
             out["call"], out["downgraded_from"] = "Nước đôi", call   # không có câu nói rõ về phiên kế tiếp
         return out
-    calls = {"vnindex": clean(j.get("vnindex") or {}), "stocks": {}}
+    vn_raw = j.get("vnindex") or {}
+    calls = {"vnindex": clean(vn_raw), "stocks": {}}
+    mc = vn_raw.get("morning_call") if vn_raw.get("morning_call") in ("Tăng", "Giảm") else "Nước đôi"
+    q = calls["vnindex"]["t1_quote"]
+    if mc != "Nước đôi" and not (T1_WORDS.search(q) and MORNING_WORDS.search(q)):
+        mc = "Nước đôi"                      # câu trích không nói rõ buổi sáng phiên kế tiếp
+    calls["vnindex"]["morning_call"] = mc
     for sym, c in (j.get("stocks") or {}).items():
         sym = str(sym).upper()
         if sym in WATCH and isinstance(c, dict):
@@ -340,7 +354,7 @@ def main():
         videos = feed()
     except Exception as e:  # noqa: BLE001
         if not vid:
-            alert("đọc RSS YouTube (đã thử trực tiếp + qua Cloudflare, 4 lượt)", f"{type(e).__name__}: {e}")
+            alert("đọc RSS YouTube (đã thử trực tiếp + qua Cloudflare trong ~10 phút)", f"{type(e).__name__}: {e}")
             sys.exit(2)
         print("RSS lỗi nhưng đã có VIDEO_ID, chạy tiếp:", e)
         videos = []
@@ -378,8 +392,10 @@ def main():
         def lab(x):
             return x["call"] if x["call"] != "Nước đôi" else "Nước đôi/Xu hướng (không chấm)"
         mention = ", ".join(f"{k} {lab(x)}" for k, x in calls["stocks"].items()) or "không nhắc mã nào"
-        tail = f"\n\nChấm T+1 lúc 21h: VN-Index {lab(calls['vnindex'])}; {mention}."
-        if calls["vnindex"]["t1_quote"] and calls["vnindex"]["call"] != "Nước đôi":
+        mc = calls["vnindex"].get("morning_call", "Nước đôi")
+        tail = (f"\n\nChấm T+1 lúc 21h: VN-Index đóng cửa {lab(calls['vnindex'])}"
+                + (f", phiên sáng {mc}" if mc != "Nước đôi" else "") + f"; {mention}.")
+        if calls["vnindex"]["t1_quote"] and (calls["vnindex"]["call"] != "Nước đôi" or mc != "Nước đôi"):
             tail += f"\nCăn cứ: \"{calls['vnindex']['t1_quote']}\""
     else:
         save_call({**entry, "status": "không đọc được JSON nhận định"})

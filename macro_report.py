@@ -880,6 +880,20 @@ def day_pct(symbol, date_iso):
     return round((d["c"][i] / d["c"][i - 1] - 1) * 100, 2) if i > 0 else None
 
 
+def morning_pct(date_iso, prev_close):
+    """% VN-Index lúc chốt phiên sáng (nến 15 phút cuối trước 11:30) so với giá đóng cửa phiên trước."""
+    if not prev_close:
+        return None
+    day = datetime.fromisoformat(date_iso).replace(tzinfo=TZ)
+    d = get_json("https://dchart-api.vndirect.com.vn/dchart/history",
+                 {"resolution": "15", "symbol": "VNINDEX", "from": int(day.timestamp()),
+                  "to": int((day + timedelta(days=1)).timestamp())})
+    if not d or d.get("s") != "ok" or not d.get("c"):
+        return None
+    am = [c for t, c in zip(d["t"], d["c"]) if datetime.fromtimestamp(t, TZ).time() < datetime.strptime("11:30", "%H:%M").time()]
+    return round((am[-1] / prev_close - 1) * 100, 2) if am else None
+
+
 def judge(call, pct, band):
     """Tăng = đóng cửa tăng, Giảm = đóng cửa giảm, Đi ngang = |%| < ngưỡng. Nước đôi / thiếu giá -> không chấm."""
     if call not in ("Tăng", "Giảm", "Đi ngang") or pct is None:
@@ -912,6 +926,13 @@ def score_broker(vni, today_iso):
             vc = e["vnindex"]["call"]
             sc["vnindex"] = {"call": vc, "pct": round(vni["pct"], 2),
                              "result": judge(vc, vni["pct"], FLAT_BAND["VNINDEX"])}
+            mc = e["vnindex"].get("morning_call", "Nước đôi")
+            if mc in ("Tăng", "Giảm"):
+                prev = vni["last"] / (1 + vni["pct"] / 100)
+                mp = morning_pct(today_iso, prev)
+                if mp is None:
+                    issue("Giá VN-Index phiên sáng (VNDirect 15 phút) để chấm Nhật Quang")
+                sc["vnindex_morning"] = {"call": mc, "pct": mp, "result": judge(mc, mp, 0)}
             sc["stocks"] = {}
             for sym, c in e.get("stocks", {}).items():
                 pct = day_pct(sym, today_iso) if c["call"] in ("Tăng", "Giảm", "Đi ngang") else None
@@ -930,22 +951,27 @@ def score_broker(vni, today_iso):
                         else f"{name}: {x['call']} → không chấm (thiếu giá)")
             mark = "✅ Đúng" if x["result"] == "Đúng" else "❌ Sai"
             return f"{name}: {x['call']} → {x['pct']:+.2f}% {mark}"
-        L.append(show("VN-Index", sc["vnindex"]))
+        L.append(show("VN-Index đóng cửa", sc["vnindex"]))
+        if sc.get("vnindex_morning"):
+            L.append(show("VN-Index phiên sáng (11h30)", sc["vnindex_morning"]))
         L += [show(sym, x) for sym, x in sc["stocks"].items()]
         if not sc["stocks"]:
             L.append("Không nhắc tên mã nào trong 5 mã.")
     # Tích luỹ toàn bộ lịch sử
     vn = [x["scored"]["vnindex"] for x in calls.values() if x.get("scored") and x["scored"]["vnindex"]["result"]]
     st = [y for x in calls.values() if x.get("scored") for y in x["scored"]["stocks"].values() if y["result"]]
+    am = [x["scored"]["vnindex_morning"] for x in calls.values()
+          if x.get("scored") and (x["scored"].get("vnindex_morning") or {}).get("result")]
 
     def r(xs):
         h = sum(x["result"] == "Đúng" for x in xs)
         return f"{h}/{len(xs)} ({h / len(xs) * 100:.0f}%)" if xs else "chưa có"
     base = sum(x["pct"] > 0 for x in vn)   # cùng các phiên đó, nếu lúc nào cũng đoán "Tăng"
-    L.append(f"Tích luỹ: VN-Index {r(vn)} phiên đúng · Mã {r(st)} lượt đúng"
+    L.append(f"Tích luỹ: VN-Index đóng cửa {r(vn)} phiên đúng · Phiên sáng {r(am)} · Mã {r(st)} lượt đúng"
              + (f" · Cơ sở 'luôn đoán Tăng' {base}/{len(vn)} ({base / len(vn) * 100:.0f}%)" if vn else ""))
-    if len(vn) < 30:
-        L.append(f"<i>Mới {len(vn)} phiên có chấm, cần ≥30 phiên để đánh giá độ uy tín.</i>")
+    n = len(vn) + len(am)
+    if n < 30:
+        L.append(f"<i>Mới {len(vn)} phiên chấm đóng cửa + {len(am)} phiên chấm buổi sáng, cần ≥30 để đánh giá độ uy tín.</i>")
     return L
 
 
