@@ -32,7 +32,6 @@ T1_WORDS = re.compile(r"\bmai\b|đầu tuần|phiên (tới|sau|kế tiếp|th�
                       re.I)
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 # Thử lần lượt; model nào không tồn tại (404) thì sang model sau
-MODELS = [m for m in [os.getenv("GEMINI_MODEL"), "gemini-flash-latest", "gemini-2.5-flash"] if m]
 
 
 def send(text):
@@ -148,6 +147,29 @@ Mục đích: chấm điểm độ chính xác cho PHIÊN GIAO DỊCH KẾ TIẾ
 - "stocks" chỉ gồm mã trong VPB, VPX, TCB, MBB, SSI được GỌI TÊN trong video; mã không nhắc thì bỏ hẳn."""
 
 
+def model_list(key):
+    """Danh sách model để thử: model cấu hình -> flash-latest -> các model Flash/Pro mà khoá này THỰC SỰ có (hỏi API)."""
+    names = [m for m in [os.getenv("GEMINI_MODEL"), "gemini-flash-latest"] if m]
+    try:
+        r = requests.get("https://generativelanguage.googleapis.com/v1beta/models", params={"pageSize": 200},
+                         headers={"x-goog-api-key": key}, timeout=20)
+        avail = [m["name"].split("/", 1)[1] for m in r.json().get("models", [])
+                 if "generateContent" in m.get("supportedGenerationMethods", [])]
+    except (requests.RequestException, ValueError, KeyError):
+        avail = []
+    skip = ("image", "tts", "audio", "live", "embedding", "thinking", "exp", "preview", "8b", "gemma", "robotics")
+    flash = [m for m in avail if "flash" in m and not any(x in m for x in skip)]
+    pro = [m for m in avail if "pro" in m and not any(x in m for x in skip)]
+    for m in sorted(flash, key=lambda x: ("lite" in x, "latest" not in x, x), reverse=False) + \
+            sorted(pro, key=lambda x: ("latest" not in x, x)):
+        if m not in names:
+            names.append(m)
+    return names[:5]
+
+
+RETRY_WAITS = [30, 60, 120, 240, 300]   # Gemini quá tải (503/429) thường hết sau vài phút: chờ tăng dần, tổng ~12 phút
+
+
 def gemini(v):
     """Gửi thẳng link YouTube cho Gemini. Trả về (văn bản, model) hoặc (None, lý do)."""
     key = os.environ["GEMINI_API_KEY"]
@@ -161,31 +183,36 @@ def gemini(v):
         "generationConfig": {"maxOutputTokens": 4096, "temperature": 0.2,
                              "mediaResolution": "MEDIA_RESOLUTION_LOW"},
     }
+    models = model_list(key)
+    print("Thứ tự model:", models)
     last = ""
-    for model in MODELS:
-        for attempt in range(2):
+    # Mỗi vòng thử lần lượt các model; nếu tất cả đều đang quá tải thì chờ rồi thử lại cả vòng
+    for rnd, wait in enumerate([0] + RETRY_WAITS):
+        if wait:
+            print(f"Tất cả model đang bận, chờ {wait}s rồi thử lại (vòng {rnd + 1}/{len(RETRY_WAITS) + 1})")
+            time.sleep(wait)
+        busy = False
+        for model in models:
             try:
                 r = requests.post(GEMINI.format(model), headers={"x-goog-api-key": key}, json=body, timeout=600)
             except requests.RequestException as e:
-                last = f"{model}: lỗi mạng/timeout {type(e).__name__}"
+                last, busy = f"{model}: lỗi mạng/timeout {type(e).__name__}", True
                 print(last)
-                if attempt == 0:
-                    time.sleep(30)
-                    continue
-                break
+                continue
             if r.status_code == 404:
-                last = f"{model}: 404"
-                break
-            if r.status_code in (429, 500, 503) and attempt == 0:
-                print(f"{model}: {r.status_code}, thử lại sau 30s")
-                time.sleep(30)
+                last = f"{model}: 404 (không có model này)"
+                print(last)
+                continue
+            if r.status_code in (429, 500, 502, 503, 504):
+                last, busy = f"{model}: {r.status_code} " + " ".join(r.text.split())[:200], True
+                print(last)
                 continue
             if r.status_code != 200:
                 last = f"{model}: {r.status_code} " + " ".join(r.text.split())[:700]
                 print(last)
-                if r.status_code in (400, 401, 403):
-                    return None, last
-                break
+                if r.status_code in (401, 403):
+                    return None, last          # lỗi khoá: thử nữa cũng vô ích
+                continue
             j = r.json()
             print("Gemini:", model, "usage", j.get("usageMetadata"))
             cand = (j.get("candidates") or [{}])[0]
@@ -193,9 +220,10 @@ def gemini(v):
             if not text.strip():
                 last = f"{model}: không có nội dung ({cand.get('finishReason')})"
                 print(last)
-                break
+                continue
             return text.replace("*", "").strip(), model
-        print(last)
+        if not busy:
+            break                               # không phải lỗi tạm thời: dừng, không chờ thêm
     return None, last
 
 
