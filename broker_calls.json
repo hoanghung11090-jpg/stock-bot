@@ -311,7 +311,26 @@
   "video_id": "EDFU657bnX4"
  },
  "2026-12-25": {
-  "status": "lỗi Gemini",
-  "video_id": "CDsUiAMJiZo"
+  "status": "ok",
+  "video_id": "CDsUiAMJiZo",
+  "title": "VNI THỦNG ĐÁY, CỔ PHIẾU BÁN THÁO, CƠ HỘI HAY CHỜ THÁNG 1?| Phân tích thị trường, cổ phiếu 24/12/2026",
+  "published": "2026-12-24T18:19+07:00",
+  "vnindex": {
+   "call": "Nước đôi",
+   "t1_quote": "mai thứ Sáu chắc là rơi mạnh buổi sáng, trưa hồi lại thôi",
+   "basis": "Dự báo sáng giảm mạnh trưa hồi phục dặt dẹo."
+  },
+  "stocks": {
+   "VPB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Đã qua nhịp hồi, không ưu tiên mua mới."
+   },
+   "SSI": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Kẹt hàng nặng, không ưu tiên chọn mua."
+   }
+  }
  }
 }
