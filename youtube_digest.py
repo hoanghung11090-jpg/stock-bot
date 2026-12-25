@@ -63,7 +63,49 @@ def alert(step, err):
 RSS_SOURCES = [RSS, "https://stock-bot-chat.tinh-tam-di-fen.workers.dev/yt-rss"]
 
 
+YT_API = "https://www.googleapis.com/youtube/v3/"
+UPLOADS = "UU" + CHANNEL_ID[2:]          # playlist "video đã tải lên" của kênh
+
+
+def iso_seconds(d):
+    """PT1H52M10S -> giây."""
+    m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", d or "")
+    return sum(int(x or 0) * k for x, k in zip(m.groups(), (3600, 60, 1))) if m else 0
+
+
+def feed_api():
+    """YouTube Data API v3 (chính thức, không bị chặn IP như RSS). Bỏ qua video sắp phát/đang phát."""
+    key = os.getenv("YOUTUBE_API_KEY") or os.getenv("GEMINI_API_KEY")
+    r = requests.get(YT_API + "playlistItems", timeout=20, params={
+        "part": "contentDetails,snippet", "playlistId": UPLOADS, "maxResults": 15, "key": key})
+    if r.status_code != 200:
+        raise RuntimeError(f"YouTube Data API {r.status_code}: " + " ".join(r.text.split())[:300])
+    ids = [it["contentDetails"]["videoId"] for it in r.json().get("items", [])]
+    if not ids:
+        return []
+    v = requests.get(YT_API + "videos", timeout=20, params={
+        "part": "snippet,contentDetails,liveStreamingDetails", "id": ",".join(ids), "key": key}).json()
+    out = []
+    for it in v.get("items", []):
+        sn = it["snippet"]
+        if sn.get("liveBroadcastContent") in ("upcoming", "live"):
+            continue                      # chưa phát xong thì Gemini chưa đọc được
+        ld = it.get("liveStreamingDetails") or {}
+        when = ld.get("actualEndTime") or sn["publishedAt"]
+        out.append({"id": it["id"], "title": sn["title"],
+                    "published": dt.datetime.fromisoformat(when.replace("Z", "+00:00")),
+                    "seconds": iso_seconds(it["contentDetails"].get("duration")),
+                    "was_live": bool(ld.get("actualStartTime"))})
+    return sorted(out, key=lambda x: x["published"], reverse=True)
+
+
 def feed():
+    try:
+        out = feed_api()
+        print(f"Nguồn video: YouTube Data API ({len(out)} video)")
+        return out
+    except (requests.RequestException, RuntimeError, ValueError, KeyError) as e:
+        print("YouTube Data API lỗi, chuyển sang RSS:", e)
     last = None
     for attempt, wait in enumerate([0, 20, 60, 120]):
         if wait:
@@ -106,14 +148,18 @@ def pick(videos, max_age_h):
     now = dt.datetime.now(dt.timezone.utc)
     fresh = [v for v in videos
              if now - v["published"] <= dt.timedelta(hours=max_age_h)
-             and not re.search(r"#(fyp|shorts?|viral)", v["title"], re.I)]
+             and not re.search(r"#(fyp|shorts?|viral)", v["title"], re.I)
+             and v.get("seconds", 999) >= 120]       # bỏ Shorts (dưới 2 phút) khi biết thời lượng
     seen, uniq = set(), []
     for v in fresh:  # kênh hay đăng trùng 2 bản cùng tiêu đề
         if v["title"] not in seen:
             seen.add(v["title"])
             uniq.append(v)
-    live = [v for v in uniq if re.search(r"\blive", v["title"], re.I)]
-    return (live or uniq)[:1]
+    live = [v for v in uniq if v.get("was_live") or re.search(r"\blive", v["title"], re.I)]
+    pool = live or uniq
+    if any("seconds" in v for v in pool):          # có thời lượng (Data API): chọn video dài nhất
+        pool = sorted(pool, key=lambda v: v.get("seconds", 0), reverse=True)
+    return pool[:1]
 
 
 def title_question(title):
