@@ -59,18 +59,31 @@ def alert(step, err):
     send(msg)
 
 
+# YouTube hay trả 503 cho IP của GitHub: luân phiên đọc trực tiếp và qua Cloudflare Worker (cùng 1 feed)
+RSS_SOURCES = [RSS, "https://stock-bot-chat.tinh-tam-di-fen.workers.dev/yt-rss"]
+
+
 def feed():
-    # RSS của YouTube thỉnh thoảng trả 503 tạm thời: thử lại 3 lần, cách 20 giây
-    for attempt in range(3):
-        try:
-            r = requests.get(RSS, headers=UA, timeout=20)
-            r.raise_for_status()
-            break
-        except requests.RequestException as e:
-            print(f"RSS lỗi lần {attempt + 1}: {e}")
-            if attempt == 2:
-                raise
-            time.sleep(20)
+    last = None
+    for attempt, wait in enumerate([0, 20, 60, 120]):
+        if wait:
+            time.sleep(wait)
+        for src in RSS_SOURCES:
+            try:
+                r = requests.get(src, headers=UA, timeout=20)
+                r.raise_for_status()
+                if b"<entry" not in r.content:
+                    raise ValueError("feed không có video")
+                print("RSS từ:", "YouTube" if src == RSS else "Cloudflare Worker")
+                break
+            except (requests.RequestException, ValueError) as e:
+                last = e
+                print(f"RSS lỗi lần {attempt + 1} ({'YouTube' if src == RSS else 'Worker'}): {e}")
+        else:
+            continue
+        break
+    else:
+        raise last
     root = ET.fromstring(r.content)
     out = []
     for e in root.findall("a:entry", NS):
@@ -281,7 +294,7 @@ def main():
         videos = feed()
     except Exception as e:  # noqa: BLE001
         if not vid:
-            alert("đọc RSS YouTube (đã thử 3 lần)", f"{type(e).__name__}: {e}")
+            alert("đọc RSS YouTube (đã thử trực tiếp + qua Cloudflare, 4 lượt)", f"{type(e).__name__}: {e}")
             sys.exit(2)
         print("RSS lỗi nhưng đã có VIDEO_ID, chạy tiếp:", e)
         videos = []

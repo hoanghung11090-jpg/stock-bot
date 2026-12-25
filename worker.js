@@ -60,6 +60,14 @@ export default {
       }
       return new Response("ok"); // trả lời Telegram ngay, xử lý chạy nền
     }
+    // Đường dự phòng RSS kênh Nhật Quang cho GitHub Actions (YouTube hay trả 503 cho IP GitHub).
+    // Chỉ đúng 1 feed cố định, không nhận URL tuỳ ý nên không thành proxy mở.
+    if (url.pathname === "/yt-rss") {
+      const r = await fetch("https://www.youtube.com/feeds/videos.xml?channel_id=UCZQdpU9kfmwzYuKJWrb_1Hw",
+        { headers: { "User-Agent": "Mozilla/5.0" }, cf: { cacheTtl: 300 } });
+      return new Response(await r.text(), {
+        status: r.status, headers: { "content-type": "application/xml; charset=utf-8" } });
+    }
     return new Response("Stock bot worker is running.");
   },
 };
