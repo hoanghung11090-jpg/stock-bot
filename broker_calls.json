@@ -332,6 +332,30 @@
     "t1_quote": "",
     "basis": "Kẹt hàng nặng trên đỉnh, loại khỏi danh mục"
    }
+  },
+  "scored": {
+   "vnindex": {
+    "call": "Nước đôi",
+    "pct": 0.13,
+    "result": null
+   },
+   "vnindex_morning": {
+    "call": "Giảm",
+    "pct": -0.82,
+    "result": "Đúng"
+   },
+   "stocks": {
+    "VPB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "SSI": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    }
+   }
   }
  }
 }

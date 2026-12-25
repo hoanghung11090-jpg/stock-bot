@@ -1,22 +1,23 @@
 {
- "generated_at": "2026-12-24T21:00+07:00",
+ "generated_at": "2026-12-25T21:00+07:00",
  "thermometer": {
   "label": "Rủi ro trung bình",
-  "score": 0,
+  "score": 1,
   "signals": [
+   "+1 VIX thấp (tâm lý ổn định)",
    "+1 NHNN bơm ròng qua OMO",
    "-1 Xu hướng kỹ thuật giảm (VNI dưới MA20, MA20 dưới MA50)"
   ]
  },
- "ai_view": "Trạng thái: rủi ro trung bình (điểm quy tắc +0). VN-Index 1571.11, giảm 2.15% phiên 24/12, nằm dưới MA20 1647.61 và MA50 1692.88, giảm 4.70% sau 5 phiên, khối lượng gấp 1.31 lần trung bình. Ngoại cảnh hỗ trợ phần nào: VIX 15.42, S&P 500 +0.82%, Nikkei, KOSPI và Hang Seng cùng tăng.\nDòng tiền phiên 24/12/2026 (HOSE, CafeF): khối ngoại mua ròng 167.7 tỷ (mua 1666.82 tỷ, bán 1499.13 tỷ). Theo mã: MBB +17.2 tỷ (5 phiên -90.3 tỷ), TCB +1.9 tỷ (5 phiên -195.0 tỷ), SSI +0.2 tỷ (5 phiên +83.1 tỷ), VPB -26.2 tỷ (5 phiên +20.4 tỷ), VPX -0.6 tỷ (5 phiên -3.3 tỷ). Tự doanh không giao dịch ở các mã trên; số toàn sàn chưa có dữ liệu.\nTỷ giá & lãi suất: USD/VND 26060, giảm 40 đồng (-0.15%); DXY 106.161 (-0.20%), nên áp lực tỷ giá đang hạ nhiệt. NHNN bơm ròng OMO 5.755 tỷ phiên 23/12, lãi suất qua đêm 2.6%. Lãi huy động 12 tháng: Big4 6.8%, tư nhân cao nhất 7.0% (cập nhật 12/11/2026). Tin tức ghi nhận có ngân hàng huy động tới 8.9%, cho thấy cạnh tranh vốn còn căng. US10Y ở mức cao 5.028%.\nRủi ro tăng nếu: VN-Index đóng cửa thủng đáy phiên 24/12 với thanh khoản tiếp tục trên trung bình, kèm khối ngoại quay lại bán ròng toàn sàn. Hoặc USD/VND vượt lại 26100, NHNN chuyển sang hút ròng OMO, lãi suất qua đêm tăng vọt.",
+ "ai_view": "Trạng thái: rủi ro trung bình. VNINDEX ở 1573,14 điểm, nằm dưới MA20 (1643,57) và MA50 (1690,37), giảm 4,27% sau 5 phiên với thanh khoản gấp 1,2 lần trung bình; bối cảnh quốc tế ổn định hơn với VIX giảm 5,5% về 14,82 và S&P 500 tăng 0,71%.\nDòng tiền phiên 25/12/2026 (HOSE): khối ngoại bán ròng 499 tỷ đồng (mua 1.373,78 tỷ, bán 1.872,8 tỷ). Theo mã, khối ngoại bán ròng MBB 67,4 tỷ, TCB 55,8 tỷ, VPB 44,8 tỷ (5 phiên bán ròng 26,3 tỷ), SSI 4,1 tỷ và mua ròng VPX 0,9 tỷ. Tự doanh không có giao dịch tại các mã theo dõi.\nTỷ giá & lãi suất: áp lực tỷ giá đang giảm, USD/VND ở 25.990 (giảm 70 đồng, -0,27%) và DXY giảm 0,29% về 106,06. Phiên 23/12, NHNN bơm ròng OMO 5.755 tỷ đồng; lãi suất qua đêm ở 2,6%. NHNN dự kiến bơm thêm gần 24.500 tỷ đồng trước năm mới. Lãi suất huy động 12 tháng: nhóm Big4 6,8%, khối tư nhân tối đa 7,0%. Thủ tướng chủ trương không gây sức ép hạ lãi suất.\nRủi ro tăng nếu: khối ngoại tiếp tục bán ròng nhiều phiên với quy mô lớn hơn phiên 25/12 trong khi chỉ số vẫn nằm dưới MA20; hoặc OMO chuyển sang hút ròng, kéo lãi suất qua đêm tăng mạnh so với mức hiện tại.",
  "vnindex": {
-  "last": 1571.11,
-  "pct": -2.1474971817213584,
-  "ma20": 1647.6109999999999,
-  "ma50": 1692.8752,
-  "pct5": -4.702085974415137,
-  "vol_vs_avg": 1.3075287584445365,
-  "date": "2026-12-24"
+  "last": 1573.14,
+  "pct": 0.12920801216975697,
+  "ma20": 1643.573,
+  "ma50": 1690.371,
+  "pct5": -4.271205418266555,
+  "vol_vs_avg": 1.198581217034884,
+  "date": "2026-12-25"
  },
  "vn_money_market": {
   "session": "23/12",
@@ -31,39 +32,39 @@
   "max_private_banks": "MBV, PGBank, Sacombank, VCBNeo, VIB"
  },
  "foreign_flow_market": {
-  "side": "mua",
-  "net_bn": 167.7,
-  "date": "24/12/2026",
+  "side": "bán",
+  "net_bn": -499.0,
+  "date": "25/12/2026",
   "source": "CafeF"
  },
  "markets": {
   "DXY": {
-   "last": 106.16,
-   "pct": -0.2
+   "last": 106.06,
+   "pct": -0.29
   },
   "US10Y": {
    "last": 5.03,
    "pct": 0.0
   },
   "VIX": {
-   "last": 15.42,
-   "pct": -1.66
+   "last": 14.82,
+   "pct": -5.48
   },
   "S&P 500": {
-   "last": 7378.44,
-   "pct": 0.82
+   "last": 7430.93,
+   "pct": 0.71
   },
   "Nasdaq": {
-   "last": 25028.96,
-   "pct": 1.14
+   "last": 25187.15,
+   "pct": 0.63
   },
   "S&P fut (tối nay)": {
-   "last": 7463.25,
-   "pct": 0.29
+   "last": 7494.25,
+   "pct": 0.71
   },
   "Nikkei": {
-   "last": 60615.39,
-   "pct": 0.7
+   "last": 60245.04,
+   "pct": -0.61
   },
   "KOSPI": {
    "last": 5246.43,
@@ -74,111 +75,108 @@
    "pct": 0.46
   },
   "Brent": {
-   "last": 87.74,
-   "pct": -3.21
+   "last": 88.22,
+   "pct": -2.68
   },
   "WTI": {
-   "last": 80.53,
-   "pct": -0.93
+   "last": 80.93,
+   "pct": -0.44
   },
   "Vàng (HĐTL)": {
-   "last": 3655.9,
-   "pct": 1.03
+   "last": 3646.7,
+   "pct": 0.78
   },
   "USD/VND": {
-   "last": 26060.0,
-   "pct": -0.15
+   "last": 25990.0,
+   "pct": -0.27
   },
   "USD/CNY": {
    "last": 6.67,
-   "pct": -0.55
+   "pct": -0.52
   }
  },
  "flows": {
   "source": "CafeF (HOSE)",
   "market": {
-   "foreign_buy_bn": 1666.82,
-   "foreign_sell_bn": 1499.13,
-   "foreign_net_bn": 167.7
+   "foreign_buy_bn": 1373.78,
+   "foreign_sell_bn": 1872.8,
+   "foreign_net_bn": -499.0
   },
   "symbols": {
    "VPB": {
-    "foreign_net_bn": -26.2,
-    "foreign_net_5d_bn": 20.4,
+    "foreign_net_bn": -44.8,
+    "foreign_net_5d_bn": -26.3,
     "foreign_own_pct": 22.25,
     "prop_net_bn": 0.0,
-    "prop_note": "không có giao dịch tự doanh phiên 24/12/2026",
+    "prop_note": "không có giao dịch tự doanh phiên 25/12/2026",
     "prop_net_5d_bn": 0.0
    },
    "VPX": {
-    "foreign_net_bn": -0.6,
-    "foreign_net_5d_bn": -3.3,
-    "foreign_own_pct": 3.64,
+    "foreign_net_bn": 0.9,
+    "foreign_net_5d_bn": 0.0,
+    "foreign_own_pct": 3.63,
     "prop_net_bn": 0.0,
-    "prop_note": "không có giao dịch tự doanh phiên 24/12/2026",
+    "prop_note": "không có giao dịch tự doanh phiên 25/12/2026",
     "prop_net_5d_bn": 0.0
    },
    "TCB": {
-    "foreign_net_bn": 1.9,
-    "foreign_net_5d_bn": -195.0,
-    "foreign_own_pct": 20.8,
+    "foreign_net_bn": -55.8,
+    "foreign_net_5d_bn": -178.7,
+    "foreign_own_pct": 20.79,
     "prop_net_bn": 0.0,
-    "prop_note": "không có giao dịch tự doanh phiên 24/12/2026",
+    "prop_note": "không có giao dịch tự doanh phiên 25/12/2026",
     "prop_net_5d_bn": 0.0
    },
    "MBB": {
-    "foreign_net_bn": 17.2,
-    "foreign_net_5d_bn": -90.3,
-    "foreign_own_pct": 21.51,
+    "foreign_net_bn": -67.4,
+    "foreign_net_5d_bn": -55.2,
+    "foreign_own_pct": 21.52,
     "prop_net_bn": 0.0,
-    "prop_note": "không có giao dịch tự doanh phiên 24/12/2026",
+    "prop_note": "không có giao dịch tự doanh phiên 25/12/2026",
     "prop_net_5d_bn": 0.0
    },
    "SSI": {
-    "foreign_net_bn": 0.2,
-    "foreign_net_5d_bn": 83.1,
-    "foreign_own_pct": 29.64,
+    "foreign_net_bn": -4.1,
+    "foreign_net_5d_bn": 94.5,
+    "foreign_own_pct": 29.65,
     "prop_net_bn": 0.0,
-    "prop_note": "không có giao dịch tự doanh phiên 24/12/2026",
+    "prop_note": "không có giao dịch tự doanh phiên 25/12/2026",
     "prop_net_5d_bn": 0.0
    }
   },
-  "date": "24/12/2026"
+  "date": "25/12/2026"
  },
  "ai_critic": {
   "blind_spots": [
-   "Nhãn 'rủi ro trung bình' (điểm +0) mâu thuẫn với kỹ thuật: chỉ số nằm dưới cả MA20 lẫn MA50, mất 4.70% trong 5 phiên, thanh khoản gấp 1.31 lần trung bình. Độ tin cậy của nhãn cũng thấp: đúng 12/27 lần, không hơn mức cơ sở 10/21.",
-   "Dữ liệu lệch ngày và đã cũ: S&P 500 và OMO là số phiên 23/12, lãi huy động cập nhật từ 12/11. Phiên 25/12 thị trường Mỹ nghỉ Giáng sinh nên ngoại cảnh 'hỗ trợ' có thể không phản ánh kịp. Mức 8.9% là gói trả lãi trước, không so trực tiếp được với biểu lãi niêm yết.",
-   "Mua ròng ngoại 167.7 tỷ chỉ tính trên HOSE. Tin tức cho thấy dòng tiền dồn vào một 'cổ phiếu quốc dân', nên chưa phản ánh độ rộng thị trường. Tự doanh toàn sàn chưa có dữ liệu. US10Y quanh 5% vẫn là áp lực rút vốn ngoại nhưng chưa được lượng hóa."
+   "Dữ liệu lệch ngày và cũ. Số liệu quốc tế chốt 24/12, là phiên rút ngắn trước Giáng sinh, thanh khoản mỏng và Mỹ nghỉ 25/12. OMO lấy từ phiên 23/12, lãi suất huy động cập nhật từ 12/11, nên nhận định 'quốc tế ổn định' và 'áp lực tỷ giá giảm' chưa phản ánh đúng phiên 25/12.",
+   "Bản đánh giá bỏ qua lợi suất US10Y đang ở 5,028%, mức cao gây áp lực lên dòng vốn vào thị trường mới nổi, và chỉ dựa vào VIX để kết luận bối cảnh quốc tế ổn định. Tin 'một cổ phiếu VN30 bị bán ròng gần 500 tỷ' cho thấy lượng bán ròng toàn sàn có thể dồn vào một mã chưa được xác định (chưa có dữ liệu), nên đọc như bán ròng diện rộng có thể sai bản chất.",
+   "Nhãn 'rủi ro trung bình' có độ tin cậy thấp: chỉ đúng 13/28 lần, gần mức baseline 10/22, trong khi chỉ số giảm dưới cả hai đường MA kèm thanh khoản tăng. Lịch đáo hạn phái sinh, cơ cấu ETF và margin cuối năm chưa có dữ liệu, nên mức rủi ro có thể đang bị đánh giá thấp."
   ]
  },
  "performance": {
   "label": {
-   "n": 27,
-   "hit": 12
+   "n": 28,
+   "hit": 13
   },
   "direction": {
    "n": 23,
    "hit": 14
   },
   "baseline": {
-   "n": 21,
+   "n": 22,
    "hit": 10
   }
  },
- "source_issues": [
-  "Lọc tin Haiku (sai định dạng, tin chưa được lọc AI)"
- ],
+ "source_issues": [],
  "watchlist_news": [
-  "MBB: MB được cấp giấy phép thành lập ngân hàng thành viên tại Trung tâm tài chính quốc tế (VIFC) theo giấy phép số VIFC0001/GP-NH-TN",
-  "VPB: Thẻ VPBank Private: Vai trò mới của hệ sinh thái đặc quyền dành cho giới tinh hoa"
+  "TCB: Techcombank được chấp thuận thành lập ngân hàng tại VIFC"
  ],
  "policy_news": [
-  "Ngân hàng tăng tốc tín dụng, giữ mặt bằng lãi suất cho vay hợp lý",
-  "Khối ngoại trở lại mua ròng phiên VN-Index \"rơi\" 34 điểm, gom mạnh một \"cổ phiếu quốc dân\"",
-  "Phó Thủ tướng Phạm Thị Thanh Trà: Tiếp tục tinh gọn bộ máy, chuẩn hóa vị trí việc làm, tạo cơ sở cải cách tiền lương",
-  "Giải ngân vốn đầu tư công đạt 90,5% kế hoạch",
-  "Ngân hàng huy động tiền gửi lãi suất tới 8,9%/năm, khách hàng được cầm lãi trước"
+  "Thủ tướng: Không gây sức ép hạ lãi suất, đẩy mạnh tín dụng để tăng trưởng",
+  "Chỉ đạo, điều hành của Chính phủ, Thủ tướng Chính phủ ngày 25/12/2026",
+  "Một cổ phiếu VN30 bất ngờ bị khối ngoại bán ròng gần 500 tỷ đồng phiên cuối tuần",
+  "Ngân hàng Nhà nước dự kiến bơm thêm gần 24.500 tỷ đồng cho hệ thống ngân hàng trước thềm năm mới 2027",
+  "Phó Thủ tướng Thường trực Phạm Gia Túc: Đầu tư đồng bộ nguồn điện và lưới điện, không để thiếu điện"
  ],
  "us_events": [
   "08/01 20:30 Non-farm Payrolls",
