@@ -357,5 +357,44 @@
     }
    }
   }
+ },
+ "2026-12-28": {
+  "status": "ok",
+  "video_id": "nrzFOVOGCRo",
+  "title": "Livestream 21h, VNINDEX CUỐI NĂM 2026 THẾ NÀO? | Cổ phiếu tiềm năng 28/12/2026 - Phần 1",
+  "published": "2026-12-26T01:27+07:00",
+  "vnindex": {
+   "call": "Đi ngang",
+   "t1_quote": "Mai thị trường có một cái hỗ trợ rất lớn, nó cũng không có tăng, nó không có giảm gì đâu",
+   "basis": "Thị trường chạm mốc hỗ trợ lớn nên khó tăng giảm mạnh",
+   "morning_call": "Nước đôi"
+  },
+  "stocks": {
+   "VPB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Hồi ngắn rồi có khả năng giảm về 15-16"
+   },
+   "VPX": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Chưa có tín hiệu khả quan"
+   },
+   "TCB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Có thể hồi lên 19 trước khi giảm về 16"
+   },
+   "MBB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Sideway down, rủi ro lùi về 14-15"
+   },
+   "SSI": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Kẹt hàng lớn, rủi ro điều chỉnh về 13-15"
+   }
+  }
  }
 }
