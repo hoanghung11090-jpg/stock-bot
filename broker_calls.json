@@ -395,6 +395,40 @@
     "t1_quote": "",
     "basis": "Kẹt hàng lớn, rủi ro điều chỉnh về 13-15"
    }
+  },
+  "scored": {
+   "vnindex": {
+    "call": "Đi ngang",
+    "pct": -1.03,
+    "result": "Sai"
+   },
+   "stocks": {
+    "VPB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "VPX": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "TCB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "MBB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "SSI": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    }
+   }
   }
  }
 }
