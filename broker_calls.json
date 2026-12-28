@@ -430,5 +430,34 @@
     }
    }
   }
+ },
+ "2026-12-29": {
+  "status": "ok",
+  "video_id": "_9Q7eDmZ85c",
+  "title": "NIỀM TIN CUỐI CÙNG SỤP ĐỔ, ĐIỀU GÌ SẼ XẢY RA VỚI VNINDEX?| Phân tích thị trường, cổ phiếu 28/12/2026",
+  "published": "2026-12-28T15:23+07:00",
+  "vnindex": {
+   "call": "Nước đôi",
+   "t1_quote": "bắt đầu từ ngày mai là bắt đầu hoảng loạn cực đại rồi đó",
+   "basis": "Dự báo mai bắt đầu hoảng loạn cực đại, cần quan sát",
+   "morning_call": "Nước đôi"
+  },
+  "stocks": {
+   "TCB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Rơi mạnh từ đỉnh, chưa có tín hiệu dừng"
+   },
+   "MBB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Đánh thủng đáy rút chân, xu hướng còn yếu"
+   },
+   "SSI": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Rơi sâu gần 2 cây sàn, rủi ro cao"
+   }
+  }
  }
 }
