@@ -458,6 +458,30 @@
     "t1_quote": "",
     "basis": "Rơi sâu gần 2 cây sàn, rủi ro cao"
    }
+  },
+  "scored": {
+   "vnindex": {
+    "call": "Nước đôi",
+    "pct": 0.95,
+    "result": null
+   },
+   "stocks": {
+    "TCB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "MBB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "SSI": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    }
+   }
   }
  }
 }
