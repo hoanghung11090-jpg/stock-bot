@@ -483,5 +483,44 @@
     }
    }
   }
+ },
+ "2026-12-30": {
+  "status": "ok",
+  "video_id": "ERQSN6Sv_8c",
+  "title": "Livestream 21h, CÓ NÊN MUA TRƯỚC LỄ? (Quan trọng) | Cổ phiếu tiềm năng 30/12/2026",
+  "published": "2026-12-30T02:20+07:00",
+  "vnindex": {
+   "call": "Nước đôi",
+   "t1_quote": "sáng mai mở cửa phô mô mạnh đánh lên 1600 1610 trưa nó chả xìu lại",
+   "basis": "Sáng kéo rướn test cản 1600-1610 sau đó chiều dễ xìu bị bán ngược",
+   "morning_call": "Tăng"
+  },
+  "stocks": {
+   "VPB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Hồi kỹ thuật lên 18.5-19 gặp cản rồi chỉnh về 15"
+   },
+   "VPX": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Rơi không thanh khoản, rủi ro chỉnh về 11"
+   },
+   "TCB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Hồi ngắn lên 19 gặp cản, dễ rơi về 15-16"
+   },
+   "MBB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Hồi lên 17-17.7 gặp cản dày, rủi ro về 15"
+   },
+   "SSI": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Hồi lên 17.x là nhịp xử lý, chưa có đáy thật"
+   }
+  }
  }
 }
