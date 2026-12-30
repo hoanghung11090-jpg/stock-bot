@@ -521,6 +521,45 @@
     "t1_quote": "",
     "basis": "Hồi lên 17.x là nhịp xử lý, chưa có đáy thật"
    }
+  },
+  "scored": {
+   "vnindex": {
+    "call": "Nước đôi",
+    "pct": 0.18,
+    "result": null
+   },
+   "vnindex_morning": {
+    "call": "Tăng",
+    "pct": -0.31,
+    "result": "Sai"
+   },
+   "stocks": {
+    "VPB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "VPX": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "TCB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "MBB": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    },
+    "SSI": {
+     "call": "Nước đôi",
+     "pct": null,
+     "result": null
+    }
+   }
   }
  }
 }
