@@ -565,5 +565,44 @@
  "2026-12-31": {
   "status": "lỗi Gemini",
   "video_id": "s5zirua6JQo"
+ },
+ "2027-01-01": {
+  "status": "ok",
+  "video_id": "s5zirua6JQo",
+  "title": "Livestream 21h, TỔNG PHÂN TÍCH CỔ PHIẾU 31/12/2026 | Năm 2027 đầu tư gì?",
+  "published": "2027-01-01T03:12+07:00",
+  "vnindex": {
+   "call": "Nước đôi",
+   "t1_quote": "",
+   "basis": "Kỳ vọng rủ thêm nhịp sau lễ rồi mới tạo đáy hồi",
+   "morning_call": "Nước đôi"
+  },
+  "stocks": {
+   "VPB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Dễ bị dí thêm nhịp về 16"
+   },
+   "VPX": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Kéo ảo dễ dính bulltrap"
+   },
+   "TCB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Hồi để bán, khả năng rơi tiếp về 15-16"
+   },
+   "MBB": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Chờ dí về dưới 15 mới canh bắt"
+   },
+   "SSI": {
+    "call": "Nước đôi",
+    "t1_quote": "",
+    "basis": "Hồi kết thúc, nguy cơ rơi về 15"
+   }
+  }
  }
 }
